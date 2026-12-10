@@ -2,18 +2,17 @@ package nl.rijksoverheid.mgo.framework.javascript
 
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Rule
 import org.junit.Test
 
 class ExecuteJavascriptTest {
-  private val javascriptEngineRepository = JvmJavascriptEngineRepository()
-  private val executeJavascript = ExecuteJavascript(javascriptEngineRepository)
+  @get:Rule
+  val executeJavascriptRule = ExecuteJavascriptRule(listOf("test.js"))
 
   @Test
   fun testExecuteJavascript() =
     runTest {
-      javascriptEngineRepository.create()
-      javascriptEngineRepository.load("test.js")
-      val output = executeJavascript.invoke("TestApi", "merge", listOf("Hello", "World"))
+      val output = executeJavascriptRule.get().invoke("TestApi", "merge", listOf("Hello", "World"))
       assertEquals("Hello World", output)
     }
 }

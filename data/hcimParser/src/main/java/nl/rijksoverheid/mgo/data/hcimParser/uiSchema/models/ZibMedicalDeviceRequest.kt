@@ -28,8 +28,8 @@ data class ZibMedicalDeviceRequest(
     val occurrenceDateTime: MgoDateTime? = null,
     val id: String? = null,
     val codeCodeableConcept: MgoCodeableConcept? = null,
-    val status: Status,
-    val resourceType: String
+    val resourceType: String,
+    val status: Status
 ) {
 
     init {

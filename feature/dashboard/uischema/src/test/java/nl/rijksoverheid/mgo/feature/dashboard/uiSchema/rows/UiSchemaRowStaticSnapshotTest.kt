@@ -16,6 +16,13 @@ internal class UiSchemaRowStaticSnapshotTest {
   }
 
   @Test
+  fun singleEmpty() {
+    snapshotTestRule.snapshots {
+      UiSchemaRowStaticSingleValueEmptyPreview()
+    }
+  }
+
+  @Test
   fun singleMultiLine() {
     snapshotTestRule.snapshots {
       UiSchemaRowStaticSingleValueMultiLinePreview()

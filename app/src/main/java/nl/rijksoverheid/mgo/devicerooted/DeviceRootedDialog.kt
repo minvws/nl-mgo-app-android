@@ -7,12 +7,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import nl.rijksoverheid.mgo.component.mgo.MgoAlertDialog
 import nl.rijksoverheid.mgo.component.theme.ActionsGhostText
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.framework.copy.R
-import java.util.Locale
 
 /**
  * Composable that shows a dialog to inform the user the device has been rooted.
@@ -28,7 +28,9 @@ fun DeviceRootedDialog(show: Boolean) {
       onDismissRequest = { showDialog = false },
       positiveButtonText =
         stringResource(id = R.string.common_ok)
-          .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() },
+          .replaceFirstChar {
+            if (it.isLowerCase()) it.titlecase(Locale.current.platformLocale) else it.toString()
+          },
       onClickPositiveButton = { showDialog = false },
       positiveButtonTextColor = MaterialTheme.colorScheme.ActionsGhostText(),
     )

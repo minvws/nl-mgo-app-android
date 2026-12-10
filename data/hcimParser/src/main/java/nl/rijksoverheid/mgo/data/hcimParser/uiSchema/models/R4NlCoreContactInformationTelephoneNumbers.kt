@@ -17,7 +17,7 @@ import kotlinx.serialization.Serializable
 data class R4NlCoreContactInformationTelephoneNumbers(
     val system: System,
     val _profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-ContactInformationTelephoneNumbers",
-    val use: MgoCode? = null,
+    val use: MgoCode_Of_string? = null,
     val comment: MgoString? = null,
     val value: MgoString? = null
 ) {

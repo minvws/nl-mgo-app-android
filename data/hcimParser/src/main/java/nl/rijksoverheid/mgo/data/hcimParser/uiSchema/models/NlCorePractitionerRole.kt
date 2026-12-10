@@ -17,9 +17,9 @@ import kotlinx.serialization.Serializable
 data class NlCorePractitionerRole(
     val identifier: List<MgoIdentifier>? = null,
     val specialty: MgoCodeableConcept? = null,
+    val fhirVersion: String = "R3",
     val organization: MgoReference? = null,
     val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitionerrole",
-    val fhirVersion: String = "R3",
     val telecom: List<Telecom>? = null,
     val id: String? = null,
     val referenceId: String,
@@ -27,8 +27,8 @@ data class NlCorePractitionerRole(
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
@@ -47,8 +47,8 @@ data class NlCorePractitionerRole(
     }
 
     companion object {
-        private const val cg_str0 = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitionerrole"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitionerrole"
         private const val cg_str2 = "http://fhir.nl/fhir/StructureDefinition/nl-core-contactpoint"
     }
 

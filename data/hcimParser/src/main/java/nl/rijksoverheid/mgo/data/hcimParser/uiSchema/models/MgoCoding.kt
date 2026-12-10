@@ -17,6 +17,7 @@ import kotlinx.serialization.Serializable
 data class MgoCoding(
     val code: String? = null,
     val system: String? = null,
+    val userSelected: Boolean? = null,
     val display: String? = null,
     val _type: String = "coding"
 ) {

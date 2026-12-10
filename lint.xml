@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!--
+        Android Studio reports every @Serializable class as a usage of InternalSerializationApi, because it inspects the
+        serializer that the kotlinx.serialization plugin generates. The compiler and command line lint do not report it.
+        Treat only this marker as opted in, so other opt-in usages are still reported.
+        See https://github.com/Kotlin/kotlinx.serialization/issues/2844 and https://issuetracker.google.com/issues/426642727
+    -->
+    <issue id="UnsafeOptInUsageError">
+        <option name="opt-in" value="kotlinx.serialization.InternalSerializationApi" />
+    </issue>
+</lint>

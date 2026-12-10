@@ -3,17 +3,11 @@ package nl.rijksoverheid.mgo.framework.storage.keyvalue
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import javax.inject.Inject
-
-/**
- * Key that is linked to the stored pin code.
- */
-val KEY_PIN_CODE = stringPreferencesKey("pin_code")
 
 /**
  * Key-value storage system that saves encrypted data using [SharedPreferences].
@@ -48,7 +42,8 @@ internal class EncryptedSharedPreferencesSecureKeyValueStore
       callbackFlow {
         val listener =
           SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (changedKey == key.name) {
+            // The changed key is null when the whole store is cleared
+            if (changedKey == null || changedKey == key.name) {
               trySend(encryptedSharedPreferences.getBoolean(key.name, false))
             }
           }
@@ -102,7 +97,8 @@ internal class EncryptedSharedPreferencesSecureKeyValueStore
       callbackFlow {
         val listener =
           SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (changedKey == key.name) {
+            // The changed key is null when the whole store is cleared
+            if (changedKey == null || changedKey == key.name) {
               trySend(encryptedSharedPreferences.getString(key.name, null))
             }
           }
@@ -156,7 +152,8 @@ internal class EncryptedSharedPreferencesSecureKeyValueStore
       callbackFlow {
         val listener =
           SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
-            if (changedKey == key.name) {
+            // The changed key is null when the whole store is cleared
+            if (changedKey == null || changedKey == key.name) {
               trySend(encryptedSharedPreferences.getStringSet(key.name, null))
             }
           }
@@ -199,6 +196,31 @@ internal class EncryptedSharedPreferencesSecureKeyValueStore
     ) {
       encryptedSharedPreferences.edit { putLong(key.name, value) }
     }
+
+    /**
+     * Observes a long value from the key-value store.
+     *
+     * @param key The key associated with the long value.
+     * @return A flow with the stored long value, or null if not found.
+     */
+    override fun observeLong(key: Preferences.Key<Long>): Flow<Long?> =
+      callbackFlow {
+        val listener =
+          SharedPreferences.OnSharedPreferenceChangeListener { _, changedKey ->
+            // The changed key is null when the whole store is cleared
+            if (changedKey == null || changedKey == key.name) {
+              trySend(getLong(key))
+            }
+          }
+
+        encryptedSharedPreferences.registerOnSharedPreferenceChangeListener(listener)
+
+        trySend(getLong(key))
+
+        awaitClose {
+          encryptedSharedPreferences.unregisterOnSharedPreferenceChangeListener(listener)
+        }
+      }.distinctUntilChanged()
 
     /**
      * Retrieves a long value from the key-value store.

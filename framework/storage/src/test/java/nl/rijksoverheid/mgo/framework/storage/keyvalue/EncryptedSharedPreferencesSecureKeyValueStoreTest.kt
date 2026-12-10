@@ -153,6 +153,32 @@ internal class EncryptedSharedPreferencesSecureKeyValueStoreTest {
     }
 
   @Test
+  fun validateObserveLong() =
+    runTest {
+      // Given: long preference
+      val preferenceKey1 = longPreferencesKey("test1")
+      keyValueStore.setLong(preferenceKey1, 1L)
+
+      // When: Observing long preference
+      keyValueStore.observeLong(preferenceKey1).test {
+        // Then: value is emitted
+        assertEquals(1L, awaitItem())
+
+        // When: updating long
+        keyValueStore.setLong(preferenceKey1, 2L)
+
+        // Then: value is emitted
+        assertEquals(2L, awaitItem())
+
+        // When: removing long
+        keyValueStore.removeLong(preferenceKey1)
+
+        // Then: the missing value falls back to 0
+        assertEquals(0L, awaitItem())
+      }
+    }
+
+  @Test
   fun validateClear() =
     runTest {
       // Given
@@ -164,5 +190,24 @@ internal class EncryptedSharedPreferencesSecureKeyValueStoreTest {
 
       // Then
       assertEquals(false, keyValueStore.getBoolean(preferenceKey))
+    }
+
+  @Test
+  fun validateObserveStringAfterClear() =
+    runTest {
+      // Given: string preference
+      val preferenceKey = stringPreferencesKey("test")
+      keyValueStore.setString(preferenceKey, "123")
+
+      // When: Observing string preference
+      keyValueStore.observeString(preferenceKey).test {
+        assertEquals("123", awaitItem())
+
+        // When: clearing the whole store
+        keyValueStore.clear()
+
+        // Then: the removed value is emitted
+        assertNull(awaitItem())
+      }
     }
 }

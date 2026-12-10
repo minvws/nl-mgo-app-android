@@ -14,4 +14,4 @@ package nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models
 import kotlinx.serialization.Serializable
 
 @Serializable
-sealed interface UiElement
+sealed interface UiElement : HealthUiGroupPropertiesChildrenItems, HealthUiGroupChildren

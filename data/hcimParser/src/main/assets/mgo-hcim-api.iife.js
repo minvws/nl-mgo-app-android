@@ -12368,15 +12368,15 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
   function requireIntlEnumerator() {
     if (hasRequiredIntlEnumerator) return intlEnumerator;
     hasRequiredIntlEnumerator = 1;
-    (function(exports$1) {
-      Object.defineProperty(exports$1, "__esModule", { value: true });
-      exports$1.supportedValuesOf = exports$1.shouldPolyfill = void 0;
+    (function(exports2) {
+      Object.defineProperty(exports2, "__esModule", { value: true });
+      exports2.supportedValuesOf = exports2.shouldPolyfill = void 0;
       var should_polyfill_1 = requireShouldPolyfill$5();
-      Object.defineProperty(exports$1, "shouldPolyfill", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "shouldPolyfill", { enumerable: true, get: function() {
         return should_polyfill_1.shouldPolyfill;
       } });
       var src_1 = requireSrc();
-      Object.defineProperty(exports$1, "supportedValuesOf", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "supportedValuesOf", { enumerable: true, get: function() {
         return src_1.supportedValuesOf;
       } });
     })(intlEnumerator);
@@ -21337,16 +21337,16 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
   function requireParser() {
     if (hasRequiredParser) return parser;
     hasRequiredParser = 1;
-    (function(exports$1) {
-      Object.defineProperty(exports$1, "__esModule", { value: true });
-      exports$1.SEPARATOR = void 0;
-      exports$1.isUnicodeLanguageSubtag = isUnicodeLanguageSubtag;
-      exports$1.isStructurallyValidLanguageTag = isStructurallyValidLanguageTag;
-      exports$1.isUnicodeRegionSubtag = isUnicodeRegionSubtag;
-      exports$1.isUnicodeScriptSubtag = isUnicodeScriptSubtag;
-      exports$1.isUnicodeVariantSubtag = isUnicodeVariantSubtag;
-      exports$1.parseUnicodeLanguageId = parseUnicodeLanguageId;
-      exports$1.parseUnicodeLocaleId = parseUnicodeLocaleId;
+    (function(exports2) {
+      Object.defineProperty(exports2, "__esModule", { value: true });
+      exports2.SEPARATOR = void 0;
+      exports2.isUnicodeLanguageSubtag = isUnicodeLanguageSubtag;
+      exports2.isStructurallyValidLanguageTag = isStructurallyValidLanguageTag;
+      exports2.isUnicodeRegionSubtag = isUnicodeRegionSubtag;
+      exports2.isUnicodeScriptSubtag = isUnicodeScriptSubtag;
+      exports2.isUnicodeVariantSubtag = isUnicodeVariantSubtag;
+      exports2.parseUnicodeLanguageId = parseUnicodeLanguageId;
+      exports2.parseUnicodeLocaleId = parseUnicodeLocaleId;
       var tslib_1 = require$$0$1;
       var ALPHANUM_1_8 = /^[a-z0-9]{1,8}$/i;
       var ALPHANUM_2_8 = /^[a-z0-9]{2,8}$/i;
@@ -21359,13 +21359,13 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
       var UNICODE_VARIANT_SUBTAG_REGEX = /^([a-z0-9]{5,8}|[0-9][a-z0-9]{3})$/i;
       var UNICODE_LANGUAGE_SUBTAG_REGEX = /^([a-z]{2,3}|[a-z]{5,8})$/i;
       var TKEY_REGEX = /^[a-z][0-9]$/i;
-      exports$1.SEPARATOR = "-";
+      exports2.SEPARATOR = "-";
       function isUnicodeLanguageSubtag(lang) {
         return UNICODE_LANGUAGE_SUBTAG_REGEX.test(lang);
       }
       function isStructurallyValidLanguageTag(tag2) {
         try {
-          parseUnicodeLanguageId(tag2.split(exports$1.SEPARATOR));
+          parseUnicodeLanguageId(tag2.split(exports2.SEPARATOR));
         } catch (e) {
           return false;
         }
@@ -21382,7 +21382,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
       }
       function parseUnicodeLanguageId(chunks) {
         if (typeof chunks === "string") {
-          chunks = chunks.split(exports$1.SEPARATOR);
+          chunks = chunks.split(exports2.SEPARATOR);
         }
         var lang = chunks.shift();
         if (!lang) {
@@ -21458,7 +21458,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         }
         var value2 = "";
         if (type.length) {
-          value2 = type.join(exports$1.SEPARATOR);
+          value2 = type.join(exports2.SEPARATOR);
         }
         return [key, value2];
       }
@@ -21478,7 +21478,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           if (!value2.length) {
             throw new RangeError('Missing tvalue for tkey "'.concat(key, '"'));
           }
-          fields.push([key, value2.join(exports$1.SEPARATOR)]);
+          fields.push([key, value2.join(exports2.SEPARATOR)]);
         }
         if (fields.length) {
           return {
@@ -21497,7 +21497,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         if (exts.length) {
           return {
             type: "x",
-            value: exts.join(exports$1.SEPARATOR)
+            value: exts.join(exports2.SEPARATOR)
           };
         }
         throw new RangeError("Malformed private_use_extension");
@@ -21508,7 +21508,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           exts.push(chunks.shift());
         }
         if (exts.length) {
-          return exts.join(exports$1.SEPARATOR);
+          return exts.join(exports2.SEPARATOR);
         }
         return "";
       }
@@ -21567,7 +21567,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         return { extensions };
       }
       function parseUnicodeLocaleId(locale) {
-        var chunks = locale.split(exports$1.SEPARATOR);
+        var chunks = locale.split(exports2.SEPARATOR);
         var lang = parseUnicodeLanguageId(chunks);
         return tslib_1.__assign({ lang }, parseExtensions(chunks));
       }
@@ -21779,10 +21779,10 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
   function requireIntlGetcanonicallocales() {
     if (hasRequiredIntlGetcanonicallocales) return intlGetcanonicallocales;
     hasRequiredIntlGetcanonicallocales = 1;
-    (function(exports$1) {
-      Object.defineProperty(exports$1, "__esModule", { value: true });
-      exports$1.parseUnicodeLocaleId = exports$1.parseUnicodeLanguageId = exports$1.isUnicodeScriptSubtag = exports$1.isUnicodeRegionSubtag = exports$1.isUnicodeLanguageSubtag = exports$1.isStructurallyValidLanguageTag = void 0;
-      exports$1.getCanonicalLocales = getCanonicalLocales;
+    (function(exports2) {
+      Object.defineProperty(exports2, "__esModule", { value: true });
+      exports2.parseUnicodeLocaleId = exports2.parseUnicodeLanguageId = exports2.isUnicodeScriptSubtag = exports2.isUnicodeRegionSubtag = exports2.isUnicodeLanguageSubtag = exports2.isStructurallyValidLanguageTag = void 0;
+      exports2.getCanonicalLocales = getCanonicalLocales;
       var tslib_1 = require$$0$1;
       var canonicalizer_1 = requireCanonicalizer();
       var emitter_1 = requireEmitter();
@@ -21807,28 +21807,28 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
       function getCanonicalLocales(locales) {
         return CanonicalizeLocaleList2(locales);
       }
-      tslib_1.__exportStar(requireEmitter(), exports$1);
+      tslib_1.__exportStar(requireEmitter(), exports2);
       var parser_2 = requireParser();
-      Object.defineProperty(exports$1, "isStructurallyValidLanguageTag", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "isStructurallyValidLanguageTag", { enumerable: true, get: function() {
         return parser_2.isStructurallyValidLanguageTag;
       } });
-      Object.defineProperty(exports$1, "isUnicodeLanguageSubtag", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "isUnicodeLanguageSubtag", { enumerable: true, get: function() {
         return parser_2.isUnicodeLanguageSubtag;
       } });
-      Object.defineProperty(exports$1, "isUnicodeRegionSubtag", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "isUnicodeRegionSubtag", { enumerable: true, get: function() {
         return parser_2.isUnicodeRegionSubtag;
       } });
-      Object.defineProperty(exports$1, "isUnicodeScriptSubtag", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "isUnicodeScriptSubtag", { enumerable: true, get: function() {
         return parser_2.isUnicodeScriptSubtag;
       } });
-      Object.defineProperty(exports$1, "parseUnicodeLanguageId", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "parseUnicodeLanguageId", { enumerable: true, get: function() {
         return parser_2.parseUnicodeLanguageId;
       } });
-      Object.defineProperty(exports$1, "parseUnicodeLocaleId", { enumerable: true, get: function() {
+      Object.defineProperty(exports2, "parseUnicodeLocaleId", { enumerable: true, get: function() {
         return parser_2.parseUnicodeLocaleId;
       } });
-      tslib_1.__exportStar(requireTypes(), exports$1);
-      tslib_1.__exportStar(requireLikelySubtags_generated(), exports$1);
+      tslib_1.__exportStar(requireTypes(), exports2);
+      tslib_1.__exportStar(requireLikelySubtags_generated(), exports2);
     })(intlGetcanonicallocales);
     return intlGetcanonicallocales;
   }
@@ -33696,9 +33696,9 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
   function requireCore$1() {
     if (hasRequiredCore$1) return core$1;
     hasRequiredCore$1 = 1;
-    (function(exports$1) {
-      Object.defineProperty(exports$1, "__esModule", { value: true });
-      exports$1.DateTimeFormat = void 0;
+    (function(exports2) {
+      Object.defineProperty(exports2, "__esModule", { value: true });
+      exports2.DateTimeFormat = void 0;
       var tslib_1 = require$$0$1;
       var ecma402_abstract_1 = require$$1;
       var decimal_js_1 = tslib_1.__importDefault(requireDecimal());
@@ -33738,7 +33738,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         enumerable: false,
         configurable: true,
         get: function() {
-          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports$1.DateTimeFormat, this)) {
+          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports2.DateTimeFormat, this)) {
             throw TypeError("Intl.DateTimeFormat format property accessor called on incompatible receiver");
           }
           var internalSlots = (0, get_internal_slots_1.default)(this);
@@ -33754,9 +33754,9 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
               }
               return (0, FormatDateTime_1.FormatDateTime)(dtf, x, {
                 getInternalSlots: get_internal_slots_1.default,
-                localeData: exports$1.DateTimeFormat.localeData,
-                tzData: exports$1.DateTimeFormat.tzData,
-                getDefaultTimeZone: exports$1.DateTimeFormat.getDefaultTimeZone
+                localeData: exports2.DateTimeFormat.localeData,
+                tzData: exports2.DateTimeFormat.tzData,
+                getDefaultTimeZone: exports2.DateTimeFormat.getDefaultTimeZone
               });
             };
             try {
@@ -33782,33 +33782,33 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         });
       } catch (e) {
       }
-      exports$1.DateTimeFormat = function(locales, options) {
-        if (!this || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports$1.DateTimeFormat, this)) {
-          return new exports$1.DateTimeFormat(locales, options);
+      exports2.DateTimeFormat = function(locales, options) {
+        if (!this || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports2.DateTimeFormat, this)) {
+          return new exports2.DateTimeFormat(locales, options);
         }
         (0, InitializeDateTimeFormat_1.InitializeDateTimeFormat)(this, locales, options, {
-          tzData: exports$1.DateTimeFormat.tzData,
+          tzData: exports2.DateTimeFormat.tzData,
           uppercaseLinks: UPPERCASED_LINKS,
-          availableLocales: exports$1.DateTimeFormat.availableLocales,
-          relevantExtensionKeys: exports$1.DateTimeFormat.relevantExtensionKeys,
-          getDefaultLocale: exports$1.DateTimeFormat.getDefaultLocale,
-          getDefaultTimeZone: exports$1.DateTimeFormat.getDefaultTimeZone,
+          availableLocales: exports2.DateTimeFormat.availableLocales,
+          relevantExtensionKeys: exports2.DateTimeFormat.relevantExtensionKeys,
+          getDefaultLocale: exports2.DateTimeFormat.getDefaultLocale,
+          getDefaultTimeZone: exports2.DateTimeFormat.getDefaultTimeZone,
           getInternalSlots: get_internal_slots_1.default,
-          localeData: exports$1.DateTimeFormat.localeData
+          localeData: exports2.DateTimeFormat.localeData
         });
         var internalSlots = (0, get_internal_slots_1.default)(this);
         var dataLocale = internalSlots.dataLocale;
-        var dataLocaleData = exports$1.DateTimeFormat.localeData[dataLocale];
+        var dataLocaleData = exports2.DateTimeFormat.localeData[dataLocale];
         (0, ecma402_abstract_1.invariant)(dataLocaleData !== void 0, "Cannot load locale-dependent data for ".concat(dataLocale, "."));
       };
-      (0, ecma402_abstract_1.defineProperty)(exports$1.DateTimeFormat, "supportedLocalesOf", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.DateTimeFormat, "supportedLocalesOf", {
         value: function supportedLocalesOf(locales, options) {
-          return (0, ecma402_abstract_1.SupportedLocales)(exports$1.DateTimeFormat.availableLocales, (0, ecma402_abstract_1.CanonicalizeLocaleList)(locales), options);
+          return (0, ecma402_abstract_1.SupportedLocales)(exports2.DateTimeFormat.availableLocales, (0, ecma402_abstract_1.CanonicalizeLocaleList)(locales), options);
         }
       });
-      (0, ecma402_abstract_1.defineProperty)(exports$1.DateTimeFormat.prototype, "resolvedOptions", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.DateTimeFormat.prototype, "resolvedOptions", {
         value: function resolvedOptions() {
-          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports$1.DateTimeFormat, this)) {
+          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports2.DateTimeFormat, this)) {
             throw TypeError("Method Intl.DateTimeFormat.prototype.resolvedOptions called on incompatible receiver");
           }
           var internalSlots = (0, get_internal_slots_1.default)(this);
@@ -33834,7 +33834,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           return ro;
         }
       });
-      (0, ecma402_abstract_1.defineProperty)(exports$1.DateTimeFormat.prototype, "formatToParts", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.DateTimeFormat.prototype, "formatToParts", {
         value: function formatToParts2(date2) {
           var x;
           if (date2 === void 0) {
@@ -33844,63 +33844,63 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           }
           return (0, FormatDateTimeToParts_1.FormatDateTimeToParts)(this, x, {
             getInternalSlots: get_internal_slots_1.default,
-            localeData: exports$1.DateTimeFormat.localeData,
-            tzData: exports$1.DateTimeFormat.tzData,
-            getDefaultTimeZone: exports$1.DateTimeFormat.getDefaultTimeZone
+            localeData: exports2.DateTimeFormat.localeData,
+            tzData: exports2.DateTimeFormat.tzData,
+            getDefaultTimeZone: exports2.DateTimeFormat.getDefaultTimeZone
           });
         }
       });
-      (0, ecma402_abstract_1.defineProperty)(exports$1.DateTimeFormat.prototype, "formatRangeToParts", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.DateTimeFormat.prototype, "formatRangeToParts", {
         value: function formatRangeToParts(startDate, endDate) {
           var dtf = this;
           (0, ecma402_abstract_1.invariant)(typeof dtf === "object", "receiver is not an object", TypeError);
           (0, ecma402_abstract_1.invariant)(startDate !== void 0 && endDate !== void 0, "startDate/endDate cannot be undefined", TypeError);
           return (0, FormatDateTimeRangeToParts_1.FormatDateTimeRangeToParts)(dtf, (0, ecma402_abstract_1.ToNumber)(startDate), (0, ecma402_abstract_1.ToNumber)(endDate), {
             getInternalSlots: get_internal_slots_1.default,
-            localeData: exports$1.DateTimeFormat.localeData,
-            tzData: exports$1.DateTimeFormat.tzData,
-            getDefaultTimeZone: exports$1.DateTimeFormat.getDefaultTimeZone
+            localeData: exports2.DateTimeFormat.localeData,
+            tzData: exports2.DateTimeFormat.tzData,
+            getDefaultTimeZone: exports2.DateTimeFormat.getDefaultTimeZone
           });
         }
       });
-      (0, ecma402_abstract_1.defineProperty)(exports$1.DateTimeFormat.prototype, "formatRange", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.DateTimeFormat.prototype, "formatRange", {
         value: function formatRange(startDate, endDate) {
           var dtf = this;
           (0, ecma402_abstract_1.invariant)(typeof dtf === "object", "receiver is not an object", TypeError);
           (0, ecma402_abstract_1.invariant)(startDate !== void 0 && endDate !== void 0, "startDate/endDate cannot be undefined", TypeError);
           return (0, FormatDateTimeRange_1.FormatDateTimeRange)(dtf, (0, ecma402_abstract_1.ToNumber)(startDate), (0, ecma402_abstract_1.ToNumber)(endDate), {
             getInternalSlots: get_internal_slots_1.default,
-            localeData: exports$1.DateTimeFormat.localeData,
-            tzData: exports$1.DateTimeFormat.tzData,
-            getDefaultTimeZone: exports$1.DateTimeFormat.getDefaultTimeZone
+            localeData: exports2.DateTimeFormat.localeData,
+            tzData: exports2.DateTimeFormat.tzData,
+            getDefaultTimeZone: exports2.DateTimeFormat.getDefaultTimeZone
           });
         }
       });
       var DEFAULT_TIMEZONE = "UTC";
-      exports$1.DateTimeFormat.__setDefaultTimeZone = function(timeZone) {
+      exports2.DateTimeFormat.__setDefaultTimeZone = function(timeZone) {
         if (timeZone !== void 0) {
           timeZone = String(timeZone);
           if (!(0, ecma402_abstract_1.IsValidTimeZoneName)(timeZone, {
-            zoneNamesFromData: Object.keys(exports$1.DateTimeFormat.tzData),
+            zoneNamesFromData: Object.keys(exports2.DateTimeFormat.tzData),
             uppercaseLinks: UPPERCASED_LINKS
           })) {
             throw new RangeError("Invalid timeZoneName");
           }
           timeZone = (0, ecma402_abstract_1.CanonicalizeTimeZoneName)(timeZone, {
-            zoneNames: Object.keys(exports$1.DateTimeFormat.tzData),
+            zoneNames: Object.keys(exports2.DateTimeFormat.tzData),
             uppercaseLinks: UPPERCASED_LINKS
           });
         } else {
           timeZone = DEFAULT_TIMEZONE;
         }
-        exports$1.DateTimeFormat.__defaultTimeZone = timeZone;
+        exports2.DateTimeFormat.__defaultTimeZone = timeZone;
       };
-      exports$1.DateTimeFormat.relevantExtensionKeys = ["nu", "ca", "hc"];
-      exports$1.DateTimeFormat.__defaultTimeZone = DEFAULT_TIMEZONE;
-      exports$1.DateTimeFormat.getDefaultTimeZone = function() {
-        return exports$1.DateTimeFormat.__defaultTimeZone;
+      exports2.DateTimeFormat.relevantExtensionKeys = ["nu", "ca", "hc"];
+      exports2.DateTimeFormat.__defaultTimeZone = DEFAULT_TIMEZONE;
+      exports2.DateTimeFormat.getDefaultTimeZone = function() {
+        return exports2.DateTimeFormat.__defaultTimeZone;
       };
-      exports$1.DateTimeFormat.__addLocaleData = function __addLocaleData() {
+      exports2.DateTimeFormat.__addLocaleData = function __addLocaleData() {
         var data2 = [];
         for (var _i = 0; _i < arguments.length; _i++) {
           data2[_i] = arguments[_i];
@@ -33932,11 +33932,11 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
             _loop_2(calendar);
           }
           var minimizedLocale = new Intl.Locale(locale2).minimize().toString();
-          exports$1.DateTimeFormat.localeData[locale2] = exports$1.DateTimeFormat.localeData[minimizedLocale] = processedData;
-          exports$1.DateTimeFormat.availableLocales.add(locale2);
-          exports$1.DateTimeFormat.availableLocales.add(minimizedLocale);
-          if (!exports$1.DateTimeFormat.__defaultLocale) {
-            exports$1.DateTimeFormat.__defaultLocale = minimizedLocale;
+          exports2.DateTimeFormat.localeData[locale2] = exports2.DateTimeFormat.localeData[minimizedLocale] = processedData;
+          exports2.DateTimeFormat.availableLocales.add(locale2);
+          exports2.DateTimeFormat.availableLocales.add(minimizedLocale);
+          if (!exports2.DateTimeFormat.__defaultLocale) {
+            exports2.DateTimeFormat.__defaultLocale = minimizedLocale;
           }
         };
         for (var _a2 = 0, data_1 = data2; _a2 < data_1.length; _a2++) {
@@ -33944,28 +33944,28 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           _loop_1(d, locale);
         }
       };
-      Object.defineProperty(exports$1.DateTimeFormat.prototype, "format", formatDescriptor);
-      exports$1.DateTimeFormat.__defaultLocale = "";
-      exports$1.DateTimeFormat.localeData = {};
-      exports$1.DateTimeFormat.availableLocales = /* @__PURE__ */ new Set();
-      exports$1.DateTimeFormat.getDefaultLocale = function() {
-        return exports$1.DateTimeFormat.__defaultLocale;
+      Object.defineProperty(exports2.DateTimeFormat.prototype, "format", formatDescriptor);
+      exports2.DateTimeFormat.__defaultLocale = "";
+      exports2.DateTimeFormat.localeData = {};
+      exports2.DateTimeFormat.availableLocales = /* @__PURE__ */ new Set();
+      exports2.DateTimeFormat.getDefaultLocale = function() {
+        return exports2.DateTimeFormat.__defaultLocale;
       };
-      exports$1.DateTimeFormat.polyfilled = true;
-      exports$1.DateTimeFormat.tzData = {};
-      exports$1.DateTimeFormat.__addTZData = function(d) {
-        exports$1.DateTimeFormat.tzData = (0, packer_1.unpack)(d);
+      exports2.DateTimeFormat.polyfilled = true;
+      exports2.DateTimeFormat.tzData = {};
+      exports2.DateTimeFormat.__addTZData = function(d) {
+        exports2.DateTimeFormat.tzData = (0, packer_1.unpack)(d);
       };
       try {
         if (typeof Symbol !== "undefined") {
-          Object.defineProperty(exports$1.DateTimeFormat.prototype, Symbol.toStringTag, {
+          Object.defineProperty(exports2.DateTimeFormat.prototype, Symbol.toStringTag, {
             value: "Intl.DateTimeFormat",
             writable: false,
             enumerable: false,
             configurable: true
           });
         }
-        Object.defineProperty(exports$1.DateTimeFormat.prototype.constructor, "length", {
+        Object.defineProperty(exports2.DateTimeFormat.prototype.constructor, "length", {
           value: 1,
           writable: false,
           enumerable: false,
@@ -33980,10 +33980,10 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
   function requireIntlDatetimeformat() {
     if (hasRequiredIntlDatetimeformat) return intlDatetimeformat;
     hasRequiredIntlDatetimeformat = 1;
-    (function(exports$1) {
-      Object.defineProperty(exports$1, "__esModule", { value: true });
+    (function(exports2) {
+      Object.defineProperty(exports2, "__esModule", { value: true });
       var tslib_1 = require$$0$1;
-      tslib_1.__exportStar(requireCore$1(), exports$1);
+      tslib_1.__exportStar(requireCore$1(), exports2);
     })(intlDatetimeformat);
     return intlDatetimeformat;
   }
@@ -34253,9 +34253,9 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
   function requireCore() {
     if (hasRequiredCore) return core;
     hasRequiredCore = 1;
-    (function(exports$1) {
-      Object.defineProperty(exports$1, "__esModule", { value: true });
-      exports$1.NumberFormat = void 0;
+    (function(exports2) {
+      Object.defineProperty(exports2, "__esModule", { value: true });
+      exports2.NumberFormat = void 0;
       var tslib_1 = require$$0$1;
       var ecma402_abstract_1 = require$$1;
       var currency_digits_generated_1 = requireCurrencyDigits_generated();
@@ -34280,21 +34280,21 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         "compactDisplay",
         "signDisplay"
       ];
-      exports$1.NumberFormat = function(locales, options) {
-        if (!this || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports$1.NumberFormat, this)) {
-          return new exports$1.NumberFormat(locales, options);
+      exports2.NumberFormat = function(locales, options) {
+        if (!this || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports2.NumberFormat, this)) {
+          return new exports2.NumberFormat(locales, options);
         }
         (0, ecma402_abstract_1.InitializeNumberFormat)(this, locales, options, {
           getInternalSlots: get_internal_slots_1.default,
-          localeData: exports$1.NumberFormat.localeData,
-          availableLocales: exports$1.NumberFormat.availableLocales,
-          getDefaultLocale: exports$1.NumberFormat.getDefaultLocale,
+          localeData: exports2.NumberFormat.localeData,
+          availableLocales: exports2.NumberFormat.availableLocales,
+          getDefaultLocale: exports2.NumberFormat.getDefaultLocale,
           currencyDigitsData: currency_digits_generated_1.currencyDigitsData,
           numberingSystemNames: numbering_systems_generated_1.numberingSystemNames
         });
         var internalSlots = (0, get_internal_slots_1.default)(this);
         var dataLocale = internalSlots.dataLocale;
-        var dataLocaleData = exports$1.NumberFormat.localeData[dataLocale];
+        var dataLocaleData = exports2.NumberFormat.localeData[dataLocale];
         (0, ecma402_abstract_1.invariant)(dataLocaleData !== void 0, "Cannot load locale-dependent data for ".concat(dataLocale, "."));
         internalSlots.pl = (0, ecma402_abstract_1.createMemoizedPluralRules)(dataLocale, {
           minimumFractionDigits: internalSlots.minimumFractionDigits,
@@ -34329,18 +34329,18 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         });
       } catch (e) {
       }
-      (0, ecma402_abstract_1.defineProperty)(exports$1.NumberFormat.prototype, "formatToParts", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.NumberFormat.prototype, "formatToParts", {
         value: formatToParts2
       });
-      (0, ecma402_abstract_1.defineProperty)(exports$1.NumberFormat.prototype, "formatRange", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.NumberFormat.prototype, "formatRange", {
         value: formatRange
       });
-      (0, ecma402_abstract_1.defineProperty)(exports$1.NumberFormat.prototype, "formatRangeToParts", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.NumberFormat.prototype, "formatRangeToParts", {
         value: formatRangeToParts
       });
-      (0, ecma402_abstract_1.defineProperty)(exports$1.NumberFormat.prototype, "resolvedOptions", {
+      (0, ecma402_abstract_1.defineProperty)(exports2.NumberFormat.prototype, "resolvedOptions", {
         value: function resolvedOptions() {
-          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports$1.NumberFormat, this)) {
+          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports2.NumberFormat, this)) {
             throw TypeError("Method Intl.NumberFormat.prototype.resolvedOptions called on incompatible receiver");
           }
           var internalSlots = (0, get_internal_slots_1.default)(this);
@@ -34366,7 +34366,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         enumerable: false,
         configurable: true,
         get: function() {
-          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports$1.NumberFormat, this)) {
+          if (typeof this !== "object" || !(0, ecma402_abstract_1.OrdinaryHasInstance)(exports2.NumberFormat, this)) {
             throw TypeError("Intl.NumberFormat format property accessor called on incompatible receiver");
           }
           var internalSlots = (0, get_internal_slots_1.default)(this);
@@ -34398,13 +34398,13 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         });
       } catch (e) {
       }
-      Object.defineProperty(exports$1.NumberFormat.prototype, "format", formatDescriptor);
-      (0, ecma402_abstract_1.defineProperty)(exports$1.NumberFormat, "supportedLocalesOf", {
+      Object.defineProperty(exports2.NumberFormat.prototype, "format", formatDescriptor);
+      (0, ecma402_abstract_1.defineProperty)(exports2.NumberFormat, "supportedLocalesOf", {
         value: function supportedLocalesOf(locales, options) {
-          return (0, ecma402_abstract_1.SupportedLocales)(exports$1.NumberFormat.availableLocales, (0, ecma402_abstract_1.CanonicalizeLocaleList)(locales), options);
+          return (0, ecma402_abstract_1.SupportedLocales)(exports2.NumberFormat.availableLocales, (0, ecma402_abstract_1.CanonicalizeLocaleList)(locales), options);
         }
       });
-      exports$1.NumberFormat.__addLocaleData = function __addLocaleData() {
+      exports2.NumberFormat.__addLocaleData = function __addLocaleData() {
         var data2 = [];
         for (var _i = 0; _i < arguments.length; _i++) {
           data2[_i] = arguments[_i];
@@ -34412,16 +34412,16 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         for (var _a2 = 0, data_1 = data2; _a2 < data_1.length; _a2++) {
           var _b = data_1[_a2], d = _b.data, locale = _b.locale;
           var minimizedLocale = new Intl.Locale(locale).minimize().toString();
-          exports$1.NumberFormat.localeData[locale] = exports$1.NumberFormat.localeData[minimizedLocale] = d;
-          exports$1.NumberFormat.availableLocales.add(minimizedLocale);
-          exports$1.NumberFormat.availableLocales.add(locale);
-          if (!exports$1.NumberFormat.__defaultLocale) {
-            exports$1.NumberFormat.__defaultLocale = minimizedLocale;
+          exports2.NumberFormat.localeData[locale] = exports2.NumberFormat.localeData[minimizedLocale] = d;
+          exports2.NumberFormat.availableLocales.add(minimizedLocale);
+          exports2.NumberFormat.availableLocales.add(locale);
+          if (!exports2.NumberFormat.__defaultLocale) {
+            exports2.NumberFormat.__defaultLocale = minimizedLocale;
           }
         }
       };
-      exports$1.NumberFormat.__addUnitData = function __addUnitData(locale, unitsData) {
-        var _a2 = exports$1.NumberFormat.localeData, _b = locale, existingData = _a2[_b];
+      exports2.NumberFormat.__addUnitData = function __addUnitData(locale, unitsData) {
+        var _a2 = exports2.NumberFormat.localeData, _b = locale, existingData = _a2[_b];
         if (!existingData) {
           throw new Error('Locale data for "'.concat(locale, '" has not been loaded in NumberFormat. \nPlease __addLocaleData before adding additional unit data'));
         }
@@ -34432,39 +34432,39 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           existingData.units.compound[unit] = unitsData.compound[unit];
         }
       };
-      exports$1.NumberFormat.__defaultLocale = "";
-      exports$1.NumberFormat.localeData = {};
-      exports$1.NumberFormat.availableLocales = /* @__PURE__ */ new Set();
-      exports$1.NumberFormat.getDefaultLocale = function() {
-        return exports$1.NumberFormat.__defaultLocale;
+      exports2.NumberFormat.__defaultLocale = "";
+      exports2.NumberFormat.localeData = {};
+      exports2.NumberFormat.availableLocales = /* @__PURE__ */ new Set();
+      exports2.NumberFormat.getDefaultLocale = function() {
+        return exports2.NumberFormat.__defaultLocale;
       };
-      exports$1.NumberFormat.polyfilled = true;
+      exports2.NumberFormat.polyfilled = true;
       try {
         if (typeof Symbol !== "undefined") {
-          Object.defineProperty(exports$1.NumberFormat.prototype, Symbol.toStringTag, {
+          Object.defineProperty(exports2.NumberFormat.prototype, Symbol.toStringTag, {
             configurable: true,
             enumerable: false,
             writable: false,
             value: "Intl.NumberFormat"
           });
         }
-        Object.defineProperty(exports$1.NumberFormat.prototype.constructor, "length", {
+        Object.defineProperty(exports2.NumberFormat.prototype.constructor, "length", {
           configurable: true,
           enumerable: false,
           writable: false,
           value: 0
         });
-        Object.defineProperty(exports$1.NumberFormat.supportedLocalesOf, "length", {
+        Object.defineProperty(exports2.NumberFormat.supportedLocalesOf, "length", {
           configurable: true,
           enumerable: false,
           writable: false,
           value: 1
         });
-        Object.defineProperty(exports$1.NumberFormat, "prototype", {
+        Object.defineProperty(exports2.NumberFormat, "prototype", {
           configurable: false,
           enumerable: false,
           writable: false,
-          value: exports$1.NumberFormat.prototype
+          value: exports2.NumberFormat.prototype
         });
       } catch (e) {
       }
@@ -42538,6 +42538,9 @@ ${indent}}` : "}";
     }
     return items.map(iteratee).filter(isNonNullish);
   }
+  function omitUndefined(value2) {
+    return Object.fromEntries(Object.entries(value2).filter(([_, propValue]) => propValue !== void 0));
+  }
   var freeGlobal = typeof global == "object" && global && global.Object === Object && global;
   var freeSelf = typeof self == "object" && self && self.Object === Object && self;
   var root = freeGlobal || freeSelf || Function("return this")();
@@ -42800,9 +42803,6 @@ ${indent}}` : "}";
     };
   }
   var upperFirst = createCaseFirst("toUpperCase");
-  function capitalize(string2) {
-    return upperFirst(toString(string2).toLowerCase());
-  }
   function arrayReduce(array, iteratee, accumulator, initAccum) {
     var index = -1, length = array == null ? 0 : array.length;
     while (++index < length) {
@@ -43128,17 +43128,17 @@ ${indent}}` : "}";
       value: { display: organization2?.name }
     };
   }
-  function summaryOptions({ formatMessage: formatMessage2 }, i18n2, resource) {
+  function summaryOptions({ formatMessage: formatMessage2 }) {
     return {
+      type: "HEALTH_UI_GROUP",
       id: formatMessage2(`summary.options`),
       label: formatMessage2(`summary.options`),
       excludeFromPrint: true,
       children: [
         {
-          id: `summary.${i18n2}.show_details`,
-          type: "REFERENCE_LINK",
-          label: formatMessage2(`summary.${i18n2}.show_details`),
-          reference: resource.referenceId
+          id: `summary.show_details`,
+          type: "DETAILS_LINK",
+          label: formatMessage2(`summary.show_details`)
         }
       ]
     };
@@ -43178,7 +43178,14 @@ ${indent}}` : "}";
     "codes.r3.zib_medication_use.status.entered-in-error": [{ "type": 0, "value": "Foutief ingevoerd" }],
     "codes.r3.zib_medication_use.status.intended": [{ "type": 0, "value": "Bedoeld" }],
     "codes.r3.zib_medication_use.status.on-hold": [{ "type": 0, "value": "Gepauzeerd" }],
-    "codes.r3.zib_medication_use.status.stopped": [{ "type": 0, "value": "Gestopt" }]
+    "codes.r3.zib_medication_use.status.stopped": [{ "type": 0, "value": "Gestopt" }],
+    "codes.r3.zib_medication_use.taken.n": [{ "type": 0, "value": "Nee" }],
+    "codes.r3.zib_medication_use.taken.na": [{ "type": 0, "value": "Niet van toepassing" }],
+    "codes.r3.zib_medication_use.taken.unk": [{ "type": 0, "value": "Onbekend" }],
+    "codes.r3.zib_medication_use.taken.y": [{ "type": 0, "value": "Ja" }],
+    "codes.rx.status.completed": [{ "type": 0, "value": "Voldaan" }],
+    "codes.rx.status.entered-in-error": [{ "type": 0, "value": "Foutief ingevoerd" }],
+    "codes.rx.status.not-done": [{ "type": 0, "value": "Niet uitgevoerd" }]
   };
   const detailLabels = {
     "details.options": [{ "type": 0, "value": "Opties" }],
@@ -43186,13 +43193,31 @@ ${indent}}` : "}";
     "details.r3.ihe_mhd_minimal_document_reference.group_author": [{ "type": 0, "value": "Opgesteld door" }]
   };
   const fhirMessages = {
+    "fhir.address": [{ "type": 0, "value": "Adresgegevens" }],
+    "fhir.address.home": [{ "type": 0, "value": "Thuisadres" }],
+    "fhir.address.work": [{ "type": 0, "value": "Werkadres" }],
     "fhir.boolean.false": [{ "type": 0, "value": "Nee" }],
     "fhir.boolean.true": [{ "type": 0, "value": "Ja" }],
     "fhir.code_in_system": [{ "type": 1, "value": "code" }, { "type": 0, "value": " in codesysteem " }, { "type": 1, "value": "system" }],
-    "fhir.empty_value": [{ "type": 0, "value": "Niet bekend" }],
+    "fhir.contact_point.email": [{ "type": 0, "value": "E-mail" }],
+    "fhir.contact_point.email.home": [{ "type": 0, "value": "Privé e-mail" }],
+    "fhir.contact_point.email.work": [{ "type": 0, "value": "Werk e-mail" }],
+    "fhir.contact_point.phone": [{ "type": 0, "value": "Telefoonnummer" }],
+    "fhir.contact_point.phone.home": [{ "type": 0, "value": "Thuistelefoonnummer" }],
+    "fhir.contact_point.phone.mobile": [{ "type": 0, "value": "Mobiel telefoonnummer" }],
+    "fhir.contact_point.phone.work": [{ "type": 0, "value": "Werktelefoonnummer" }],
+    "fhir.empty_value": [{ "type": 0, "value": "Niet ingevuld" }],
     "fhir.group_general_info": [{ "type": 0, "value": "Algemeen" }],
-    "fhir.period.end": [{ "type": 0, "value": "Eind datum" }],
-    "fhir.period.start": [{ "type": 0, "value": "Begin datum" }],
+    "fhir.name": [{ "type": 0, "value": "Naam" }],
+    "fhir.name.anonymous": [{ "type": 0, "value": "Anonieme naam" }],
+    "fhir.name.maiden": [{ "type": 0, "value": "Meisjesnaam" }],
+    "fhir.name.nickname": [{ "type": 0, "value": "Bijnaam" }],
+    "fhir.name.official": [{ "type": 0, "value": "Officiële naam" }],
+    "fhir.name.old": [{ "type": 0, "value": "Voormalige naam" }],
+    "fhir.name.temp": [{ "type": 0, "value": "Tijdelijke naam" }],
+    "fhir.name.usual": [{ "type": 0, "value": "Roepnaam" }],
+    "fhir.period.end": [{ "type": 0, "value": "Einddatum" }],
+    "fhir.period.start": [{ "type": 0, "value": "Begindatum" }],
     "fhir.range.high": [{ "type": 0, "value": "Bovengrens" }],
     "fhir.range.low": [{ "type": 0, "value": "Ondergrens" }],
     "fhir.ratio.denominator": [{ "type": 0, "value": "Noemer" }],
@@ -43234,11 +43259,18 @@ ${indent}}` : "}";
     "fhir.x.body_site": [{ "type": 0, "value": "Anatomische locatie" }],
     "fhir.x.category": [{ "type": 0, "value": "Categorie" }],
     "fhir.x.code": [{ "type": 0, "value": "Code" }],
+    "fhir.x.collection.collected": [{ "type": 0, "value": "Afname" }],
+    "fhir.x.collection.collected_date_time": [{ "type": 0, "value": "Afnamedatum" }],
+    "fhir.x.collection.collected_period": [{ "type": 0, "value": "Afnameperiode" }],
+    "fhir.x.collection.collected_period.end": [{ "type": 0, "value": "Einde afname" }],
+    "fhir.x.collection.collected_period.start": [{ "type": 0, "value": "Begin afname" }],
     "fhir.x.component": [{ "type": 0, "value": "Onderliggende metingen" }],
+    "fhir.x.condition": [{ "type": 0, "value": "Probleem" }],
     "fhir.x.date": [{ "type": 0, "value": "Datum" }],
     "fhir.x.date_time": [{ "type": 0, "value": "Datum" }],
     "fhir.x.device": [{ "type": 0, "value": "Apparaat" }],
     "fhir.x.diagnosis": [{ "type": 0, "value": "Diagnosis" }],
+    "fhir.x.effective": [{ "type": 0, "value": "Datum" }],
     "fhir.x.effective_date_time": [{ "type": 0, "value": "Datum" }],
     "fhir.x.effective_period": [{ "type": 0, "value": "Periode" }],
     "fhir.x.email_addresses": [{ "type": 0, "value": "E-mailadres" }],
@@ -43260,9 +43292,10 @@ ${indent}}` : "}";
     "fhir.x.other": [{ "type": 0, "value": "Overig(e)" }],
     "fhir.x.participant": [{ "type": 0, "value": "Deelnemer" }],
     "fhir.x.patient": [{ "type": 0, "value": "Patiënt" }],
-    "fhir.x.performer": [{ "type": 0, "value": "Auteur" }],
+    "fhir.x.performer": [{ "type": 0, "value": "Zorgverlener" }],
     "fhir.x.period": [{ "type": 0, "value": "Periode" }],
     "fhir.x.practitioner": [{ "type": 0, "value": "Zorgverlener" }],
+    "fhir.x.relationship": [{ "type": 0, "value": "Relatiegegevens" }],
     "fhir.x.repeat_period_cyclical_schedule": [{ "type": 0, "value": "Herhaalperiode cyclisch schema" }],
     "fhir.x.source": [{ "type": 0, "value": "Bron" }],
     "fhir.x.status": [{ "type": 0, "value": "Status" }],
@@ -43272,14 +43305,15 @@ ${indent}}` : "}";
     "fhir.x.telecom": [{ "type": 0, "value": "Contactgegevens" }],
     "fhir.x.telephone_numbers": [{ "type": 0, "value": "Telefoonnummer" }],
     "fhir.x.title": [{ "type": 0, "value": "Titel" }],
-    "fhir.x.type": [{ "type": 0, "value": "Type" }]
+    "fhir.x.type": [{ "type": 0, "value": "Type" }],
+    "fhir.x.use": [{ "type": 0, "value": "Gebruik" }]
   };
   const r3ResourceLabels = {
     "r3.e_afspraak_appointment": [{ "type": 0, "value": "Afspraak" }],
     "r3.e_afspraak_appointment.appointment_type": [{ "type": 0, "value": "Contact type" }],
     "r3.e_afspraak_appointment.created": [{ "type": 0, "value": "Datum" }],
     "r3.e_afspraak_appointment.description": [{ "type": 0, "value": "Contact onderwerp" }],
-    "r3.e_afspraak_appointment.end": [{ "type": 0, "value": "Eind datum" }],
+    "r3.e_afspraak_appointment.end": [{ "type": 0, "value": "Einddatum" }],
     "r3.e_afspraak_appointment.incoming_referral": [{ "type": 0, "value": "Verwijzing" }],
     "r3.e_afspraak_appointment.indication": [{ "type": 0, "value": "Verrichting of probleem" }],
     "r3.e_afspraak_appointment.minutes_duration": [{ "type": 0, "value": "Contact duur in minuten" }],
@@ -43294,15 +43328,19 @@ ${indent}}` : "}";
     "r3.e_afspraak_appointment.reason": [{ "type": 0, "value": "Afwijkende uitslag" }],
     "r3.e_afspraak_appointment.service_category": [{ "type": 0, "value": "Contact categorie" }],
     "r3.e_afspraak_appointment.specialty": [{ "type": 0, "value": "Specialisme" }],
-    "r3.e_afspraak_appointment.start": [{ "type": 0, "value": "Begin datum" }],
+    "r3.e_afspraak_appointment.start": [{ "type": 0, "value": "Begindatum" }],
     "r3.e_afspraak_appointment.status": [{ "type": 0, "value": "Contact status" }],
+    "r3.e_afspraak_appointment.status.order_status": [{ "type": 0, "value": "Afspraak status" }],
     "r3.gp_diagnostic_result": [{ "type": 0, "value": "Diagnose" }],
+    "r3.gp_diagnostic_result.body_site": [{ "type": 0, "value": "Waar op het lichaam" }],
     "r3.gp_diagnostic_result.comment": [{ "type": 0, "value": "Toelichting" }],
+    "r3.gp_diagnostic_result.episode_of_care": [{ "type": 0, "value": "Hoort bij" }],
     "r3.gp_diagnostic_result.method": [{ "type": 0, "value": "Meetmethode" }],
+    "r3.gp_diagnostic_result.performer": [{ "type": 0, "value": "Uitgevoerd door" }],
     "r3.gp_diagnostic_result.related": [{ "type": 0, "value": "Gerelateerde meetuitslagen" }],
-    "r3.gp_diagnostic_result.related.target": [{ "type": 0, "value": "Gerelateerde meetuitslag" }],
-    "r3.gp_diagnostic_result.status.result_status_codelist": [{ "type": 0, "value": "Resultaat status" }],
-    "r3.gp_diagnostic_result.value": [{ "type": 0, "value": "Uitslag waarde" }],
+    "r3.gp_diagnostic_result.related.target": [{ "type": 0, "value": "Bijbehorende uitslagen" }],
+    "r3.gp_diagnostic_result.status.result_status_codelist": [{ "type": 0, "value": "Status van de uitslag" }],
+    "r3.gp_diagnostic_result.value": [{ "type": 0, "value": "Uitslag" }],
     "r3.gp_encounter": [{ "type": 0, "value": "Contact" }],
     "r3.gp_encounter_report.encounter": [{ "type": 0, "value": "Contact" }],
     "r3.gp_encounter_report.section": [{ "type": 0, "value": "Sectie" }],
@@ -43372,13 +43410,17 @@ ${indent}}` : "}";
     "r3.nl_core_careplan.activity": [{ "type": 0, "value": "Verpleegkundige handeling" }],
     "r3.nl_core_careplan.activity.nursing_intervention": [{ "type": 0, "value": "Verpleegkundige actie" }],
     "r3.nl_core_careplan.activity.nursing_intervention.comment": [{ "type": 0, "value": "Opmerkingen" }],
+    "r3.nl_core_careplan.activity.nursing_intervention.detail": [{ "type": 0, "value": "Interventiegegevens" }],
     "r3.nl_core_careplan.activity.nursing_intervention.detail.description": [{ "type": 0, "value": "Instructie" }],
     "r3.nl_core_careplan.activity.nursing_intervention.detail.scheduled_timing": [{ "type": 0, "value": "Frequentie" }],
     "r3.nl_core_careplan.activity.nursing_intervention.outcome_codeable_concept": [{ "type": 0, "value": "Zorgresultaat" }],
     "r3.nl_core_careplan.activity.nursing_intervention.reference": [{ "type": 0, "value": "Aanvrager" }],
+    "r3.nl_core_careplan.context": [{ "type": 0, "value": "Betreft" }],
     "r3.nl_core_careplan.goal": [{ "type": 0, "value": "Behandeldoel" }],
+    "r3.nl_core_careplan.period": [{ "type": 0, "value": "Periode" }],
     "r3.nl_core_careteam": [{ "type": 0, "value": "Zorgteam" }],
     "r3.nl_core_episodeofcare": [{ "type": 0, "value": "Episode" }],
+    "r3.nl_core_episodeofcare.diagnosis.condition": [{ "type": 0, "value": "Aandoening" }],
     "r3.nl_core_episodeofcare.type": [{ "type": 0, "value": "Concern label" }],
     "r3.nl_core_humanname": [{ "type": 0, "value": "Naam" }],
     "r3.nl_core_humanname.given.birth_name": [{ "type": 0, "value": "Voornaam" }],
@@ -43394,63 +43436,166 @@ ${indent}}` : "}";
     "r3.nl_core_patient.communication.language_proficiency": [{ "type": 0, "value": "Taalvaardigheid" }],
     "r3.nl_core_patient.communication.language_proficiency.level": [{ "type": 0, "value": "Niveau" }],
     "r3.nl_core_patient.communication.language_proficiency.type": [{ "type": 0, "value": "Type" }],
+    "r3.nl_core_patient.contact.relationship": [{ "type": 0, "value": "Relatiegegevens" }],
     "r3.nl_core_patient.contact.relationship.relationship": [{ "type": 0, "value": "Relatie" }],
     "r3.nl_core_patient.legal_status": [{ "type": 0, "value": "Juridische status" }],
     "r3.nl_core_patient.life_stance": [{ "type": 0, "value": "Levensovertuiging" }],
     "r3.nl_core_patient.nationality.code": [{ "type": 0, "value": "Nationaliteit" }],
     "r3.nl_core_practitionerrole": [{ "type": 0, "value": "Zorgverlener rol" }],
     "r3.nl_core_relatedperson": [{ "type": 0, "value": "Gerelateerd persoon" }],
+    "r3.zib_administration_agreement.additional_information": [{ "type": 0, "value": "Aanvullende informatie" }],
+    "r3.zib_administration_agreement.authored_on": [{ "type": 0, "value": "Afgesproken op" }],
+    "r3.zib_administration_agreement.dosage_instruction": [{ "type": 0, "value": "Doseerinstructie" }],
+    "r3.zib_administration_agreement.medication_reference": [{ "type": 0, "value": "Uw medicijn" }],
     "r3.zib_administration_agreement.performer": [{ "type": 0, "value": "Uitvoerder" }],
-    "r3.zib_administration_agreement.performer.actor": [{ "type": 0, "value": "Zorgverlener" }],
+    "r3.zib_administration_agreement.performer.actor": [{ "type": 0, "value": "Geregeld door uw apotheek" }],
     "r3.zib_administration_agreement.performer.on_behalf_of": [{ "type": 0, "value": "Op verzoek van" }],
     "r3.zib_administration_agreement.period_of_use": [{ "type": 0, "value": "Gebruiksperiode" }],
+    "r3.zib_administration_agreement.period_of_use.end": [{ "type": 0, "value": "Einddatum" }],
+    "r3.zib_administration_agreement.period_of_use.start": [{ "type": 0, "value": "Begindatum" }],
+    "r3.zib_administration_agreement.stop_type": [{ "type": 0, "value": "Beëindigingsreden" }],
+    "r3.zib_administration_schedule.repeat": [{ "type": 0, "value": "Herhaalgegevens" }],
+    "r3.zib_administration_schedule.repeat.frequency_max": [{ "type": 0, "value": "Niet meer dan" }],
+    "r3.zib_administration_schedule.repeat.time_of_day": [{ "type": 0, "value": "Wanneer op de dag" }],
     "r3.zib_advance_directive.comment": [{ "type": 0, "value": "Toelichting" }],
+    "r3.zib_advance_directive.date_time": [{ "type": 0, "value": "Geldig vanaf" }],
+    "r3.zib_advance_directive.disorder": [{ "type": 0, "value": "Gerelateerde aandoening" }],
+    "r3.zib_advance_directive.source": [{ "type": 0, "value": "Bron" }],
     "r3.zib_advance_directive.source.identifier": [{ "type": 0, "value": "Wilsverklaring document" }],
     "r3.zib_advance_directive.source.reference": [{ "type": 0, "value": "Wilsverklaring document" }],
     "r3.zib_alcohol_use.identifier": [{ "type": 0, "value": "Identificatie" }],
     "r3.zib_alcohol_use.subject": [{ "type": 0, "value": "Patiënt" }],
     "r3.zib_alert": [{ "type": 0, "value": "Alert" }],
+    "r3.zib_alert.author": [{ "type": 0, "value": "Zorgverlener" }],
+    "r3.zib_alert.code": [{ "type": 0, "value": "Waarschuwing" }],
     "r3.zib_alert.identifier": [{ "type": 0, "value": "Identificatie" }],
-    "r3.zib_allergy_intolerance.reaction.severity.severity_codelist": [{ "type": 0, "value": "Ernst" }],
+    "r3.zib_alert.period.end": [{ "type": 0, "value": "Einddatum" }],
+    "r3.zib_alert.period.start": [{ "type": 0, "value": "Vastgesteld op" }],
+    "r3.zib_allergy_intolerance.category.allergie_categorie_codelijst": [{ "type": 0, "value": "Soort allergie" }],
+    "r3.zib_allergy_intolerance.clinical_status.allergie_status_codelijst": [{ "type": 0, "value": "Heeft u er nog last van" }],
+    "r3.zib_allergy_intolerance.criticality.critical_extent_codelist": [{ "type": 0, "value": "Ernst van de allergie" }],
+    "r3.zib_allergy_intolerance.last_occurrence": [{ "type": 0, "value": "Laatste reactie" }],
+    "r3.zib_allergy_intolerance.note": [{ "type": 0, "value": "Toelichting" }],
+    "r3.zib_allergy_intolerance.onset_date_time": [{ "type": 0, "value": "Vastgesteld op" }],
+    "r3.zib_allergy_intolerance.reaction.manifestation": [{ "type": 0, "value": "Klachten" }],
+    "r3.zib_allergy_intolerance.reaction.severity.severity_codelist": [{ "type": 0, "value": "Ernst van de reactie" }],
+    "r3.zib_allergy_intolerance.verification_status": [{ "type": 0, "value": "Is het vastgesteld?" }],
+    "r3.zib_blood_pressure.blood_pressure": [{ "type": 0, "value": "Bloeddruk" }],
     "r3.zib_blood_pressure.component.diastolic_bp.value_quantity": [{ "type": 0, "value": "Diastolische bloeddruk" }],
-    "r3.zib_body_height.code": [{ "type": 0, "value": "Positie" }],
+    "r3.zib_blood_pressure.performer": [{ "type": 0, "value": "Gemeten door" }],
+    "r3.zib_body_height.code": [{ "type": 0, "value": "Manier van meten" }],
+    "r3.zib_body_height.performer": [{ "type": 0, "value": "Gemeten door" }],
+    "r3.zib_body_height.value_quantity": [{ "type": 0, "value": "Lengte" }],
     "r3.zib_body_weight.clothing": [{ "type": 0, "value": "Kleding" }],
+    "r3.zib_body_weight.performer": [{ "type": 0, "value": "Gemeten door" }],
+    "r3.zib_body_weight.value_quantity": [{ "type": 0, "value": "Gewicht" }],
+    "r3.zib_drug_use.component.drug_or_medication_type.value_codeable_concept": [{ "type": 0, "value": "Middel" }],
     "r3.zib_encounter.hospitalization": [{ "type": 0, "value": "Opname" }],
     "r3.zib_encounter.participant": [{ "type": 0, "value": "Zorgverlener" }],
+    "r3.zib_encounter.participant.individual": [{ "type": 0, "value": "Met wie" }],
+    "r3.zib_encounter.period.end": [{ "type": 0, "value": "Einddatum" }],
+    "r3.zib_encounter.period.start": [{ "type": 0, "value": "Begindatum" }],
+    "r3.zib_encounter.reason": [{ "type": 0, "value": "Reden" }],
+    "r3.zib_encounter.reason.text": [{ "type": 0, "value": "Reden" }],
     "r3.zib_family_situation.children": [{ "type": 0, "value": "Kinderen" }],
+    "r3.zib_family_situation.children.date_time": [{ "type": 0, "value": "Geboortedatum" }],
     "r3.zib_family_situation.children.living_at_home": [{ "type": 0, "value": "Thuiswonend" }],
+    "r3.zib_family_situation.component.number_of_children_living_at_home.value_quantity": [{ "type": 0, "value": "Thuiswonende kinderen" }],
+    "r3.zib_functional_or_mental_status.effective_period.start": [{ "type": 0, "value": "Vastgesteld op" }],
+    "r3.zib_general_measurement": [{ "type": 0, "value": "Meting" }],
+    "r3.zib_general_measurement.body_site": [{ "type": 0, "value": "Waar op het lichaam" }],
+    "r3.zib_general_measurement.comment": [{ "type": 0, "value": "Toelichting" }],
+    "r3.zib_general_measurement.method": [{ "type": 0, "value": "Meetmethode" }],
+    "r3.zib_general_measurement.performer": [{ "type": 0, "value": "Uitgevoerd door" }],
+    "r3.zib_general_measurement.related": [{ "type": 0, "value": "Gerelateerde meetuitslagen" }],
+    "r3.zib_general_measurement.related.target": [{ "type": 0, "value": "Bijbehorende uitslagen" }],
+    "r3.zib_general_measurement.status.result_status_codelist": [{ "type": 0, "value": "Status van de uitslag" }],
+    "r3.zib_general_measurement.value": [{ "type": 0, "value": "Uitslag" }],
     "r3.zib_help_from_others": [{ "type": 0, "value": "Hulp van anderen" }],
     "r3.zib_help_from_others.activity.detail": [{ "type": 0, "value": "Hulp van anderen" }],
+    "r3.zib_help_from_others.period.end": [{ "type": 0, "value": "Einddatum" }],
+    "r3.zib_help_from_others.period.start": [{ "type": 0, "value": "Begindatum" }],
+    "r3.zib_instructions_for_use.dose": [{ "type": 0, "value": "Per keer" }],
+    "r3.zib_instructions_for_use.max_dose_per_period": [{ "type": 0, "value": "Niet meer dan" }],
     "r3.zib_laboratory_test_result_observation.context": [{ "type": 0, "value": "Verband" }],
     "r3.zib_laboratory_test_result_observation.general_test_information": [{ "type": 0, "value": "Algemene testinformatie" }],
     "r3.zib_laboratory_test_result_observation.interpretation": [{ "type": 0, "value": "Interpretatie" }],
     "r3.zib_laboratory_test_result_observation.lab_test": [{ "type": 0, "value": "Laboratoriumtest" }],
-    "r3.zib_laboratory_test_result_observation.performer": [{ "type": 0, "value": "Zorgverlener" }],
     "r3.zib_laboratory_test_result_observation.reference_range.type": [{ "type": 0, "value": "Referentie type" }],
     "r3.zib_laboratory_test_result_observation.related.target": [{ "type": 0, "value": "Gerelateerde uitslag" }],
+    "r3.zib_laboratory_test_result_specimen": [{ "type": 0, "value": "Onderzoeksmateriaal" }],
     "r3.zib_laboratory_test_result_specimen.collection": [{ "type": 0, "value": "Afname" }],
+    "r3.zib_laboratory_test_result_specimen.collection.body_site": [{ "type": 0, "value": "Plek op uw lichaam" }],
     "r3.zib_laboratory_test_result_specimen.parent": [{ "type": 0, "value": "Monster" }],
+    "r3.zib_laboratory_test_result_specimen_isolate": [{ "type": 0, "value": "Micro-organisme" }],
     "r3.zib_laboratory_test_result_specimen_isolate.collection": [{ "type": 0, "value": "Afname" }],
-    "r3.zib_laboratory_test_result_specimen_isolate.collection.body_site.value": [{ "type": 0, "value": "Anatomische locatie" }],
-    "r3.zib_laboratory_test_result_specimen_isolate.parent": [{ "type": 0, "value": "Monster" }],
+    "r3.zib_laboratory_test_result_specimen_isolate.collection.body_site": [{ "type": 0, "value": "Plek op uw lichaam" }],
+    "r3.zib_laboratory_test_result_specimen_isolate.collection.body_site.value": [{ "type": 0, "value": "Plek op uw lichaam" }],
+    "r3.zib_laboratory_test_result_specimen_isolate.parent": [{ "type": 0, "value": "Gekweekt uit" }],
     "r3.zib_laboratory_test_result_substance": [{ "type": 0, "value": "Monstermateriaal" }],
+    "r3.zib_living_situation": [{ "type": 0, "value": "Woonsituatie" }],
+    "r3.zib_living_situation.comment": [{ "type": 0, "value": "Extra uitleg" }],
     "r3.zib_living_situation.effective": [{ "type": 0, "value": "Datum" }],
+    "r3.zib_living_situation.effective_datetime": [{ "type": 0, "value": "Laats bijgewerkt" }],
+    "r3.zib_living_situation.value_codeable_concept": [{ "type": 0, "value": "Woontype" }],
+    "r3.zib_medical_device.body_site": [{ "type": 0, "value": "Plek op uw lichaam" }],
     "r3.zib_medical_device.body_site.coding": [{ "type": 0, "value": "Codes" }],
     "r3.zib_medical_device.body_site.laterality": [{ "type": 0, "value": "Zijde" }],
     "r3.zib_medical_device.body_site.text": [{ "type": 0, "value": "Tekst" }],
-    "r3.zib_medical_device.indication_problem": [{ "type": 0, "value": "Indicatieprobleem" }],
-    "r3.zib_medical_device_product.expiration_date": [{ "type": 0, "value": "Expiratie datum" }],
-    "r3.zib_medical_device_product.lot_number": [{ "type": 0, "value": "Product ID (batch or lot number (10) part of the UDI)" }],
+    "r3.zib_medical_device.device": [{ "type": 0, "value": "Uw hulpmiddel" }],
+    "r3.zib_medical_device.health_care_provider": [{ "type": 0, "value": "Verstrekt door" }],
+    "r3.zib_medical_device.health_professional": [{ "type": 0, "value": "Zorgverlener" }],
+    "r3.zib_medical_device.indication_problem": [{ "type": 0, "value": "Reden" }],
+    "r3.zib_medical_device.note": [{ "type": 0, "value": "Toelichting" }],
+    "r3.zib_medical_device.when_used.end": [{ "type": 0, "value": "Niet meer in gebruik sinds" }],
+    "r3.zib_medical_device.when_used.start": [{ "type": 0, "value": "In gebruik sinds" }],
+    "r3.zib_medical_device_product.expiration_date": [{ "type": 0, "value": "Expiratiedatum" }],
+    "r3.zib_medical_device_product.lot_number": [{ "type": 0, "value": "Batchnummer" }],
+    "r3.zib_medical_device_product.note": [{ "type": 0, "value": "Productomschrijving" }],
+    "r3.zib_medical_device_product.type": [{ "type": 0, "value": "Soort hulpmiddel" }],
     "r3.zib_medical_device_product.udi": [{ "type": 0, "value": "Product ID" }],
     "r3.zib_medical_device_product.udi.carrier_hrf": [{ "type": 0, "value": "Product ID" }],
-    "r3.zib_medical_device_product.udi.device_identifier": [{ "type": 0, "value": "Product ID (application identifier (AI) (01) part of the udi)" }],
+    "r3.zib_medical_device_product.udi.device_identifier": [{ "type": 0, "value": "Productcode" }],
     "r3.zib_medical_device_request": [{ "type": 0, "value": "Medisch hulpmiddel aanvraag" }],
+    "r3.zib_medical_device_request.code": [{ "type": 0, "value": "Aangevraagd hulpmiddel" }],
+    "r3.zib_medical_device_request.code_codeable_concept": [{ "type": 0, "value": "Aangevraagd hulpmiddel" }],
+    "r3.zib_medical_device_request.code_reference": [{ "type": 0, "value": "Aangevraagd hulpmiddel" }],
+    "r3.zib_medical_device_request.occurrence": [{ "type": 0, "value": "Tijdstip/periode van uitvoering" }],
     "r3.zib_medical_device_request.occurrence_date_time": [{ "type": 0, "value": "Datum" }],
+    "r3.zib_medical_device_request.occurrence_period.end": [{ "type": 0, "value": "Einddatum" }],
+    "r3.zib_medical_device_request.occurrence_period.start": [{ "type": 0, "value": "Begindatum" }],
+    "r3.zib_medical_device_request.occurrence_timing.repeat.day_of_week": [{ "type": 0, "value": "Weekdagen" }],
+    "r3.zib_medical_device_request.occurrence_timing.repeat.duration": [{ "type": 0, "value": "Duur per keer" }],
+    "r3.zib_medical_device_request.occurrence_timing.repeat.frequency": [{ "type": 0, "value": "Frequentie" }],
+    "r3.zib_medical_device_request.occurrence_timing.repeat.period": [{ "type": 0, "value": "Interval" }],
+    "r3.zib_medical_device_request.occurrence_timing.repeat.time_of_day": [{ "type": 0, "value": "Wanneer op de dag" }],
+    "r3.zib_medical_device_request.occurrence_timing.repeat.when": [{ "type": 0, "value": "Dagdeel" }],
+    "r3.zib_medical_device_request.performer_type.health_professional_role": [{ "type": 0, "value": "Uitgevoerd door" }],
     "r3.zib_medical_device_request.requester": [{ "type": 0, "value": "Aangevraagd door" }],
-    "r3.zib_medication_use.effective_period.duration": [{ "type": 0, "value": "Tijdsduur" }],
-    "r3.zib_medication_use.information_source": [{ "type": 0, "value": "Informatiebron" }],
+    "r3.zib_medical_device_request.status.order_status": [{ "type": 0, "value": "Status van de aanvraag" }],
+    "r3.zib_medication_agreement.additional_information": [{ "type": 0, "value": "Aanvullende informatie" }],
+    "r3.zib_medication_agreement.authored_on": [{ "type": 0, "value": "Afgesproken op" }],
+    "r3.zib_medication_agreement.dosage_instruction": [{ "type": 0, "value": "Doseerinstructie" }],
+    "r3.zib_medication_agreement.medication_reference": [{ "type": 0, "value": "Uw medicijn" }],
+    "r3.zib_medication_agreement.period_of_use": [{ "type": 0, "value": "Gebruiksperiode" }],
+    "r3.zib_medication_agreement.period_of_use.end": [{ "type": 0, "value": "Einddatum" }],
+    "r3.zib_medication_agreement.period_of_use.start": [{ "type": 0, "value": "Begindatum" }],
+    "r3.zib_medication_agreement.reason_code": [{ "type": 0, "value": "Reden" }],
+    "r3.zib_medication_agreement.requester.agent": [{ "type": 0, "value": "Voorgeschreven door" }],
+    "r3.zib_medication_agreement.stop_type": [{ "type": 0, "value": "Beëindigingsreden" }],
+    "r3.zib_medication_use.as_agreed_indicator": [{ "type": 0, "value": "Gebruikt u het zoals afgesproken" }],
+    "r3.zib_medication_use.date_asserted": [{ "type": 0, "value": "Geregistreerd op" }],
+    "r3.zib_medication_use.effective_period.duration": [{ "type": 0, "value": "Duur" }],
+    "r3.zib_medication_use.effective_period.end": [{ "type": 0, "value": "Gestopt op" }],
+    "r3.zib_medication_use.effective_period.start": [{ "type": 0, "value": "Begonnen op" }],
+    "r3.zib_medication_use.information_source": [{ "type": 0, "value": "Gemeld door" }],
+    "r3.zib_medication_use.medication_reference": [{ "type": 0, "value": "Uw medicijn" }],
+    "r3.zib_medication_use.prescriber": [{ "type": 0, "value": "Voorgeschreven door" }],
     "r3.zib_medication_use.reason_code": [{ "type": 0, "value": "Reden gebruik" }],
+    "r3.zib_medication_use.reason_for_change_or_discontinuation_of_use": [{ "type": 0, "value": "Reden van stoppen of wijzigen" }],
+    "r3.zib_medication_use.status": [{ "type": 0, "value": "Gebruikt u het nu" }],
     "r3.zib_medication_use.subject": [{ "type": 0, "value": "Onderwerp" }],
+    "r3.zib_medication_use.taken": [{ "type": 0, "value": "Gebruikt u dit" }],
     "r3.zib_nutrition_advice.date_time": [{ "type": 0, "value": "Datum" }],
     "r3.zib_nutrition_advice.oral_diet": [{ "type": 0, "value": "Dieet" }],
     "r3.zib_nutrition_advice.oral_diet.fluid_consistency_type": [{ "type": 0, "value": "Consistentie" }],
@@ -43458,8 +43603,11 @@ ${indent}}` : "}";
     "r3.zib_nutrition_advice.oral_diet.texture.food_type": [{ "type": 0, "value": "Voedsel type" }],
     "r3.zib_nutrition_advice.oral_diet.texture.modifier": [{ "type": 0, "value": "Aangepast" }],
     "r3.zib_nutrition_advice.oral_diet.type": [{ "type": 0, "value": "Dieet type" }],
-    "r3.zib_nutrition_advice.orderer": [{ "type": 0, "value": "Auteur" }],
+    "r3.zib_nutrition_advice.orderer": [{ "type": 0, "value": "Zorgverlener" }],
+    "r3.zib_participation_in_society": [{ "type": 0, "value": "Meedoen in samenleving" }],
     "r3.zib_participation_in_society.component": [{ "type": 0, "value": "Participatie in maatschappij" }],
+    "r3.zib_participation_in_society.component.social_network.value_string": [{ "type": 0, "value": "Mensen om je heen" }],
+    "r3.zib_participation_in_society.component.work_situation.value_string": [{ "type": 0, "value": "Werk" }],
     "r3.zib_payer.beneficiary": [{ "type": 0, "value": "Onderwerp (Patiënt)" }],
     "r3.zib_problem": [{ "type": 0, "value": "Medische klacht" }],
     "r3.zib_problem.abatement_date_time": [{ "type": 0, "value": "Einddatum" }],
@@ -43472,34 +43620,44 @@ ${indent}}` : "}";
     "r3.zib_problem.note": [{ "type": 0, "value": "Extra uitleg" }],
     "r3.zib_problem.onset_date_time": [{ "type": 0, "value": "Startdatum" }],
     "r3.zib_problem.verification_status": [{ "type": 0, "value": "Bevestigd of vermoed" }],
-    "r3.zib_procedure.based_on": [{ "type": 0, "value": "Verrichting" }],
+    "r3.zib_procedure.based_on": [{ "type": 0, "value": "Lichaamsdeel" }],
     "r3.zib_procedure.body_site.procedure_laterality": [{ "type": 0, "value": "Zijde" }],
+    "r3.zib_procedure.code": [{ "type": 0, "value": "Behandeling" }],
     "r3.zib_procedure.focal_device": [{ "type": 0, "value": "Medisch hulpmiddel" }],
     "r3.zib_procedure.location": [{ "type": 0, "value": "Locatie" }],
     "r3.zib_procedure.performed_period": [{ "type": 0, "value": "Verrichting datum" }],
+    "r3.zib_procedure.performed_period.end": [{ "type": 0, "value": "Einddatum behandeling" }],
+    "r3.zib_procedure.performed_period.start": [{ "type": 0, "value": "Startdatum behandeling" }],
     "r3.zib_procedure.performer.actor": [{ "type": 0, "value": "Uitgevoerd door" }],
     "r3.zib_procedure.procedure_method": [{ "type": 0, "value": "Verrichting methode" }],
+    "r3.zib_procedure.reason_reference": [{ "type": 0, "value": "Reden van behandelingen" }],
     "r3.zib_procedure.report": [{ "type": 0, "value": "Resultaat" }],
     "r3.zib_procedure.subject": [{ "type": 0, "value": "Onderwerp (Patiënt)" }],
+    "r3.zib_procedure_request.body_site": [{ "type": 0, "value": "Lichaamsdeel" }],
     "r3.zib_procedure_request.body_site.procedure_laterality": [{ "type": 0, "value": "Zijde" }],
     "r3.zib_procedure_request.occurrence_date_time": [{ "type": 0, "value": "Datum" }],
     "r3.zib_procedure_request.occurrence_period": [{ "type": 0, "value": "Periode" }],
     "r3.zib_procedure_request.occurrence_timing.repeat": [{ "type": 0, "value": "Herhaling" }],
+    "r3.zib_procedure_request.occurrence_timing.repeat.period_unit": [{ "type": 0, "value": "Interval" }],
     "r3.zib_product.code": [{ "type": 0, "value": "Product" }],
-    "r3.zib_text_result.conclusion": [{ "type": 0, "value": "Tekst uitslag resultaat" }],
+    "r3.zib_text_result.conclusion": [{ "type": 0, "value": "Uitslag" }],
     "r3.zib_text_result.performer": [{ "type": 0, "value": "Uitvoerder" }],
-    "r3.zib_text_result.performer.actor": [{ "type": 0, "value": "Uitvoerder" }],
+    "r3.zib_text_result.performer.actor": [{ "type": 0, "value": "Uitgevoerd door" }],
+    "r3.zib_text_result.status": [{ "type": 0, "value": "Status van de uitslag" }],
+    "r3.zib_tobacco_use.component.typeOfTobaccoUsed.value_codeable_concept": [{ "type": 0, "value": "Status" }],
     "r3.zib_treatment_directive.additional_sources": [{ "type": 0, "value": "Aanvullende bronnen" }],
     "r3.zib_treatment_directive.additional_sources.value": [{ "type": 0, "value": "Aanvullende bronnen" }],
     "r3.zib_treatment_directive.comment": [{ "type": 0, "value": "Toelichting" }],
     "r3.zib_treatment_directive.consenting_party": [{ "type": 0, "value": "Toestemmende partij" }],
-    "r3.zib_treatment_directive.date_time": [{ "type": 0, "value": "Datum" }],
+    "r3.zib_treatment_directive.date_time": [{ "type": 0, "value": "Vastgelegd op" }],
     "r3.zib_treatment_directive.except_restrictions": [{ "type": 0, "value": "Beperkingen" }],
     "r3.zib_treatment_directive.patient": [{ "type": 0, "value": "Patiënt" }],
-    "r3.zib_treatment_directive.source_attachment": [{ "type": 0, "value": "Bron bijlage" }],
-    "r3.zib_treatment_directive.source_identifier": [{ "type": 0, "value": "Bron identificatie" }],
-    "r3.zib_treatment_directive.source_reference": [{ "type": 0, "value": "Bron referentie" }],
+    "r3.zib_treatment_directive.period.end": [{ "type": 0, "value": "Geldig tot" }],
+    "r3.zib_treatment_directive.period.start": [{ "type": 0, "value": "Geldig van" }],
+    "r3.zib_treatment_directive.treatment_permitted": [{ "type": 0, "value": "Wens" }],
     "r3.zib_treatment_directive.verification": [{ "type": 0, "value": "Verificatie" }],
+    "r3.zib_treatment_directive.verification.verification_date": [{ "type": 0, "value": "Laatst besproken op" }],
+    "r3.zib_treatment_directive.verification.verified_with": [{ "type": 0, "value": "Gecontroleerd door" }],
     "r3.zib_treatment_directive.verified": [{ "type": 0, "value": "Bevestigd" }],
     "r3.zib_treatment_objective.expressed_by": [{ "type": 0, "value": "Auteur" }],
     "r3.zib_treatment_objective.target.measure": [{ "type": 0, "value": "Streefwaarde / gewenste gezondheidstoestand" }],
@@ -43510,10 +43668,34 @@ ${indent}}` : "}";
     "r3.zib_vaccination_recommendation.subject": [{ "type": 0, "value": "Onderwerp (Patiënt)" }]
   };
   const r4ResourceLabels = {
+    "r4. imm_pharmaceutical_product.batch.lot_number": [{ "type": 0, "value": "Batchnummer" }],
+    "r4.bbs_document_reference.author.performer": [{ "type": 0, "value": "Uitvoerend zorgverlener" }],
     "r4.bbs_document_reference.content": [{ "type": 0, "value": "Inhoud" }],
+    "r4.bbs_document_reference.content.attachment.title": [{ "type": 0, "value": "Naam onderzoek" }],
     "r4.bbs_document_reference.content.format": [{ "type": 0, "value": "Formaat" }],
     "r4.bbs_document_reference.context": [{ "type": 0, "value": "Klinische context" }],
+    "r4.bbs_document_reference.context.event.modality": [{ "type": 0, "value": "Type beeld" }],
     "r4.bbs_document_reference.context.source_patient_info": [{ "type": 0, "value": "Patiënt informatie" }],
+    "r4.bbs_document_reference.date": [{ "type": 0, "value": "Onderzoeksdatum" }],
+    "r4.imm_pharmaceutical_product": [{ "type": 0, "value": "Farmaceutisch product" }],
+    "r4.imm_pharmaceutical_product.code.coding": [{ "type": 0, "value": "Product code" }],
+    "r4.imm_pharmaceutical_product.code.text": [{ "type": 0, "value": "Product code" }],
+    "r4.imm_pharmaceutical_product.description": [{ "type": 0, "value": "Omschrijving" }],
+    "r4.imm_pharmaceutical_product.form": [{ "type": 0, "value": "Farmaceutische vorm" }],
+    "r4.imm_pharmaceutical_product.ingredient": [{ "type": 0, "value": "Ingrediënt" }],
+    "r4.imm_pharmaceutical_product.ingredient.item_reference": [{ "type": 0, "value": "Ingrediënt" }],
+    "r4.imm_pharmaceutical_product.ingredient.strength": [{ "type": 0, "value": "Sterkte" }],
+    "r4.imm_vaccination_event": [{ "type": 0, "value": "Vaccinatie" }],
+    "r4.imm_vaccination_event.note.text": [{ "type": 0, "value": "Extra uitleg" }],
+    "r4.imm_vaccination_event.occurrence_date_time": [{ "type": 0, "value": "Datum van de vaccinatie" }],
+    "r4.imm_vaccination_event.performer.administrator.actor": [{ "type": 0, "value": "Zorgorganisatie" }],
+    "r4.imm_vaccination_event.pharmaceutical_product": [{ "type": 0, "value": "Farmaceutisch product" }],
+    "r4.imm_vaccination_event.protocol_applied": [{ "type": 0, "value": "Protocol toegepast" }],
+    "r4.imm_vaccination_event.protocol_applied.target_disease.target_disease": [{ "type": 0, "value": "De vaccinatie is tegen deze ziekte" }],
+    "r4.imm_vaccination_event.reason_code": [{ "type": 0, "value": "Vaccinatie" }],
+    "r4.imm_vaccination_event.reason_code.vaccination_indication": [{ "type": 0, "value": "Vaccinatie indicatie" }],
+    "r4.imm_vaccination_event.reason_code.vaccination_motive": [{ "type": 0, "value": "Vaccinatie aanleiding" }],
+    "r4.imm_vaccination_event.status": [{ "type": 0, "value": "Vaccinatie gekregen?" }],
     "r4.nl_core_address_information": [{ "type": 0, "value": "Adres informatie" }],
     "r4.nl_core_address_information.line": [{ "type": 0, "value": "Adres informatie" }],
     "r4.nl_core_address_information.line.house_number_addition": [{ "type": 0, "value": "Huisnummer toevoeging" }],
@@ -43534,19 +43716,8 @@ ${indent}}` : "}";
     "r4.nl_core_patient.deceased": [{ "type": 0, "value": "Overleden" }],
     "r4.nl_core_patient.identifier.bsn": [{ "type": 0, "value": "Bsn" }],
     "r4.nl_core_patient.nationality": [{ "type": 0, "value": "Nationaliteit" }],
-    "r4.nl_core_pharmaceutical_product.batch.lot_number": [{ "type": 0, "value": "Batch / Lotnummer" }],
-    "r4.nl_core_pharmaceutical_product.code.coding": [{ "type": 0, "value": "Product code" }],
-    "r4.nl_core_pharmaceutical_product.ingredient.item_reference": [{ "type": 0, "value": "Ingrediënt" }],
-    "r4.nl_core_vaccination_event.identifier": [{ "type": 0, "value": "Identificatienummer" }],
-    "r4.nl_core_vaccination_event.location": [{ "type": 0, "value": "Zorgaanbieder" }],
-    "r4.nl_core_vaccination_event.performer": [{ "type": 0, "value": "Zorgverlener" }],
-    "r4.nl_core_vaccination_event.pharmaceutical_product": [{ "type": 0, "value": "Inenting" }],
-    "r4.nl_core_vaccination_event.protocol_applied": [{ "type": 0, "value": "Protocol toegepast" }],
-    "r4.nl_core_vaccination_event.reason_code": [{ "type": 0, "value": "Vaccinatie reden" }],
-    "r4.nl_core_vaccination_event.route": [{ "type": 0, "value": "Toedieningsweg" }],
-    "r4.nl_core_vaccination_event.status": [{ "type": 0, "value": "Status" }],
-    "r4.nl_core_vaccination_event.vaccination_indication": [{ "type": 0, "value": "Vaccinatie indicatie" }],
-    "r4.nl_core_vaccination_event.vaccination_motive": [{ "type": 0, "value": "Vaccinatie aanleiding" }],
+    "r4.zib_contact_person.relationship": [{ "type": 0, "value": "Relatiegegevens" }],
+    "r4.zib_name_information.family": [{ "type": 0, "value": "Naamgegevens" }],
     "r4.zib_name_information.family.humanname_own_name": [{ "type": 0, "value": "Achternaam" }],
     "r4.zib_name_information.family.humanname_own_prefix": [{ "type": 0, "value": "Titels" }],
     "r4.zib_name_information.family.humanname_partner_name": [{ "type": 0, "value": "Voornaam partner" }],
@@ -43556,58 +43727,92 @@ ${indent}}` : "}";
     "r4.zib_name_information_given": [{ "type": 0, "value": "Naamgegevens" }],
     "r4.zib_name_information_given.given": [{ "type": 0, "value": "Roepnaam" }],
     "r4.zib_name_information_given.text": [{ "type": 0, "value": "Volledige naam" }],
-    "r4.zib_pharmaceutical_product.batch": [{ "type": 0, "value": "Batch" }],
-    "r4.zib_pharmaceutical_product.batch.expiration_date": [{ "type": 0, "value": "Batch vervaldatum" }],
-    "r4.zib_pharmaceutical_product.batch.lot_number": [{ "type": 0, "value": "Batch lotnummer" }],
-    "r4.zib_pharmaceutical_product.description": [{ "type": 0, "value": "Omschrijving" }],
-    "r4.zib_pharmaceutical_product.identifier": [{ "type": 0, "value": "Serienummer" }],
-    "r4.zib_pharmaceutical_product.ingredient.item": [{ "type": 0, "value": "Medicatie ingredient item" }]
+    "r4.zib_pharmaceutical_product.identifier": [{ "type": 0, "value": "Serienummer" }]
   };
   const summaryLabels = {
+    "summary.group_admission": [{ "type": 0, "value": "Opname" }],
+    "summary.group_belongs_to": [{ "type": 0, "value": "Waar het bij hoort" }],
+    "summary.group_contact_details": [{ "type": 0, "value": "Contactgegevens" }],
+    "summary.group_duration": [{ "type": 0, "value": "Wanneer en hoe lang" }],
+    "summary.group_good_to_know": [{ "type": 0, "value": "Goed om te weten" }],
+    "summary.group_measured_by": [{ "type": 0, "value": "Wie het heeft gemeten" }],
+    "summary.group_medication": [{ "type": 0, "value": "Uw medicijn" }],
+    "summary.group_performed_by": [{ "type": 0, "value": "Wie het heeft gedaan" }],
+    "summary.group_period": [{ "type": 0, "value": "Periode" }],
+    "summary.group_reason": [{ "type": 0, "value": "Waarom u dit medicijn gebruikt" }],
+    "summary.group_recorded_by": [{ "type": 0, "value": "Vastgelegd door" }],
+    "summary.group_related_documents": [{ "type": 0, "value": "Dit hoort er ook bij" }],
+    "summary.group_status": [{ "type": 0, "value": "Status" }],
+    "summary.group_validity": [{ "type": 0, "value": "Geldigheid" }],
+    "summary.group_when": [{ "type": 0, "value": "Wanneer" }],
+    "summary.group_where_and_who": [{ "type": 0, "value": "Waar en met wie" }],
+    "summary.group_where_collected": [{ "type": 0, "value": "Waar het is afgenomen" }],
+    "summary.group_who_when": [{ "type": 0, "value": "Wie en wanneer" }],
     "summary.options": [{ "type": 0, "value": "Opties" }],
     "summary.organization": [{ "type": 0, "value": "Zorgaanbieder" }],
     "summary.r3.e_afspraak_appointment.group_actor_title": [{ "type": 0, "value": "Met wie u de afspraak had" }],
-    "summary.r3.e_afspraak_appointment.show_details": [{ "type": 0, "value": "Bekijk alle afspraakgegevens" }],
     "summary.r3.ihe_mhd_minimal_document_reference.group_attachment": [{ "type": 0, "value": "Bijlage(n)" }],
     "summary.r3.ihe_mhd_minimal_document_reference.group_author": [{ "type": 0, "value": "Opgesteld door" }],
-    "summary.r3.ihe_mhd_minimal_document_reference.show_details": [{ "type": 0, "value": "Bekijk alle documentgegevens" }],
-    "summary.r3.nl_core_patient.group_author": [{ "type": 0, "value": "Vastgelegd door" }],
-    "summary.r3.nl_core_patient.group_contact_details": [{ "type": 0, "value": "Contactgegevens" }],
+    "summary.r3.nl_core_careplan.group_activity": [{ "type": 0, "value": "Actie " }, { "type": 1, "value": "index" }],
     "summary.r3.nl_core_patient.group_contacts": [{ "type": 0, "value": "Contactpersoon" }],
-    "summary.r3.nl_core_patient.show_details": [{ "type": 0, "value": "Bekijk alle persoonsgegevens" }],
+    "summary.r3.zib_alert.group_diagnosed_by": [{ "type": 0, "value": "Vastgelegd door" }],
+    "summary.r3.zib_allergy_intolerance.group_important_data": [{ "type": 0, "value": "Belangrijke data" }],
+    "summary.r3.zib_family_situation.group_child": [{ "type": 0, "value": "Kind " }, { "type": 1, "value": "index" }],
+    "summary.r3.zib_family_situation.group_children": [{ "type": 0, "value": "Kinderen" }],
+    "summary.r3.zib_functional_or_mental_status.code": [{ "type": 0, "value": "Onderwerp" }],
+    "summary.r3.zib_functional_or_mental_status.comment": [{ "type": 0, "value": "Extra uitleg" }],
+    "summary.r3.zib_functional_or_mental_status.group_period": [{ "type": 0, "value": "Belangrijke data" }],
+    "summary.r3.zib_functional_or_mental_status.value_codeable_concept": [{ "type": 0, "value": "Huidige status" }],
+    "summary.r3.zib_help_from_others.group_activity": [{ "type": 0, "value": "Hulp van anderen" }],
     "summary.r3.zib_instructions_for_use": [{ "type": 0, "value": "Instructies " }, { "type": 1, "value": "sequence" }],
-    "summary.r3.zib_instructions_for_use.dose": [{ "type": 0, "value": "Hoeveelheid per keer" }],
-    "summary.r3.zib_instructions_for_use.dose.high": [{ "type": 0, "value": "Maximaal" }],
-    "summary.r3.zib_instructions_for_use.dose.low": [{ "type": 0, "value": "Minimaal" }],
-    "summary.r3.zib_instructions_for_use.text": [{ "type": 0, "value": "Gebruiksaanwijzing" }],
     "summary.r3.zib_laboratory_test_result_observation.effective": [{ "type": 0, "value": "Datum van de uitslag" }],
-    "summary.r3.zib_laboratory_test_result_observation.effective.end": [{ "type": 0, "value": "Eind datum van de uitslag" }],
-    "summary.r3.zib_laboratory_test_result_observation.effective.start": [{ "type": 0, "value": "Begin datum van de uitslag" }],
+    "summary.r3.zib_laboratory_test_result_observation.effective.end": [{ "type": 0, "value": "Einddatum van de uitslag" }],
+    "summary.r3.zib_laboratory_test_result_observation.effective.start": [{ "type": 0, "value": "Begindatum van de uitslag" }],
     "summary.r3.zib_laboratory_test_result_observation.group_performer": [{ "type": 0, "value": "Test afgenomen door" }],
     "summary.r3.zib_laboratory_test_result_observation.group_test_details": [{ "type": 0, "value": "Details van de test" }],
     "summary.r3.zib_laboratory_test_result_observation.interpretation": [{ "type": 0, "value": "Interpretatie" }],
-    "summary.r3.zib_laboratory_test_result_observation.performer": [{ "type": 0, "value": "Zorgverlener" }],
     "summary.r3.zib_laboratory_test_result_observation.reference_range": [{ "type": 0, "value": "Referentiewaarden" }],
     "summary.r3.zib_laboratory_test_result_observation.reference_range.high": [{ "type": 0, "value": "Maximale waarde" }],
     "summary.r3.zib_laboratory_test_result_observation.reference_range.low": [{ "type": 0, "value": "Minimale waarde" }],
-    "summary.r3.zib_laboratory_test_result_observation.show_details": [{ "type": 0, "value": "Bekijk alle uitslaggegevens" }],
     "summary.r3.zib_laboratory_test_result_observation.specimen": [{ "type": 0, "value": "Materiaal" }],
     "summary.r3.zib_laboratory_test_result_observation.status": [{ "type": 0, "value": "Status" }],
     "summary.r3.zib_laboratory_test_result_observation.value": [{ "type": 0, "value": "Resultaat" }],
-    "summary.r3.zib_medication_use.group_period": [{ "type": 0, "value": "Periode van gebruik" }],
-    "summary.r3.zib_medication_use.group_prescriber": [{ "type": 0, "value": "Voorgeschreven door" }],
-    "summary.r3.zib_medication_use.prescriber": [{ "type": 0, "value": "Zorgverlener" }],
-    "summary.r3.zib_medication_use.show_details": [{ "type": 0, "value": "Bekijk alle medicijngegevens" }],
-    "summary.r3.zib_medication_use.status": [{ "type": 0, "value": "Status" }],
+    "summary.r3.zib_medical_device.group_provided_by": [{ "type": 0, "value": "Van wie u dit hulpmiddel heeft" }],
+    "summary.r3.zib_medical_device_request.group_frequency": [{ "type": 0, "value": "Hoe vaak u het gebruikt" }],
+    "summary.r3.zib_medical_device_request.group_requested_by": [{ "type": 0, "value": "Wie het heeft aangevraagd" }],
+    "summary.r3.zib_medication_use.group_use": [{ "type": 0, "value": "Gebruikt u dit?" }],
     "summary.r3.zib_problem.group_about": [{ "type": 0, "value": "Over de klacht" }],
     "summary.r3.zib_problem.group_body_site": [{ "type": 0, "value": "Anatomische locatie" }],
-    "summary.r3.zib_problem.group_health_professional": [{ "type": 0, "value": "Vastgelegd door" }],
-    "summary.r3.zib_problem.group_period_of_time": [{ "type": 0, "value": "Periode" }],
-    "summary.r3.zib_problem.show_details": [{ "type": 0, "value": "Bekijk alle probleem gegevens" }],
-    "summary.r4.nl_core_vaccination_event.group_performer": [{ "type": 0, "value": "Gegeven door" }],
-    "summary.r4.nl_core_vaccination_event.show_details": [{ "type": 0, "value": "Bekijk alle vaccinatiegegevens" }]
+    "summary.r3.zib_vaccination.vaccine_code": [{ "type": 0, "value": "Vaccin" }],
+    "summary.r3.zib_vaccination_recommendation.group_prescriber": [{ "type": 0, "value": "Aangevraagd door" }],
+    "summary.r3.zib_vaccination_recommendation.recommendation.vaccine_code": [{ "type": 0, "value": "Vaccinatie" }],
+    "summary.r4.bbs_document_reference.group_about": [{ "type": 0, "value": "Over het onderzoek" }],
+    "summary.r4.bbs_document_reference.group_patient": [{ "type": 0, "value": "Patiëntgegevens" }],
+    "summary.r4.imm_vaccination_event.group_performer": [{ "type": 0, "value": "Gegeven door" }],
+    "summary.r4.imm_vaccination_event.vaccine_code": [{ "type": 0, "value": "Vaccin" }],
+    "summary.show_details": [{ "type": 0, "value": "Bekijk alle gegevens" }]
   };
   const systemLabels = {
+    "system.code.http://hl7.org/fhir/admit-source|born": [{ "type": 0, "value": "In dit ziekenhuis geboren" }],
+    "system.code.http://hl7.org/fhir/admit-source|emd": [{ "type": 0, "value": "Spoedeisende hulp" }],
+    "system.code.http://hl7.org/fhir/admit-source|gp": [{ "type": 0, "value": "Huisarts" }],
+    "system.code.http://hl7.org/fhir/admit-source|hosp-trans": [{ "type": 0, "value": "Ander ziekenhuis" }],
+    "system.code.http://hl7.org/fhir/admit-source|mp": [{ "type": 0, "value": "Medisch specialist" }],
+    "system.code.http://hl7.org/fhir/admit-source|nursing": [{ "type": 0, "value": "Verpleeghuis" }],
+    "system.code.http://hl7.org/fhir/admit-source|other": [{ "type": 0, "value": "Overig" }],
+    "system.code.http://hl7.org/fhir/admit-source|outp": [{ "type": 0, "value": "Polikliniek" }],
+    "system.code.http://hl7.org/fhir/admit-source|psych": [{ "type": 0, "value": "GGZ-instelling" }],
+    "system.code.http://hl7.org/fhir/admit-source|rehab": [{ "type": 0, "value": "Revalidatiecentrum" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|aadvice": [{ "type": 0, "value": "Tegen advies in vertrokken" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|exp": [{ "type": 0, "value": "Overleden" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|home": [{ "type": 0, "value": "Thuis" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|hosp": [{ "type": 0, "value": "Ander ziekenhuis" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|long": [{ "type": 0, "value": "Instelling voor langdurige zorg" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|oth": [{ "type": 0, "value": "Overig" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|other-hcf": [{ "type": 0, "value": "Andere zorginstelling" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|psy": [{ "type": 0, "value": "GGZ-instelling" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|rehab": [{ "type": 0, "value": "Revalidatiecentrum" }],
+    "system.code.http://hl7.org/fhir/discharge-disposition|snf": [{ "type": 0, "value": "Verpleeghuis" }],
     "system.code.http://hl7.org/fhir/referencerange-meaning|follicular": [{ "type": 0, "value": "Folliculair stadium referentiewaarden" }],
     "system.code.http://hl7.org/fhir/referencerange-meaning|luteal": [{ "type": 0, "value": "Luteaal referentiewaarden" }],
     "system.code.http://hl7.org/fhir/referencerange-meaning|midcycle": [{ "type": 0, "value": "Middencyclus referentiewaarden" }],
@@ -43619,10 +43824,65 @@ ${indent}}` : "}";
     "system.code.http://hl7.org/fhir/referencerange-meaning|recommended": [{ "type": 0, "value": "Aanbevolen referentiewaarden" }],
     "system.code.http://hl7.org/fhir/referencerange-meaning|therapeutic": [{ "type": 0, "value": "Therapeutische referentiewaarden" }],
     "system.code.http://hl7.org/fhir/referencerange-meaning|treatment": [{ "type": 0, "value": "Behandelings referentiewaarden" }],
+    "system.code.http://hl7.org/fhir/v3/ActCode|AMB": [{ "type": 0, "value": "Poliklinisch contact" }],
+    "system.code.http://hl7.org/fhir/v3/ActCode|EMER": [{ "type": 0, "value": "Spoedeisende hulp" }],
+    "system.code.http://hl7.org/fhir/v3/ActCode|FLD": [{ "type": 0, "value": "Contact op locatie" }],
+    "system.code.http://hl7.org/fhir/v3/ActCode|HH": [{ "type": 0, "value": "Huisbezoek" }],
+    "system.code.http://hl7.org/fhir/v3/ActCode|IMP": [{ "type": 0, "value": "Opname" }],
+    "system.code.http://hl7.org/fhir/v3/ActCode|SS": [{ "type": 0, "value": "Dagopname" }],
+    "system.code.http://hl7.org/fhir/v3/ActCode|VR": [{ "type": 0, "value": "Digitaal contact" }],
+    "system.code.http://hl7.org/fhir/v3/ActStatus|aborted": [{ "type": 0, "value": "Niet nagekomen" }],
+    "system.code.http://hl7.org/fhir/v3/ActStatus|aborted_copy": [{ "type": 0, "value": "Geannuleerd" }],
+    "system.code.http://hl7.org/fhir/v3/ActStatus|active": [{ "type": 0, "value": "In afwachting van uitvoering" }],
+    "system.code.http://hl7.org/fhir/v3/ActStatus|cancelled": [{ "type": 0, "value": "Geannuleerd" }],
+    "system.code.http://hl7.org/fhir/v3/ActStatus|held": [{ "type": 0, "value": "Opgeschort" }],
+    "system.code.http://hl7.org/fhir/v3/ActStatus|new": [{ "type": 0, "value": "Order geplaatst" }],
+    "system.code.http://hl7.org/fhir/v3/NullFlavor|OTH": [{ "type": 0, "value": "Overig" }],
+    "system.code.http://hl7.org/fhir/v3/ParticipationType|ATND": [{ "type": 0, "value": "Behandelaar" }],
+    "system.code.http://hl7.org/fhir/v3/ParticipationType|CON": [{ "type": 0, "value": "Consulent" }],
+    "system.code.http://hl7.org/fhir/v3/ParticipationType|PRF": [{ "type": 0, "value": "Uitvoerder" }],
+    "system.code.http://hl7.org/fhir/v3/ParticipationType|REF": [{ "type": 0, "value": "Verwijzer" }],
+    "system.code.http://hl7.org/fhir/v3/ParticipationType|RESP": [{ "type": 0, "value": "Hoofdbehandelaar" }],
+    "system.code.http://hl7.org/fhir/v3/ParticipationType|SPRF": [{ "type": 0, "value": "Tweede uitvoerder" }],
+    "system.code.http://loinc.org|8302-2": [{ "type": 0, "value": "Staand gemeten" }],
+    "system.code.http://loinc.org|8306-3": [{ "type": 0, "value": "Liggend gemeten" }],
+    "system.code.http://snomed.info/sct|102538003": [{ "type": 0, "value": "Liggend" }],
+    "system.code.http://snomed.info/sct|10904000": [{ "type": 0, "value": "Staand" }],
+    "system.code.http://snomed.info/sct|183676005": [{ "type": 0, "value": "Overleden" }],
+    "system.code.http://snomed.info/sct|22232009": [{ "type": 0, "value": "Ander ziekenhuis" }],
+    "system.code.http://snomed.info/sct|24028007": [{ "type": 0, "value": "Rechts" }],
+    "system.code.http://snomed.info/sct|264362003": [{ "type": 0, "value": "Thuis" }],
+    "system.code.http://snomed.info/sct|284546000": [{ "type": 0, "value": "Hospice" }],
+    "system.code.http://snomed.info/sct|33586001": [{ "type": 0, "value": "Zittend" }],
+    "system.code.http://snomed.info/sct|385644000": [{ "type": 0, "value": "Aangevraagd" }],
+    "system.code.http://snomed.info/sct|385651009": [{ "type": 0, "value": "In uitvoering" }],
+    "system.code.http://snomed.info/sct|42665001": [{ "type": 0, "value": "Verpleeghuis" }],
+    "system.code.http://snomed.info/sct|442311008": [{ "type": 0, "value": "In dit ziekenhuis geboren" }],
+    "system.code.http://snomed.info/sct|445060000": [{ "type": 0, "value": "Tegen advies in vertrokken" }],
+    "system.code.http://snomed.info/sct|51440002": [{ "type": 0, "value": "Rechts en links" }],
+    "system.code.http://snomed.info/sct|62480006": [{ "type": 0, "value": "GGZ-instelling" }],
+    "system.code.http://snomed.info/sct|7771000": [{ "type": 0, "value": "Links" }],
+    "system.code.http://snomed.info/sct|80522000": [{ "type": 0, "value": "Revalidatiecentrum" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.15.1|appended": [{ "type": 0, "value": "Aanvullend" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.15.1|corrected": [{ "type": 0, "value": "Gecorrigeerd" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.15.1|final": [{ "type": 0, "value": "Definitief" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.15.1|pending": [{ "type": 0, "value": "Uitslag volgt" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.15.1|preliminary": [{ "type": 0, "value": "Voorlopig" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.16.1|appended": [{ "type": 0, "value": "Aanvullend" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.16.1|corrected": [{ "type": 0, "value": "Gecorrigeerd" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.16.1|final": [{ "type": 0, "value": "Definitief" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.16.1|pending": [{ "type": 0, "value": "Uitslag volgt" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.16.1|preliminary": [{ "type": 0, "value": "Voorlopig" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.8.1|DIAPER": [{ "type": 0, "value": "Luier" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.8.1|FULL": [{ "type": 0, "value": "Volledig gekleed" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.8.1|MINIMAL": [{ "type": 0, "value": "Lichte kleding / ondergoed" }],
+    "system.code.urn:oid:2.16.840.1.113883.2.4.3.11.60.40.4.8.1|UNDRESSED": [{ "type": 0, "value": "Zonder kleding" }],
     "system.system.urn:oid:2.16.840.1.113883.2.4.4.9": [{ "type": 0, "value": "G-Standaard Toedieningswegen (tabel 7)" }],
-    "system.value.http://unitsofmeasure.org|d": [{ "offset": 0, "options": { "one": { "value": [{ "type": 0, "value": "één dag" }] }, "other": { "value": [{ "style": null, "type": 2, "value": "value" }, { "type": 0, "value": " dagen" }] } }, "pluralType": "cardinal", "type": 6, "value": "value" }],
-    "system.value.http://unitsofmeasure.org|mmol/L": [{ "offset": 0, "options": { "one": { "value": [{ "style": null, "type": 2, "value": "value" }, { "type": 0, "value": " millimol per liter" }] }, "other": { "value": [{ "style": null, "type": 2, "value": "value" }, { "type": 0, "value": " millimol per liter" }] } }, "pluralType": "cardinal", "type": 6, "value": "value" }],
-    "system.value.urn:oid:2.16.840.1.113883.2.4.4.1.900.2|245": [{ "offset": 0, "options": { "one": { "value": [{ "style": null, "type": 2, "value": "value" }, { "type": 0, "value": " stuk" }] }, "other": { "value": [{ "style": null, "type": 2, "value": "value" }, { "type": 0, "value": " stuks" }] } }, "pluralType": "cardinal", "type": 6, "value": "value" }]
+    "system.value.http://unitsofmeasure.org|d": [{ "type": 6, "value": "value", "options": { "one": { "value": [{ "type": 0, "value": "één dag" }] }, "other": { "value": [{ "type": 2, "value": "value", "style": null }, { "type": 0, "value": " dagen" }] } }, "offset": 0, "pluralType": "cardinal" }],
+    "system.value.http://unitsofmeasure.org|mm[Hg]": [{ "type": 1, "value": "value" }, { "type": 0, "value": " mmHg" }],
+    "system.value.http://unitsofmeasure.org|mmol/L": [{ "type": 6, "value": "value", "options": { "one": { "value": [{ "type": 2, "value": "value", "style": null }, { "type": 0, "value": " millimol per liter" }] }, "other": { "value": [{ "type": 2, "value": "value", "style": null }, { "type": 0, "value": " millimol per liter" }] } }, "offset": 0, "pluralType": "cardinal" }],
+    "system.value.http://unitsofmeasure.org|wk": [{ "type": 6, "value": "value", "options": { "one": { "value": [{ "type": 0, "value": "één week" }] }, "other": { "value": [{ "type": 2, "value": "value", "style": null }, { "type": 0, "value": " weken" }] } }, "offset": 0, "pluralType": "cardinal" }],
+    "system.value.urn:oid:2.16.840.1.113883.2.4.4.1.900.2|245": [{ "type": 6, "value": "value", "options": { "one": { "value": [{ "type": 2, "value": "value", "style": null }, { "type": 0, "value": " stuk" }] }, "other": { "value": [{ "type": 2, "value": "value", "style": null }, { "type": 0, "value": " stuks" }] } }, "offset": 0, "pluralType": "cardinal" }]
   };
   const r3ResourceLabelsDefault = {
     "r3.gp_encounter": [{ "type": 0, "value": "Contact" }],
@@ -44092,6 +44352,8 @@ ${indent}}` : "}";
     "r3.zib_help_from_others.activity.detail.description": [{ "type": 0, "value": "Toelichting" }],
     "r3.zib_help_from_others.activity.detail.performer": [{ "type": 0, "value": "Hulpverlener" }],
     "r3.zib_help_from_others.activity.detail.scheduled_string": [{ "type": 0, "value": "Frequentie" }],
+    "r3.zib_help_from_others.period.end": [{ "type": 0, "value": "Einddatum" }],
+    "r3.zib_help_from_others.period.start": [{ "type": 0, "value": "Begindatum" }],
     "r3.zib_illness_perception": [{ "type": 0, "value": "Ziektebeleving" }],
     "r3.zib_illness_perception.component.coping_with_illness_by_family": [{ "type": 0, "value": "Omgaan met ziekteproces door naasten" }],
     "r3.zib_illness_perception.component.coping_with_illness_by_patient": [{ "type": 0, "value": "Omgaan met ziekteproces door patiënt" }],
@@ -44514,6 +44776,7 @@ ${indent}}` : "}";
     "r4.bbs_document_reference.master_identifier": [{ "type": 0, "value": "Verslaginformatie identificatienummer" }],
     "r4.bbs_document_reference.subject": [{ "type": 0, "value": "Patient" }],
     "r4.bbs_document_reference.type": [{ "type": 0, "value": "Verrichting type" }],
+    "r4.ext_imm_vaccination.pharmaceutical_product.value": [{ "type": 0, "value": "Farmaceutisch product" }],
     "r4.gp_encounter": [{ "type": 0, "value": "Contact" }],
     "r4.gp_encounter.class": [{ "type": 0, "value": "Contact type" }],
     "r4.gp_encounter.hospitalization.admit_source": [{ "type": 0, "value": "Herkomst" }],
@@ -44528,6 +44791,22 @@ ${indent}}` : "}";
     "r4.gp_encounter.reason_reference.comment_contact_reason": [{ "type": 0, "value": "Toelichting reden contact" }],
     "r4.gp_encounter.reason_reference.problem": [{ "type": 0, "value": "Probleem" }],
     "r4.gp_encounter.reason_reference.procedure": [{ "type": 0, "value": "Verrichting" }],
+    "r4.imm_pharmaceutical_product.batch.lot_number": [{ "type": 0, "value": "Batchnummer" }],
+    "r4.imm_pharmaceutical_product.identifier": [{ "type": 0, "value": "Serienummer" }],
+    "r4.imm_vaccination_event.dose_quantity": [{ "type": 0, "value": "Dosis" }],
+    "r4.imm_vaccination_event.identifier": [{ "type": 0, "value": "Identificatienummer" }],
+    "r4.imm_vaccination_event.location": [{ "type": 0, "value": "Locatie" }],
+    "r4.imm_vaccination_event.note.text": [{ "type": 0, "value": "Toelichting" }],
+    "r4.imm_vaccination_event.occurrence_date_time": [{ "type": 0, "value": "Vaccinatie datum" }],
+    "r4.imm_vaccination_event.patient": [{ "type": 0, "value": "Patient" }],
+    "r4.imm_vaccination_event.performer": [{ "type": 0, "value": "Toediener" }],
+    "r4.imm_vaccination_event.protocol_applied.target_disease.target_disease": [{ "type": 0, "value": "Ziekte waar tegen gevaccineerd wordt" }],
+    "r4.imm_vaccination_event.reason_code.vaccination_indication": [{ "type": 0, "value": "Vaccinatie indicatie" }],
+    "r4.imm_vaccination_event.reason_code.vaccination_motive": [{ "type": 0, "value": "Vaccinatie aanleiding" }],
+    "r4.imm_vaccination_event.route": [{ "type": 0, "value": "Toedieningsweg" }],
+    "r4.imm_vaccination_event.site": [{ "type": 0, "value": "Anatomische locatie" }],
+    "r4.imm_vaccination_event.status": [{ "type": 0, "value": "Status toediening" }],
+    "r4.imm_vaccination_event.vaccine_code": [{ "type": 0, "value": "Product code" }],
     "r4.nl_core_ability_to_dress_oneself": [{ "type": 0, "value": "Nl-core-ability to dress oneself" }],
     "r4.nl_core_ability_to_drink": [{ "type": 0, "value": "Nl-core-ability to drink" }],
     "r4.nl_core_ability_to_drink.drinking_limitations": [{ "type": 0, "value": "Nl-core-ability to drink.drinking limitations" }],
@@ -49371,11 +49650,12 @@ ${indent}}` : "}";
     };
   }
   function codingProps(value2) {
-    const { code: code2, display, system: system2 } = value2;
+    const { code: code2, display, system: system2, userSelected } = value2;
     return {
       code: code2,
       display,
-      system: system2
+      system: system2,
+      userSelected
     };
   }
   const coding$1 = createTypeParser((value2) => {
@@ -49794,17 +50074,21 @@ ${indent}}` : "}";
       typeExtension = `_${snakeCase(value2[0]._type)}`;
     }
     const labels = {
-      labelWithoutType: null,
+      label: null,
+      labelWithType: null,
       fhirXLabel: null,
-      fhirXLabelWithoutType: null
+      fhirXLabelWithType: null
     };
-    if (typeExtension && label.endsWith(typeExtension)) {
-      labels.labelWithoutType = label.substring(0, label.lastIndexOf(typeExtension));
+    if (typeExtension) {
+      labels.label = label.endsWith(typeExtension) ? label.substring(0, label.lastIndexOf(typeExtension)) : label;
+      labels.labelWithType = `${labels.label}${typeExtension}`;
+    } else {
+      labels.label = label;
     }
-    if (fhirXLabelRegexp.test(label)) {
-      labels.fhirXLabel = label.replace(fhirXLabelRegexp, "fhir.x.");
+    if (fhirXLabelRegexp.test(labels.label)) {
+      labels.fhirXLabel = labels.label.replace(fhirXLabelRegexp, "fhir.x.");
       if (typeExtension) {
-        labels.fhirXLabelWithoutType = labels.fhirXLabel.substring(0, labels.fhirXLabel.lastIndexOf(typeExtension));
+        labels.fhirXLabelWithType = `${labels.fhirXLabel}${typeExtension}`;
       }
     }
     return labels;
@@ -49812,21 +50096,16 @@ ${indent}}` : "}";
   function createLabelFormatter(intl2) {
     const hasMessage = (id) => Object.hasOwn(intl2.messages, id);
     return function formatLabel(label, value2, fallbackLabel) {
-      if (hasMessage(label)) {
-        return intl2.formatMessage({ id: label });
-      }
-      const { labelWithoutType, fhirXLabel, fhirXLabelWithoutType } = getFallbackLabels(label, value2);
-      if (labelWithoutType && hasMessage(labelWithoutType)) {
-        return intl2.formatMessage({ id: labelWithoutType });
-      }
-      if (fallbackLabel && hasMessage(fallbackLabel)) {
-        return intl2.formatMessage({ id: fallbackLabel });
-      }
-      if (fhirXLabel && hasMessage(fhirXLabel)) {
-        return intl2.formatMessage({ id: fhirXLabel });
-      }
-      if (fhirXLabelWithoutType && hasMessage(fhirXLabelWithoutType)) {
-        return intl2.formatMessage({ id: fhirXLabelWithoutType });
+      const { label: labelWithoutType, labelWithType, fhirXLabel, fhirXLabelWithType } = getFallbackLabels(label, value2);
+      const foundLabel = [
+        labelWithType,
+        labelWithoutType,
+        fallbackLabel,
+        fhirXLabelWithType,
+        fhirXLabel
+      ].find((candidate) => candidate && hasMessage(candidate));
+      if (foundLabel) {
+        return intl2.formatMessage({ id: foundLabel });
       }
       return intl2.formatMessage({ id: label });
     };
@@ -49855,9 +50134,255 @@ ${indent}}` : "}";
       baseProps: createBaseProps(intl2)
     };
   }
-  function isUiSchemaGroup(schema) {
-    return schema.children?.some((x) => typeof x.type === "string");
+  function isGroupNode(node) {
+    return "type" in node && (node.type === "HEALTH_UI_GROUP" || node.type === "HEALTH_UI_SUB_GROUP");
   }
+  function flattenDeepGroups(schema) {
+    const children = [];
+    for (const child of schema.children) {
+      if (!isGroupNode(child)) {
+        children.push(child);
+        continue;
+      }
+      const group = flattenTopLevelGroup(child);
+      if (group) {
+        children.push(group);
+      }
+    }
+    return { ...schema, children };
+  }
+  function flattenTopLevelGroup(group) {
+    const elements = [];
+    for (const node of group.children) {
+      if (isGroupNode(node)) {
+        const subGroup = flattenToSubGroup(node);
+        if (subGroup) {
+          elements.push(subGroup);
+        }
+        continue;
+      }
+      elements.push(asUiElement(node));
+    }
+    if (elements.length === 0) {
+      return void 0;
+    }
+    return { ...group, children: elements };
+  }
+  function flattenToSubGroup(group) {
+    const elements = [];
+    for (const node of group.children) {
+      if (isGroupNode(node)) {
+        const nested = flattenToSubGroup(node);
+        if (nested) {
+          elements.push(...nested.children);
+        }
+        continue;
+      }
+      elements.push(asUiElement(node));
+    }
+    if (elements.length === 0) {
+      return void 0;
+    }
+    if (isNullish(group.id) || isNullish(group.label)) {
+      throw new Error(`Nested draft group requires id and label to become a HEALTH_UI_SUB_GROUP. Received id: ${JSON.stringify(group.id)}, label: ${JSON.stringify(group.label)}`);
+    }
+    return {
+      type: "HEALTH_UI_SUB_GROUP",
+      id: group.id,
+      label: group.label,
+      children: elements
+    };
+  }
+  function asUiElement(node) {
+    if (node.type === "DICOM_VIEWER") {
+      throw new Error("Unexpected DICOM_VIEWER in group; run hoistRootElements first");
+    }
+    return node;
+  }
+  function flattenSingleSubGroups(schema) {
+    return {
+      ...schema,
+      children: schema.children.map((child) => isGroupNode(child) ? promoteLoneSubGroup(child) : child)
+    };
+  }
+  function promoteLoneSubGroup(group) {
+    const [onlyChild] = group.children;
+    if (group.children.length === 1 && onlyChild && isGroupNode(onlyChild) && onlyChild.type === "HEALTH_UI_SUB_GROUP") {
+      return subGroupToGroup(onlyChild);
+    }
+    return group;
+  }
+  function subGroupToGroup(subGroup) {
+    return {
+      type: "HEALTH_UI_GROUP",
+      id: subGroup.id,
+      label: subGroup.label,
+      children: subGroup.children
+    };
+  }
+  function hoistRootElements(schema) {
+    const children = [];
+    for (const child of schema.children) {
+      if (!isGroupNode(child)) {
+        children.push(child);
+        continue;
+      }
+      const { group, rootElements } = hoistFromGroup(child);
+      if (group) {
+        children.push(group);
+      }
+      children.push(...rootElements);
+    }
+    return { ...schema, children };
+  }
+  function hoistFromGroup(group) {
+    const elements = [];
+    const rootElements = [];
+    for (const node of group.children) {
+      if (node.type === "DICOM_VIEWER") {
+        rootElements.push(node);
+        continue;
+      }
+      if (isGroupNode(node)) {
+        const nested = hoistFromGroup(node);
+        if (nested.group) {
+          elements.push(nested.group);
+        }
+        rootElements.push(...nested.rootElements);
+        continue;
+      }
+      elements.push(node);
+    }
+    if (elements.length === 0) {
+      return { group: void 0, rootElements };
+    }
+    return {
+      group: { ...group, children: elements },
+      rootElements
+    };
+  }
+  function isEmptyNode(node) {
+    if (isGroupNode(node)) {
+      return node.children.every(isEmptyNode);
+    }
+    switch (node.type) {
+      case "REFERENCE_VALUE":
+        return isNullish(node.reference) && isNullish(node.display);
+      case "DETAILS_LINK":
+      case "REFERENCE_LINK":
+        return false;
+      case "DOWNLOAD_BINARY":
+        return isNullish(node.reference);
+      case "SINGLE_VALUE":
+        return isNullish(node.value?.display);
+      case "MULTIPLE_VALUES":
+        return isNullish(node.value) || !node.value.flat().length;
+      case "DOWNLOAD_LINK":
+      case "DICOM_VIEWER":
+        return isNullish(node.url);
+      default:
+        throw new Error(`Unknown UI entry type: ${JSON.stringify(node)}`);
+    }
+  }
+  function processGroup(group, context) {
+    return {
+      ...group,
+      children: group.children.map((entry) => {
+        if (isGroupNode(entry)) {
+          return processGroup(entry, context);
+        }
+        return isEmptyNode(entry) && !["DOWNLOAD_LINK", "DOWNLOAD_BINARY", "DICOM_VIEWER"].includes(entry.type) ? {
+          id: entry.id,
+          label: entry.label,
+          type: "EMPTY_VALUE",
+          display: context.formatMessage("fhir.empty_value")
+        } : entry;
+      })
+    };
+  }
+  function setEmptyEntries(context) {
+    return (schema) => ({
+      ...schema,
+      children: schema.children.map((child) => isGroupNode(child) ? processGroup(child, context) : child)
+    });
+  }
+  const untranslatedLabelRegexp = /^(r3|r4|fhir)\./;
+  function translateGroupLabels(context) {
+    return (schema) => ({
+      ...schema,
+      children: schema.children.map((child) => isGroupNode(child) ? translateGroup(context, child) : child)
+    });
+  }
+  function translateLabel(context, label) {
+    if (label && untranslatedLabelRegexp.test(label)) {
+      return context.formatLabel(label, null);
+    }
+    return label;
+  }
+  function translateGroup(context, group) {
+    const { type, id, label, children, ...rest } = group;
+    return {
+      type,
+      ...!isNullish(id) ? { id } : {},
+      ...!isNullish(label) ? { label: translateLabel(context, label) } : {},
+      ...rest,
+      children: children.map((child) => isGroupNode(child) ? translateGroup(context, child) : child)
+    };
+  }
+  function finalizeSchema(context) {
+    return (schema) => {
+      const withRootElements = hoistRootElements(schema);
+      const withBoundedGroups = flattenDeepGroups(withRootElements);
+      const withoutWrappers = flattenSingleSubGroups(withBoundedGroups);
+      const withLabels = translateGroupLabels(context)(withoutWrappers);
+      return setEmptyEntries(context)(withLabels);
+    };
+  }
+  const milliseconds = /T\d\d:\d\d:\d\d\.\d+/i;
+  const seconds = /T\d\d:\d\d:\d\d/i;
+  const minutes = /T\d\d:\d\d/i;
+  const hours = /T\d\d/i;
+  const dateRegexp = /^\d\d\d\d-\d\d-\d\d/;
+  const month = /^\d\d\d\d-\d\d/;
+  const year = /^\d\d\d\d/;
+  const timezone = /(([+-][\d:]+)|Z)$/i;
+  function getDateFormatOptions(dateString, isSummary = false) {
+    const hasMilliseconds = milliseconds.test(dateString);
+    const hasSeconds = hasMilliseconds || seconds.test(dateString);
+    const hasMinutes = hasSeconds || minutes.test(dateString);
+    const hasHours = hasMinutes || hours.test(dateString);
+    const hasDate = dateRegexp.test(dateString);
+    const hasMonth = hasDate || month.test(dateString);
+    const hasYear = hasMonth || year.test(dateString);
+    const hasTimezone = hasHours && timezone.test(dateString);
+    return {
+      year: hasYear ? "numeric" : void 0,
+      month: hasMonth ? "long" : void 0,
+      day: hasDate ? "numeric" : void 0,
+      hour: hasHours ? "numeric" : void 0,
+      minute: hasMinutes ? "numeric" : void 0,
+      ...!isSummary && {
+        second: hasSeconds ? "numeric" : void 0,
+        fractionalSecondDigits: hasMilliseconds ? 3 : void 0,
+        timeZoneName: hasTimezone ? "shortOffset" : void 0
+      }
+    };
+  }
+  const date$1 = ({ intl: { locale }, isSummary }) => (value2) => {
+    if (isNullish(value2))
+      return;
+    const date2 = new Date(value2);
+    const dateTimeFormat = new Intl.DateTimeFormat(locale, getDateFormatOptions(value2, isSummary));
+    try {
+      return dateTimeFormat.format(date2);
+    } catch (_error) {
+      return `${value2}`;
+    }
+  };
+  const date$2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+    __proto__: null,
+    date: date$1
+  }, Symbol.toStringTag, { value: "Module" }));
   function getChildren(value2) {
     if (isNullish(value2))
       return [];
@@ -49866,24 +50391,6 @@ ${indent}}` : "}";
     }
     return value2.children;
   }
-  function isEmptyUiEntry(uiField) {
-    switch (uiField.type) {
-      case "REFERENCE_VALUE":
-        return isNullish(uiField.reference) && isNullish(uiField.display);
-      case "REFERENCE_LINK":
-      case "DOWNLOAD_BINARY":
-        return isNullish(uiField.reference);
-      case "SINGLE_VALUE":
-        return isNullish(uiField.value?.display);
-      case "MULTIPLE_VALUES":
-      case "MULTIPLE_GROUPED_VALUES":
-        return isNullish(uiField.value) || !uiField.value.flat().length;
-      case "DOWNLOAD_LINK":
-        return isNullish(uiField.url);
-      default:
-        throw new Error(`Unknown UI entry type: ${JSON.stringify(uiField)}`);
-    }
-  }
   function numberToString(value2) {
     if (isNullish(value2))
       return;
@@ -49891,56 +50398,93 @@ ${indent}}` : "}";
   }
   function optional(elements) {
     if (Array.isArray(elements)) {
-      return elements.filter((x) => !isEmptyUiEntry(x));
+      return elements.filter((x) => !isEmptyNode(x));
     }
-    return isEmptyUiEntry(elements) ? [] : [elements];
+    return isEmptyNode(elements) ? [] : [elements];
   }
-  function processGroup(group, { formatMessage: formatMessage2 }) {
-    return {
-      ...group,
-      children: group.children.map((entry) => {
-        return isEmptyUiEntry(entry) && !["DOWNLOAD_LINK", "DOWNLOAD_BINARY"].includes(entry.type) ? {
-          id: entry.id,
-          label: entry.label,
-          type: "SINGLE_VALUE",
-          value: { display: formatMessage2("fhir.empty_value") }
-        } : entry;
-      })
-    };
-  }
-  function setEmptyEntries(context) {
-    return (schema) => {
-      if (Array.isArray(schema)) {
-        return schema.map((x) => processGroup(x, context));
-      }
-      if (isUiSchemaGroup(schema)) {
-        return processGroup(schema, context);
-      }
-      return {
-        ...schema,
-        children: schema.children.map((x) => processGroup(x, context))
-      };
-    };
-  }
-  const attachment = ({ formatMessage: formatMessage2 }) => (value2) => {
-    const label = value2?.title ?? formatMessage2("fhir.unknown");
-    if (isBinaryReference(value2?.url)) {
-      return {
-        id: label,
-        type: "DOWNLOAD_BINARY",
-        label,
-        reference: value2?.url
-      };
+  const systemValue = ({ formatMessage: formatMessage2, hasMessage }) => (value2) => {
+    if (isNullish(value2))
+      return;
+    const { system: system2, code: code2, value: quantityValue, unit } = value2;
+    const countI18nKey = `system.value.${system2}|${code2}`;
+    const numberString = numberToString(quantityValue);
+    if (hasMessage(countI18nKey)) {
+      return formatMessage2(countI18nKey, { value: numberString });
     }
-    return {
-      id: label,
-      type: "DOWNLOAD_LINK",
-      label,
-      url: value2?.url
-    };
+    if (unit) {
+      return `${numberString} ${unit}`;
+    }
+    return numberString;
   };
-  function isBinaryReference(value2) {
-    return value2?.startsWith("Binary/");
+  function valueWithUnit$1(value2, unit) {
+    if (isNullish(value2))
+      return;
+    const valueString = numberToString(value2);
+    if (isNullish(unit))
+      return valueString;
+    return `${valueString} ${unit}`;
+  }
+  function valueWithMaxValue(value2, maxValue) {
+    if (isNullish(value2))
+      return;
+    const valueString = numberToString(value2);
+    if (isNullish(maxValue))
+      return valueString;
+    return `${valueString} / ${numberToString(maxValue)}`;
+  }
+  const value = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
+    __proto__: null,
+    valueWithMaxValue,
+    valueWithUnit: valueWithUnit$1
+  }, Symbol.toStringTag, { value: "Module" }));
+  function createComplexUiTypeMap(ui) {
+    return {
+      timing: ui.timing,
+      sampledData: ui.sampledData
+    };
+  }
+  function createMultipleUiTypeMap(ui) {
+    return {
+      annotation: ui.annotation,
+      code: ui.code,
+      codeableConcept: ui.codeableConcept,
+      coding: ui.coding,
+      dateTime: ui.dateTime,
+      identifier: ui.identifier,
+      instant: ui.instant,
+      reference: ui.reference,
+      string: ui.string,
+      quantity: ui.quantity,
+      duration: ui.duration
+    };
+  }
+  function createSingleUiTypeMap(ui) {
+    return {
+      annotation: ui.annotation,
+      attachment: ui.attachment,
+      boolean: ui.boolean,
+      code: ui.code,
+      codeableConcept: ui.codeableConcept,
+      coding: ui.coding,
+      date: ui.date,
+      dateTime: ui.dateTime,
+      decimal: ui.decimal,
+      duration: ui.duration,
+      identifier: ui.identifier,
+      instant: ui.instant,
+      integer: ui.integer,
+      integer64: ui.integer64,
+      period: ui.period,
+      positiveInt: ui.positiveInt,
+      quantity: ui.quantity,
+      range: ui.range,
+      ratio: ui.ratio,
+      reference: ui.reference,
+      simpleQuantity: ui.simpleQuantity,
+      string: ui.string,
+      time: ui.time,
+      unsignedInt: ui.unsignedInt
+    };
   }
   const annotationDisplay = (value2) => {
     return {
@@ -49960,6 +50504,36 @@ ${indent}}` : "}";
       value: annotationDisplay(value2),
       type: "SINGLE_VALUE"
     };
+  };
+  function isDicomAttachment(value2) {
+    return value2?.contentType === "application/dicom+json";
+  }
+  function isBinaryReference(value2) {
+    return value2?.url?.startsWith("Binary/");
+  }
+  const attachment = ({ formatMessage: formatMessage2, isSummary }) => (_label, value2) => {
+    const label = value2?.title ?? formatMessage2("fhir.unknown");
+    if (isDicomAttachment(value2)) {
+      return isSummary ? [{ id: label, type: "DICOM_VIEWER", label, url: value2?.url }] : [];
+    }
+    if (isBinaryReference(value2)) {
+      return [
+        {
+          id: label,
+          type: "DOWNLOAD_BINARY",
+          label,
+          reference: value2?.url
+        }
+      ];
+    }
+    return [
+      {
+        id: label,
+        type: "DOWNLOAD_LINK",
+        label,
+        url: value2?.url
+      }
+    ];
   };
   const boolean = ({ baseProps, formatMessage: formatMessage2 }) => (label, value2, options = {}) => {
     const truthyString = value2?.value ? formatMessage2("fhir.boolean.true") : formatMessage2("fhir.boolean.false");
@@ -50059,70 +50633,42 @@ ${indent}}` : "}";
       value: formatCoding(value2)
     };
   };
+  function findPreferredCoding(codeableConcept2) {
+    const { coding: coding2 } = codeableConcept2;
+    let preferredCoding = coding2.find((c) => c.userSelected === true);
+    if (!preferredCoding) {
+      const codingsWithDisplay = coding2.filter((c) => c.display);
+      const snomedCoding = codingsWithDisplay.find((c) => c.system === "http://snomed.info/sct");
+      preferredCoding = snomedCoding ?? codingsWithDisplay[0] ?? coding2[0];
+    }
+    return preferredCoding;
+  }
   const codeableConcept = (context) => (label, value2, options = {}) => {
     const { baseProps } = context;
     const formatCoding = codingToDisplay(context);
     const formatCodeableConcept = (value3) => {
-      return value3?.coding.map(formatCoding);
+      if (!value3) {
+        return void 0;
+      }
+      const { text } = value3;
+      if (text) {
+        return { display: text };
+      }
+      return formatCoding(findPreferredCoding(value3));
     };
     if (Array.isArray(value2)) {
       return {
         ...baseProps(label, value2, options),
-        type: "MULTIPLE_GROUPED_VALUES",
+        type: "MULTIPLE_VALUES",
         value: value2.map(formatCodeableConcept).filter(isNonNullish)
       };
     }
     return {
       ...baseProps(label, value2, options),
-      type: "MULTIPLE_VALUES",
+      type: "SINGLE_VALUE",
       value: formatCodeableConcept(value2)
     };
   };
-  const milliseconds = /T\d\d:\d\d:\d\d\.\d+/i;
-  const seconds = /T\d\d:\d\d:\d\d/i;
-  const minutes = /T\d\d:\d\d/i;
-  const hours = /T\d\d/i;
-  const dateRegexp = /^\d\d\d\d-\d\d-\d\d/;
-  const month = /^\d\d\d\d-\d\d/;
-  const year = /^\d\d\d\d/;
-  const timezone = /(([+-][\d:]+)|Z)$/i;
-  function getDateFormatOptions(dateString, isSummary = false) {
-    const hasMilliseconds = milliseconds.test(dateString);
-    const hasSeconds = hasMilliseconds || seconds.test(dateString);
-    const hasMinutes = hasSeconds || minutes.test(dateString);
-    const hasHours = hasMinutes || hours.test(dateString);
-    const hasDate = dateRegexp.test(dateString);
-    const hasMonth = hasDate || month.test(dateString);
-    const hasYear = hasMonth || year.test(dateString);
-    const hasTimezone = hasHours && timezone.test(dateString);
-    return {
-      year: hasYear ? "numeric" : void 0,
-      month: hasMonth ? "long" : void 0,
-      day: hasDate ? "numeric" : void 0,
-      hour: hasHours ? "numeric" : void 0,
-      minute: hasMinutes ? "numeric" : void 0,
-      ...!isSummary && {
-        second: hasSeconds ? "numeric" : void 0,
-        fractionalSecondDigits: hasMilliseconds ? 3 : void 0,
-        timeZoneName: hasTimezone ? "shortOffset" : void 0
-      }
-    };
-  }
-  const date$1 = ({ intl: { locale }, isSummary }) => (value2) => {
-    if (isNullish(value2))
-      return;
-    const date2 = new Date(value2);
-    const dateTimeFormat = new Intl.DateTimeFormat(locale, getDateFormatOptions(value2, isSummary));
-    try {
-      return dateTimeFormat.format(date2);
-    } catch (_error) {
-      return `${value2}`;
-    }
-  };
-  const date$2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-    __proto__: null,
-    date: date$1
-  }, Symbol.toStringTag, { value: "Module" }));
   const date = (i18nContext) => (label, value2, options = {}) => {
     return {
       id: label,
@@ -50154,26 +50700,20 @@ ${indent}}` : "}";
       value: { display: numberToString(value2?.value) }
     };
   };
-  const systemValue = ({ formatMessage: formatMessage2, hasMessage }) => (value2) => {
-    if (isNullish(value2))
-      return;
-    const { system: system2, code: code2, value: quantityValue, unit } = value2;
-    const countI18nKey = `system.value.${system2}|${code2}`;
-    const numberString = numberToString(quantityValue);
-    if (hasMessage(countI18nKey)) {
-      return formatMessage2(countI18nKey, { value: numberString });
-    }
-    if (unit) {
-      return `${numberString} ${unit}`;
-    }
-    return numberString;
-  };
   const quantity = (context) => (label, value2, options = {}) => {
     const { baseProps } = context;
+    const formatSystemValue = systemValue(context);
+    if (Array.isArray(value2)) {
+      return {
+        ...baseProps(label, value2, options),
+        type: "MULTIPLE_VALUES",
+        value: value2.map(formatSystemValue).filter(isNonNullish).map((display) => ({ display }))
+      };
+    }
     return {
       ...baseProps(label, value2, options),
       type: `SINGLE_VALUE`,
-      value: { display: systemValue(context)(value2) }
+      value: { display: formatSystemValue(value2) }
     };
   };
   const duration = quantity;
@@ -50331,6 +50871,7 @@ ${indent}}` : "}";
     const formatPositiveInt = positiveInt(context);
     const formatString = string(context);
     return {
+      type: "HEALTH_UI_GROUP",
       id: label,
       label: formatLabel(label, null, "fhir.sample_data"),
       children: [
@@ -50389,6 +50930,7 @@ ${indent}}` : "}";
     const uiString = string(context);
     const uiUnsignedInt = unsignedInt(context);
     return {
+      type: "HEALTH_UI_GROUP",
       id: label,
       label: formatLabel(label, null, "fhir.timing"),
       children: [
@@ -50443,6 +50985,7 @@ ${indent}}` : "}";
   function getTypes(context) {
     return {
       annotation: annotation(context),
+      attachment: attachment(context),
       boolean: boolean(context),
       code: code(context),
       codeableConcept: codeableConcept(context),
@@ -50478,44 +51021,18 @@ ${indent}}` : "}";
     for (type in typeUiFunctions) {
       const key = `${prefix}${upperFirst(type)}`;
       if (key in value2 && isNonNullish(value2[key])) {
-        const uiValue = typeUiFunctions[type](label, value2[key]);
+        const typeExtension = `${snakeCase(type)}`;
+        const uiValue = typeUiFunctions[type](
+          `${label}_${typeExtension}`,
+          value2[key]
+          // eslint-disable-line @typescript-eslint/no-explicit-any
+        );
         const elements = Array.isArray(uiValue) ? uiValue : [uiValue];
-        return elements.map((x) => isUiSchemaGroup(x) ? x.children : x).flat();
+        return elements.map((x) => isGroupNode(x) ? x.children : x).flat();
       }
     }
     return [];
   };
-  function valueWithUnit$1(value2, unit) {
-    if (isNullish(value2))
-      return;
-    const valueString = numberToString(value2);
-    if (isNullish(unit))
-      return valueString;
-    return `${valueString} ${unit}`;
-  }
-  function valueWithMaxValue(value2, maxValue) {
-    if (isNullish(value2))
-      return;
-    const valueString = numberToString(value2);
-    if (isNullish(maxValue))
-      return valueString;
-    return `${valueString} / ${numberToString(maxValue)}`;
-  }
-  const value = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
-    __proto__: null,
-    valueWithMaxValue,
-    valueWithUnit: valueWithUnit$1
-  }, Symbol.toStringTag, { value: "Module" }));
-  const format = {
-    ...value,
-    ...date$2
-  };
-  function createFormatHelpers(context) {
-    return {
-      date: date$1(context),
-      ...value
-    };
-  }
   const valueWithMax = ({ baseProps }) => (label, value2, max2) => {
     return {
       ...baseProps(label, value2),
@@ -50534,8 +51051,7 @@ ${indent}}` : "}";
     return {
       valueWithMax: valueWithMax(context),
       valueWithUnit: valueWithUnit(context),
-      oneOfValueX: oneOfValueX(context),
-      attachment: attachment(context)
+      oneOfValueX: oneOfValueX(context)
     };
   }
   function createUiHelpers(context) {
@@ -50547,48 +51063,68 @@ ${indent}}` : "}";
       }
     };
   }
+  function extractDisplayFromUiElement(element) {
+    switch (element.type) {
+      case "SINGLE_VALUE":
+        return element.value?.display;
+      case "MULTIPLE_VALUES":
+        return element?.value?.[0]?.display;
+      case "REFERENCE_VALUE":
+      case "EMPTY_VALUE":
+        return element.display;
+      case "DOWNLOAD_LINK":
+      case "DOWNLOAD_BINARY":
+      case "DICOM_VIEWER":
+        return element.label;
+      default:
+        return;
+    }
+  }
+  function createCardTitleFormatter(uiContext) {
+    const { formatMessage: formatMessage2 } = uiContext;
+    const ui = createUiHelpers(uiContext);
+    const singleUiTypeMap = createSingleUiTypeMap(ui);
+    return function cardTitle(value2, fallback) {
+      const usedValue = Array.isArray(value2) ? value2[0] : value2;
+      if (!usedValue) {
+        return formatMessage2(fallback);
+      }
+      const helper = singleUiTypeMap[usedValue._type];
+      const result = helper(fallback, value2);
+      const element = Array.isArray(result) ? result[0] : result;
+      return extractDisplayFromUiElement(element) ?? formatMessage2(fallback);
+    };
+  }
+  const format = {
+    ...value,
+    ...date$2
+  };
+  function createFormatHelpers(context) {
+    return {
+      date: date$1(context),
+      systemValue: systemValue(context),
+      ...value
+    };
+  }
+  function getSafeConsoleMethod(method) {
+    const consoleMethod = console?.[method];
+    if (typeof consoleMethod === "function") {
+      return consoleMethod.bind(console);
+    }
+    return () => {
+    };
+  }
+  const consoleLogger = {
+    debug: getSafeConsoleMethod("debug"),
+    info: getSafeConsoleMethod("info"),
+    warn: getSafeConsoleMethod("warn"),
+    error: getSafeConsoleMethod("error")
+  };
   function createUiElementHelper(uiContext) {
     const ui = createUiHelpers(uiContext);
-    const singleUiTypeMap = {
-      annotation: ui.annotation,
-      attachment: (_label, value2) => ui.attachment(value2),
-      boolean: ui.boolean,
-      code: ui.code,
-      codeableConcept: ui.codeableConcept,
-      coding: ui.coding,
-      date: ui.date,
-      dateTime: ui.dateTime,
-      decimal: ui.decimal,
-      duration: ui.duration,
-      identifier: ui.identifier,
-      instant: ui.instant,
-      integer: ui.integer,
-      integer64: ui.integer64,
-      period: ui.period,
-      positiveInt: ui.positiveInt,
-      quantity: ui.quantity,
-      range: ui.range,
-      ratio: ui.ratio,
-      reference: ui.reference,
-      simpleQuantity: ui.simpleQuantity,
-      string: ui.string,
-      time: ui.time,
-      unsignedInt: ui.unsignedInt,
-      // complex types
-      timing: ui.timing,
-      sampledData: ui.sampledData
-    };
-    const multipleUiTypeMap = {
-      annotation: ui.annotation,
-      code: ui.code,
-      codeableConcept: ui.codeableConcept,
-      coding: ui.coding,
-      dateTime: ui.dateTime,
-      identifier: ui.identifier,
-      instant: ui.instant,
-      reference: ui.reference,
-      string: ui.string
-    };
+    const singleUiTypeMap = createSingleUiTypeMap(ui);
+    const complexUiTypeMap = createComplexUiTypeMap(ui);
+    const multipleUiTypeMap = createMultipleUiTypeMap(ui);
     return function createUiElement(label, value2) {
       if (Array.isArray(value2)) {
         const uiHelper2 = multipleUiTypeMap[value2[0]._type];
@@ -50597,14 +51133,18 @@ ${indent}}` : "}";
         }
         return map(value2, (x) => createUiElement(label, x), true);
       }
-      const uiHelper = singleUiTypeMap[value2._type];
-      if (!uiHelper) {
-        throw new Error(`No ui helper found for type "${value2._type}"`);
+      const complexHelper = complexUiTypeMap[value2._type];
+      if (complexHelper) {
+        return complexHelper(label, value2);
       }
-      return uiHelper(label, value2);
+      const uiHelper = singleUiTypeMap[value2._type];
+      if (uiHelper) {
+        return uiHelper(label, value2);
+      }
+      throw new Error(`No ui helper found for type "${value2._type}"`);
     };
   }
-  function createGeneratorContext(uiContext, rootPath, fhirVersion) {
+  function createGeneratorContext(uiContext, rootPath, fhirVersion, log3 = consoleLogger) {
     const { formatMessage: formatMessage2, formatLabel, baseProps } = uiContext;
     const createUiElement = createUiElementHelper(uiContext);
     return {
@@ -50613,15 +51153,13 @@ ${indent}}` : "}";
       createUiElement,
       fhirVersion,
       rootPath,
-      baseProps
+      baseProps,
+      log: log3
     };
   }
   function getProfileKey(fhirVersion, profile2) {
     const name = profile2.split("/").pop();
     return `${fhirVersion.toLowerCase()}.${snakeCase(name)}`;
-  }
-  function getUiElements(elements) {
-    return elements.map((x) => isUiSchemaGroup(x) ? x.children : x).flat();
   }
   function isOrHasExtensionsDeep(value2) {
     if (isNullish(value2)) {
@@ -50713,9 +51251,10 @@ ${indent}}` : "}";
     if (extraUiElements.length) {
       return [
         {
+          type: "HEALTH_UI_GROUP",
           id: path,
           label: path,
-          children: getUiElements(elements)
+          children: elements
         }
       ];
     }
@@ -50742,9 +51281,10 @@ ${indent}}` : "}";
     if (path !== context.rootPath && elements.length > 1) {
       return [
         {
+          type: "HEALTH_UI_GROUP",
           id: path,
           label: path,
-          children: getUiElements(elements)
+          children: elements
         }
       ];
     }
@@ -50756,6 +51296,7 @@ ${indent}}` : "}";
     if (isMgoElement(value2)) {
       path = getProfileKey(context.fhirVersion, value2._profile);
       group = {
+        type: "HEALTH_UI_GROUP",
         id: path,
         label: getProfileKey(context.fhirVersion, value2._profile),
         children: []
@@ -50770,41 +51311,34 @@ ${indent}}` : "}";
     } else if (typeof value2 === "object") {
       elements = processObject(context, path, value2);
     } else {
-      console.error(`Failed to process path: ${path} with value:`, value2);
+      context.log.error(`Failed to process path: ${path} with value:`, value2);
     }
     if (group) {
-      group.children = getUiElements(elements);
+      group.children = elements;
       return [group];
     }
     return elements;
   }
-  const untranslatedLabelRegexp = /^(r3|r4|fhir)\./;
   const generateUiSchema = (resource, context) => {
     const { formatMessage: formatMessage2 } = context;
     const { id: _id, referenceId: _referenceId, resourceType: _resourceType, profile: profile2, fhirVersion, ...rest } = resource;
     const rootPath = getProfileKey(fhirVersion, profile2);
     const generatorContext = createGeneratorContext(context, rootPath, fhirVersion);
     const defaultGroup = {
+      type: "HEALTH_UI_GROUP",
       children: []
     };
     const groups = [defaultGroup];
     const elements = processValue(generatorContext, rootPath, rest);
     for (const element of elements) {
-      if (isUiSchemaGroup(element)) {
-        groups.push({
-          ...element,
-          // We only translate the group labels at the last moment.
-          // Otherwise groups within other groups might be missing translations for their label
-          // even though that label is never actually used as their contents will be merged
-          // into their parent group.
-          label: untranslatedLabelRegexp.test(element.label) ? context.formatLabel(element.label, null) : element.label
-        });
+      if (isGroupNode(element)) {
+        groups.push(element);
       } else {
         defaultGroup.children.push(element);
       }
     }
     for (const group of groups) {
-      group.children.sort((a, b) => a.label.localeCompare(b.label));
+      group.children.sort((a, b) => (a.label ?? "").localeCompare(b.label ?? ""));
     }
     return {
       label: formatMessage2(rootPath),
@@ -50815,7 +51349,7 @@ ${indent}}` : "}";
     const resourceTyped = value2;
     return !!resourceTyped?.resourceType && !!resourceTyped?.profile;
   }
-  const profile$14 = "http://fhir.nl/fhir/StructureDefinition/nl-core-observation";
+  const profile$15 = "http://fhir.nl/fhir/StructureDefinition/nl-core-observation";
   function parseNlCoreObservationBase(resource) {
     return {
       identifier: map(resource.identifier, identifier$1),
@@ -50843,7 +51377,7 @@ ${indent}}` : "}";
   function parseNlCoreObservation(resource) {
     const { effectiveDateTime, effectivePeriod, identifier: identifier2, performer, subject } = parseNlCoreObservationBase(resource);
     return {
-      ...resourceMeta(resource, profile$14, "R3"),
+      ...resourceMeta(resource, profile$15, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
       identifier: identifier2,
       subject,
@@ -50853,11 +51387,50 @@ ${indent}}` : "}";
     };
   }
   const nlCoreObservation = {
-    profile: profile$14,
+    profile: profile$15,
     parse: parseNlCoreObservation,
     uiSchema: generateUiSchema
   };
-  const profile$13 = "http://nictiz.nl/fhir/StructureDefinition/zib-GeneralMeasurement";
+  const i18n$M = "r3.zib_general_measurement";
+  const summary$K = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$M,
+      label: card$J(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...ui.oneOfValueX(`${i18n$M}.value`, resource),
+            ...optional(ui.codeableConcept(`${i18n$M}.status.result_status_codelist`, resource.status.resultStatusCodelist)),
+            ...ui.oneOfValueX(`fhir.x.effective`, resource, "effective"),
+            ...optional(ui.codeableConcept(`${i18n$M}.body_site`, resource.bodySite)),
+            ...optional(ui.reference(`${i18n$M}.related.target`, map(resource.related, (related) => related.target))),
+            ...optional(ui.string(`${i18n$M}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_performed_by`,
+          label: formatMessage2(`summary.group_performed_by`),
+          children: [
+            ...optional(ui.reference(`${i18n$M}.performer`, resource.performer)),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$J = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$M),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectiveDateTime?.value ?? resource.effectivePeriod?.start)
+    };
+  };
+  const profile$14 = "http://nictiz.nl/fhir/StructureDefinition/zib-GeneralMeasurement";
   function parseZibGeneralMeasurementBase(resource) {
     return {
       // HCIM GeneralMeasurement-v3.0(2017EN)
@@ -50879,19 +51452,68 @@ ${indent}}` : "}";
   }
   function parseZibGeneralMeasurement(resource) {
     return {
-      ...resourceMeta(resource, profile$13, "R3"),
+      ...resourceMeta(resource, profile$14, "R3"),
       ...parseZibGeneralMeasurementBase(resource)
     };
   }
   const zibGeneralMeasurement = {
-    profile: profile$13,
+    profile: profile$14,
     parse: parseZibGeneralMeasurement,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$K,
+    card: card$J
   };
-  const profile$12 = "http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult";
+  const i18n$L = "r3.gp_diagnostic_result";
+  const summary$J = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$L,
+      label: card$I(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...ui.oneOfValueX(`${i18n$L}.value`, resource),
+            ...optional(ui.codeableConcept(`${i18n$L}.status.result_status_codelist`, resource.status.resultStatusCodelist)),
+            ...ui.oneOfValueX(`fhir.x.effective`, resource, "effective"),
+            ...optional(ui.codeableConcept(`${i18n$L}.body_site`, resource.bodySite)),
+            ...optional(ui.string(`${i18n$L}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_belongs_to`,
+          label: formatMessage2(`summary.group_belongs_to`),
+          children: [
+            ...optional(ui.reference(`${i18n$L}.episode_of_care`, resource.episodeOfCare)),
+            ...optional(ui.reference(`${i18n$L}.related.target`, map(resource.related, (related) => related.target)))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_performed_by`,
+          label: formatMessage2(`summary.group_performed_by`),
+          children: [
+            ...optional(ui.reference(`${i18n$L}.performer`, resource.performer)),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$I = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$L),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectiveDateTime?.value ?? resource.effectivePeriod?.start)
+    };
+  };
+  const profile$13 = "http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult";
   function parseGpDiagnosticResult(resource) {
     return {
-      ...resourceMeta(resource, profile$12, "R3"),
+      ...resourceMeta(resource, profile$13, "R3"),
       ...parseZibGeneralMeasurementBase(resource),
       episodeOfCare: extensionMultiple(
         resource,
@@ -50902,11 +51524,63 @@ ${indent}}` : "}";
     };
   }
   const gpDiagnosticResult = {
-    profile: profile$12,
+    profile: profile$13,
     parse: parseGpDiagnosticResult,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$J,
+    card: card$I
   };
-  const profile$11 = "http://nictiz.nl/fhir/StructureDefinition/zib-Encounter";
+  const i18n$K = "r3.zib_encounter";
+  const summary$I = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const [start, end] = ui.period(`${i18n$K}.period`, resource.period);
+    const diagnoses = ui.reference(`${i18n$K}.diagnosis.condition`, resource.diagnosis?.map((x) => x.condition).filter(isNonNullish));
+    return {
+      id: i18n$K,
+      label: card$H(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...optional(diagnoses),
+            ...optional(ui.codeableConcept(`${i18n$K}.reason`, resource.reason)),
+            start,
+            ...optional(end)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_where_and_who`,
+          label: formatMessage2(`summary.group_where_and_who`),
+          children: [
+            ui.reference(`${i18n$K}.service_provider`, resource.serviceProvider),
+            ...optional(ui.reference(`${i18n$K}.participant.individual`, resource.participant?.map((x) => x.individual).filter(isNonNullish))),
+            common.organization(context, context.organization)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_admission`,
+          label: formatMessage2(`summary.group_admission`),
+          children: [
+            ...optional(ui.codeableConcept(`${i18n$K}.hospitalization.admit_source`, resource.hospitalization.admitSource)),
+            ...optional(ui.codeableConcept(`${i18n$K}.hospitalization.discharge_disposition`, resource.hospitalization.dischargeDisposition))
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$H = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    const condition = resource.diagnosis?.[0]?.condition;
+    return {
+      title: cardTitle(condition ?? resource.class, i18n$K),
+      description: context.organization?.name,
+      detail: format2.date(resource.period?.start)
+    };
+  };
+  const profile$12 = "http://nictiz.nl/fhir/StructureDefinition/zib-Encounter";
   function parseZibEncounterBase(resource) {
     return {
       // HCIM BasicElements-v1.0(2017EN)
@@ -50936,33 +51610,73 @@ ${indent}}` : "}";
   }
   function parseZibEncounter(resource) {
     return {
-      ...resourceMeta(resource, profile$11, "R3"),
+      ...resourceMeta(resource, profile$12, "R3"),
       ...parseZibEncounterBase(resource)
     };
   }
   const zibEncounter = {
-    profile: profile$11,
+    profile: profile$12,
     parse: parseZibEncounter,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$I,
+    card: card$H
   };
-  const profile$10 = "http://nictiz.nl/fhir/StructureDefinition/gp-Encounter";
+  const profile$11 = "http://nictiz.nl/fhir/StructureDefinition/gp-Encounter";
   function parseGpEncounter(resource) {
     return {
-      ...resourceMeta(resource, profile$10, "R3"),
+      ...resourceMeta(resource, profile$11, "R3"),
       ...parseZibEncounterBase(resource)
     };
   }
   const gpEncounter = {
-    profile: profile$10,
+    profile: profile$11,
     parse: parseGpEncounter,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$I,
+    card: card$H
   };
-  const profile$$ = "http://nictiz.nl/fhir/StructureDefinition/gp-EncounterReport";
+  const i18n$J = "r3.gp_encounter_report";
+  const summary$H = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$J,
+      label: card$G(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          label: formatMessage2(`summary.group_who_when`),
+          children: [
+            ui.reference("fhir.x.author", resource.author),
+            ui.dateTime("fhir.x.date_time", resource.date),
+            ...optional(ui.code("fhir.x.status", resource.status, {
+              i18nCode: "r3.observation.status"
+            })),
+            common.organization(context, context.organization)
+          ]
+        },
+        ...(resource.section ?? []).map((section) => ({
+          type: "HEALTH_UI_GROUP",
+          id: `${i18n$J}.section`,
+          label: ui.codeableConcept("fhir.x.code", section.code).value?.display ?? formatMessage2(`${i18n$J}.section`),
+          children: [ui.reference(`${i18n$J}.section.entry`, section.entry)]
+        })),
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$G = (resource, context) => {
+    const { cardTitle } = context;
+    return {
+      title: cardTitle(resource.encounter ?? resource.title, i18n$J),
+      description: context.organization?.name
+    };
+  };
+  const profile$10 = "http://nictiz.nl/fhir/StructureDefinition/gp-EncounterReport";
   function parseGpEncounterReport(resource) {
     return {
-      ...resourceMeta(resource, profile$$, "R3"),
+      ...resourceMeta(resource, profile$10, "R3"),
       identifier: identifier$1(resource.identifier),
-      status: string$1(resource.status),
+      status: code$1(resource.status),
       type: map(resource.type.coding, coding$1),
       encounter: reference$1(resource.encounter),
       date: dateTime$1(resource.date),
@@ -50975,18 +51689,35 @@ ${indent}}` : "}";
     };
   }
   const gpEncounterReport = {
-    profile: profile$$,
+    profile: profile$10,
     parse: parseGpEncounterReport,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$H,
+    card: card$G
   };
-  function omitUndefined(value2) {
-    return Object.fromEntries(Object.entries(value2).filter(([_, propValue]) => propValue !== void 0));
-  }
-  const profile$_ = "http://nictiz.nl/fhir/StructureDefinition/gp-JournalEntry";
+  const profile$$ = "http://nictiz.nl/fhir/StructureDefinition/gp-JournalEntry";
   function parseGpJournalEntry(resource) {
     const { identifier: identifier2, subject, effectiveDateTime, effectivePeriod, performer, valueString } = parseNlCoreObservationBase(resource);
+    const components = parseObservationComponents(resource.component, {
+      ICPC_S: {
+        coding: {
+          system: "http://hl7.org/fhir/v3/ActCode",
+          // NOSONAR
+          code: "ADMDX"
+        },
+        type: "codeableConcept"
+      },
+      ICPC_E: {
+        coding: {
+          system: "http://hl7.org/fhir/v3/ActCode",
+          // NOSONAR
+          code: "DISDX"
+        },
+        type: "codeableConcept"
+      }
+    });
     return {
-      ...resourceMeta(resource, profile$_, "R3"),
+      ...resourceMeta(resource, profile$$, "R3"),
       identifier: identifier2,
       subject,
       performer,
@@ -51002,28 +51733,14 @@ ${indent}}` : "}";
         // NOSONAR
         "reference"
       ),
-      component: parseObservationComponents(resource.component, {
-        ICPC_S: {
-          coding: {
-            system: "http://hl7.org/fhir/v3/ActCode",
-            // NOSONAR
-            code: "ADMDX"
-          },
-          type: "codeableConcept"
-        },
-        ICPC_E: {
-          coding: {
-            system: "http://hl7.org/fhir/v3/ActCode",
-            // NOSONAR
-            code: "DISDX"
-          },
-          type: "codeableConcept"
-        }
+      component: components && omitUndefined({
+        ICPC_S: components.ICPC_S?.[0],
+        ICPC_E: components.ICPC_E?.[0]
       })
     };
   }
   const gpJournalEntry = {
-    profile: profile$_,
+    profile: profile$$,
     parse: parseGpJournalEntry,
     uiSchema: generateUiSchema
   };
@@ -51120,14 +51837,15 @@ ${indent}}` : "}";
     Snomed2["RESISTANT"] = "30714006";
     Snomed2["SUSCEPTIBLE"] = "131196009";
   })(Snomed || (Snomed = {}));
-  const i18n$a = "r3.zib_laboratory_test_result_observation";
-  const summary$8 = (resource, context) => {
-    const { ui, formatMessage: formatMessage2 } = context;
-    const formatSystemCode = systemCode(context);
+  const i18n$I = "r3.zib_laboratory_test_result_observation";
+  const summary$G = (resource, context) => {
+    const { ui, formatMessage: formatMessage2, cardTitle } = context;
     const referenceRangeSummary = map(resource.referenceRange, (referenceRange) => {
+      const groupLabel = cardTitle(referenceRange.type, "summary.r3.zib_laboratory_test_result_observation.reference_range");
       return {
-        id: `summary.${i18n$a}.reference_range`,
-        label: formatSystemCode(referenceRange.type?.coding[0]) ?? formatMessage2("summary.r3.zib_laboratory_test_result_observation.reference_range"),
+        type: "HEALTH_UI_GROUP",
+        id: `summary.${i18n$I}.reference_range`,
+        label: groupLabel,
         children: [
           ...ui.range(`summary.r3.zib_laboratory_test_result_observation.reference_range`, {
             _type: "range",
@@ -51137,41 +51855,43 @@ ${indent}}` : "}";
       };
     }, true);
     return {
-      id: i18n$a,
-      label: capitalize(resource.code?.coding.at(0)?.display) || formatMessage2(i18n$a),
+      id: i18n$I,
+      label: cardTitle(resource.code, i18n$I),
       children: [
         {
-          id: `summary.${i18n$a}.default`,
+          type: "HEALTH_UI_GROUP",
           children: [
-            ...ui.oneOfValueX(`summary.${i18n$a}.effective`, resource, "effective"),
-            ...ui.oneOfValueX(`summary.${i18n$a}.value`, resource),
-            ui.coding(`summary.${i18n$a}.interpretation`, resource.interpretation?.interpretatieVlaggenCodelijst)
+            ...ui.oneOfValueX(`summary.${i18n$I}.effective`, resource, "effective"),
+            ...ui.oneOfValueX(`summary.${i18n$I}.value`, resource),
+            ui.coding(`summary.${i18n$I}.interpretation`, resource.interpretation?.interpretatieVlaggenCodelijst)
           ]
         },
         {
-          id: `summary.${i18n$a}.group_test_details`,
-          label: formatMessage2(`summary.${i18n$a}.group_test_details`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$I}.group_test_details`,
+          label: formatMessage2(`summary.${i18n$I}.group_test_details`),
           children: [
-            ui.code(`summary.${i18n$a}.status`, resource.status, {
+            ui.code(`summary.${i18n$I}.status`, resource.status, {
               i18nCode: "r3.observation.status"
             }),
-            ui.reference(`summary.${i18n$a}.specimen`, resource.specimen)
+            ui.reference(`summary.${i18n$I}.specimen`, resource.specimen)
           ]
         },
         ...referenceRangeSummary,
         {
-          id: `summary.${i18n$a}.group_performer`,
-          label: formatMessage2(`summary.${i18n$a}.group_performer`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$I}.group_performer`,
+          label: formatMessage2(`summary.${i18n$I}.group_performer`),
           children: [
-            ui.reference(`summary.${i18n$a}.performer`, resource.performer),
+            ui.reference(`fhir.x.performer`, resource.performer),
             common.organization(context, context.organization)
           ]
         },
-        common.summaryOptions(context, i18n$a, resource)
+        common.summaryOptions(context)
       ]
     };
   };
-  const profile$Z = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation";
+  const profile$_ = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation";
   function parseZibLaboratoryTestResultObservationBase(resource) {
     return {
       // HCIM BasicElements-v1.0(2017EN)
@@ -51230,52 +51950,92 @@ ${indent}}` : "}";
   }
   function parseZibLaboratoryTestResultObservation(resource) {
     return {
-      ...resourceMeta(resource, profile$Z, "R3"),
+      ...resourceMeta(resource, profile$_, "R3"),
       ...parseZibLaboratoryTestResultObservationBase(resource)
     };
   }
   const zibLaboratoryTestResultObservation = {
-    profile: profile$Z,
+    profile: profile$_,
     parse: parseZibLaboratoryTestResultObservation,
     uiSchema: generateUiSchema,
-    summary: summary$8
+    summary: summary$G
   };
-  const card$7 = (resource, context) => {
-    const { formatMessage: formatMessage2 } = context;
+  const card$F = (resource, context) => {
+    const { cardTitle } = context;
     return {
-      title: capitalize(resource.context?.display) || formatMessage2(i18n$9),
+      title: cardTitle(resource.context, i18n$H),
       description: context.organization?.name
     };
   };
-  const i18n$9 = "r3.gp_laboratory_result";
-  const summary$7 = (resource, context) => {
+  const i18n$H = "r3.gp_laboratory_result";
+  const summary$F = (resource, context) => {
     return {
       ...zibLaboratoryTestResultObservation.summary(resource, context),
-      id: i18n$9,
-      label: card$7(resource, context).title
+      id: i18n$H,
+      label: card$F(resource, context).title
     };
   };
-  const profile$Y = "http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult";
+  const profile$Z = "http://nictiz.nl/fhir/StructureDefinition/gp-LaboratoryResult";
   function parseGpLaboratoryResult(resource) {
     return {
-      ...resourceMeta(resource, profile$Y, "R3"),
+      ...resourceMeta(resource, profile$Z, "R3"),
       ...parseZibLaboratoryTestResultObservationBase(resource)
     };
   }
   const gpLaboratoryResult = {
-    profile: profile$Y,
+    profile: profile$Z,
     parse: parseGpLaboratoryResult,
     uiSchema: generateUiSchema,
-    summary: summary$7,
-    card: card$7
+    summary: summary$F,
+    card: card$F
   };
-  const profile$X = "http://fhir.nl/fhir/StructureDefinition/nl-core-careplan";
+  const i18n$G = "r3.nl_core_careplan";
+  const summary$E = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$G,
+      label: card$E(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.reference(`${i18n$G}.goal`, resource.goal),
+            ...ui.period(`${i18n$G}.period`, resource.period)
+          ]
+        },
+        ...resource.activity?.map((activity, idx) => ({
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$G}.group_activities.${idx}`,
+          label: formatMessage2(`summary.${i18n$G}.group_activity`, { index: idx + 1 }),
+          children: [
+            ...optional(ui.codeableConcept(`${i18n$G}.activity.nursing_intervention.detail.code`, activity.nursingIntervention.detail.code)),
+            ...optional(ui.reference(`${i18n$G}.activity.nursing_intervention.detail.goal`, activity.nursingIntervention.detail.goal)),
+            ...optional(ui.timing(`${i18n$G}.activity.nursing_intervention.detail.scheduled_timing`, activity.nursingIntervention.detail.scheduledTiming).children),
+            ...optional(ui.reference(`${i18n$G}.activity.nursing_intervention.detail.medical_device`, activity.nursingIntervention.detail.medicalDevice)),
+            ...optional(ui.reference(`${i18n$G}.activity.nursing_intervention.detail.performer`, activity.nursingIntervention.detail.performer))
+          ]
+        })) ?? [],
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$E = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    const start = format2.date(resource.period?.start);
+    const end = format2.date(resource.period?.end);
+    return {
+      title: cardTitle(resource.context, i18n$G),
+      description: [start, end].filter(Boolean).join(" - ") || void 0
+    };
+  };
+  const profile$Y = "http://fhir.nl/fhir/StructureDefinition/nl-core-careplan";
   function parseNlCoreCarePlan(resource) {
     return {
-      ...resourceMeta(resource, profile$X, "R3"),
+      ...resourceMeta(resource, profile$Y, "R3"),
       // HCIM BasicElements-v1.0(2017EN)	nl-core-careplan
       identifier: map(resource.identifier, identifier$1),
       subject: reference$1(resource.subject),
+      context: reference$1(resource.context),
       period: period$1(resource.period),
       // HCIM NursingIntervention-v3.2(2018EN)
       goal: map(resource.goal, reference$1),
@@ -51311,14 +52071,68 @@ ${indent}}` : "}";
     };
   }
   const nlCoreCarePlan = {
-    profile: profile$X,
+    profile: profile$Y,
     parse: parseNlCoreCarePlan,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$E,
+    card: card$E
   };
-  const profile$W = "http://fhir.nl/fhir/StructureDefinition/nl-core-careteam";
+  const i18n$F = "r3.nl_core_careteam";
+  const summary$D = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const participants = (resource.participant ?? []).map((participant) => {
+      const participantReference = ui.reference(`${i18n$F}.participant.participant`, participant.participant);
+      const role = ui.codeableConcept(`${i18n$F}.participant.health_professional_role`, participant.healthProfessionalRole);
+      const roleDisplay = role.type === "SINGLE_VALUE" ? role.value?.display : void 0;
+      return roleDisplay ? {
+        ...participantReference,
+        id: `displayValue(${i18n$F}.participant.health_professional_role)`,
+        label: roleDisplay
+      } : participantReference;
+    });
+    return {
+      id: i18n$F,
+      label: card$D(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: participants.length > 0 ? participants : [
+            ui.reference(`${i18n$F}.participant.participant`, void 0)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [
+            ...optional(ui.period(`${i18n$F}.period`, resource.period))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const mainPractitionerRoleCode = "RESP";
+  const card$D = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    const mainPractitioner = resource.participant?.find((participant) => participant.healthProfessionalRole?.coding.some((coding2) => coding2.code === mainPractitionerRoleCode));
+    const title = cardTitle(void 0, i18n$F);
+    return {
+      title: mainPractitioner?.participant?.display ? `${title} - ${mainPractitioner.participant.display}` : title,
+      description: context.organization?.name,
+      detail: format2.date(resource.period?.start)
+    };
+  };
+  const profile$X = "http://fhir.nl/fhir/StructureDefinition/nl-core-careteam";
   function parseNlCoreCareTeam(resource) {
     return {
-      ...resourceMeta(resource, profile$W, "R3"),
+      ...resourceMeta(resource, profile$X, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
       identifier: map(resource.identifier, identifier$1),
       subject: reference$1(resource.subject),
@@ -51331,14 +52145,46 @@ ${indent}}` : "}";
     };
   }
   const nlCoreCareTeam = {
-    profile: profile$W,
+    profile: profile$X,
     parse: parseNlCoreCareTeam,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$D,
+    card: card$D
   };
-  const profile$V = "http://fhir.nl/fhir/StructureDefinition/nl-core-episodeofcare";
+  const card$C = (resource, context) => {
+    const { cardTitle } = context;
+    return {
+      title: cardTitle(resource.title ?? resource.type, i18n$E),
+      description: context.organization?.name
+    };
+  };
+  const i18n$E = "r3.nl_core_episodeofcare";
+  const summary$C = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$E,
+      label: card$C(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.reference("fhir.x.condition", resource.diagnosis?.map((d) => d.condition).filter(isNonNullish))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$E}.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [...ui.period("fhir.x.period", resource.period)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const profile$W = "http://fhir.nl/fhir/StructureDefinition/nl-core-episodeofcare";
   function parseNlCoreEpisodeofcare(resource) {
     return {
-      ...resourceMeta(resource, profile$V, "R3"),
+      ...resourceMeta(resource, profile$W, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
       identifier: map(resource.identifier, identifier$1),
       patient: reference$1(resource.patient),
@@ -51350,18 +52196,23 @@ ${indent}}` : "}";
         "http://nictiz.nl/fhir/StructureDefinition/EpisodeOfCare-Title",
         // NOSONAR
         "string"
-      )
+      ),
+      diagnosis: map(resource.diagnosis, (diagnosis) => ({
+        condition: reference$1(diagnosis?.condition)
+      }))
     };
   }
   const nlCoreEpisodeofcare = {
-    profile: profile$V,
+    profile: profile$W,
     parse: parseNlCoreEpisodeofcare,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$C,
+    card: card$C
   };
-  const profile$U = "http://fhir.nl/fhir/StructureDefinition/nl-core-address";
+  const profile$V = "http://fhir.nl/fhir/StructureDefinition/nl-core-address";
   function parseNlCoreAddress(value2) {
     return {
-      _profile: profile$U,
+      _profile: profile$V,
       // HCIM AddressInformation-v1.0(2017EN)
       addressType: extension(
         value2,
@@ -51415,7 +52266,6 @@ ${indent}}` : "}";
       country: string$1(value2?.country)
     };
   }
-  const i18n$8 = "r3.nl_core_address";
   function formatAddress(resource) {
     if (!resource)
       return;
@@ -51429,20 +52279,30 @@ ${indent}}` : "}";
     ]).filter(Boolean).join(" ");
     return [addressLine, postalCode?.value, city?.value].filter(Boolean).join(" ");
   }
-  const nlCoreAddressSummary = (resource, context) => {
+  const ADDRESS_LABEL_BY_USE = {
+    home: "fhir.address.home",
+    work: "fhir.address.work"
+  };
+  const summaryNlCoreAddress = (resource, context) => {
     const { baseProps } = context;
+    const use = resource?.use?.value;
+    const label = ADDRESS_LABEL_BY_USE[use] ?? "fhir.address";
     return [
       {
-        ...baseProps(i18n$8, resource),
+        ...baseProps(label, resource),
         type: "SINGLE_VALUE",
         value: { display: formatAddress(resource) }
       }
     ];
   };
-  const profile$T = "http://fhir.nl/fhir/StructureDefinition/nl-core-contactpoint";
+  const summaryNlCoreAddresses = (resources, context) => {
+    const relevantAddresses = resources?.filter((r) => ["home", "work", void 0].includes(r?.use?.value)) ?? [];
+    return relevantAddresses.flatMap((r) => summaryNlCoreAddress(r, context));
+  };
+  const profile$U = "http://fhir.nl/fhir/StructureDefinition/nl-core-contactpoint";
   function parseNlCoreContactpoint(value2) {
     return {
-      _profile: profile$T,
+      _profile: profile$U,
       // HCIM ContactInformation-v1.0(2017EN)
       telecomType: extension(
         value2,
@@ -51456,17 +52316,32 @@ ${indent}}` : "}";
       // should only contain "work" | "home"
     };
   }
-  const nlCoreContactpointSummaryPhone = (resource, context) => {
-    const { ui } = context;
-    const phoneNumbers = resource?.filter(({ system: system2 }) => system2?.value === "phone").map((x) => x.value).filter(isNonNullish);
-    return [ui.string(`fhir.x.telephone_numbers`, phoneNumbers)];
+  const phoneNumberLabelByUse = {
+    home: "fhir.contact_point.phone.home",
+    work: "fhir.contact_point.phone.work",
+    mobile: "fhir.contact_point.phone.mobile"
   };
-  const nlCoreContactpointSummaryEmail = (resource, context) => {
-    const { ui } = context;
-    const emailAddresses = resource?.filter(({ system: system2 }) => system2?.value === "email").map((x) => x.value).filter(isNonNullish);
-    return [ui.string(`fhir.x.email_addresses`, emailAddresses)];
+  const emailAddressLabelByUse = {
+    home: "fhir.contact_point.email.home",
+    work: "fhir.contact_point.email.work"
   };
-  const profile$S = "http://fhir.nl/fhir/StructureDefinition/nl-core-humanname";
+  const summaryNlCoreContactpointPhone = (resource, context) => {
+    const { ui } = context;
+    const phoneNumbers = resource?.filter(({ system: system2 }) => system2?.value === "phone").map(({ value: value2, use }) => {
+      const useLabel = phoneNumberLabelByUse[use?.value];
+      return ui.string(useLabel ?? "fhir.contact_point.phone", value2);
+    });
+    return phoneNumbers?.length ? phoneNumbers : [ui.string("fhir.contact_point.phone", void 0)];
+  };
+  const summaryNlCoreContactpointEmail = (resource, context) => {
+    const { ui } = context;
+    const emailAddresses = resource?.filter(({ system: system2 }) => system2?.value === "email").map(({ value: value2, use }) => {
+      const useLabel = emailAddressLabelByUse[use?.value];
+      return ui.string(useLabel ?? "fhir.contact_point.email", value2);
+    });
+    return emailAddresses?.length ? emailAddresses : [ui.string("fhir.contact_point.email", void 0)];
+  };
+  const profile$T = "http://fhir.nl/fhir/StructureDefinition/nl-core-humanname";
   function parseNlCoreHumanname(value2) {
     const birthNames = filterPrimitiveByExtension(value2, "given", {
       url: "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
@@ -51484,8 +52359,9 @@ ${indent}}` : "}";
       valueCode: "CL"
     });
     return {
-      _profile: profile$S,
+      _profile: profile$T,
       // HCIM NameInformation-v1.0.1(2017EN)
+      use: code$1(value2?.use),
       humannameAssemblyOrder: extension(
         value2,
         "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
@@ -51504,7 +52380,7 @@ ${indent}}` : "}";
           "http://hl7.org/fhir/StructureDefinition/humanname-own-name",
           // NOSONAR
           "string"
-        ),
+        ) ?? string$1(value2?.family),
         humannamePartnerPrefix: extension(
           value2?._family,
           "http://hl7.org/fhir/StructureDefinition/humanname-partner-prefix",
@@ -51526,44 +52402,79 @@ ${indent}}` : "}";
       text: string$1(value2?.text)
     };
   }
-  const i18n$7 = "r3.nl_core_humanname";
-  const nlCoreHumannameSummary = (resource, context) => {
-    const { ui } = context;
-    return [ui.string(`${i18n$7}.text`, resource?.text)];
+  const NAME_LABEL_BY_USE = {
+    usual: "fhir.name.usual",
+    official: "fhir.name.official",
+    temp: "fhir.name.temp",
+    nickname: "fhir.name.nickname",
+    anonymous: "fhir.name.anonymous",
+    old: "fhir.name.old",
+    maiden: "fhir.name.maiden"
   };
-  const uiSchemaGroup$1 = (resource, { ui, formatMessage: formatMessage2 }) => {
-    const i18n2 = "r3.zib_administration_schedule";
-    const { repeat: repeat2 } = resource;
-    const hcimInstructionsForUse = {
-      DoseDuration: ui.oneOfValueX(`${i18n2}.repeat.bounds`, repeat2, "bounds"),
-      DurationOfAdministration: ui.valueWithUnit(`${i18n2}.repeat.duration`, repeat2?.duration, repeat2?.durationUnit),
-      Frequency: ui.integer(`${i18n2}.repeat.frequency`, repeat2?.frequency),
-      FrequencyMax: ui.integer(`${i18n2}.repeat.frequency_max`, repeat2?.frequencyMax),
-      FrequencyOrInterval: ui.valueWithUnit(`${i18n2}.repeat.period`, repeat2?.period, repeat2?.periodUnit),
-      WeekDay: ui.code(`${i18n2}.repeat.day_of_week`, repeat2?.dayOfWeek),
-      AdministrationTime: ui.dateTime(`${i18n2}.repeat.time_of_day`, repeat2?.timeOfDay),
-      TimeOfDay: ui.code(`${i18n2}.repeat.when`, repeat2?.when)
-    };
+  function formatNames(names) {
+    return names?.map((name) => name.value).filter(Boolean).join(" ");
+  }
+  function formatFamilyName(family) {
+    if (!family)
+      return void 0;
+    const own = [family.humannameOwnPrefix?.value, family.humannameOwnName?.value].filter(Boolean).join(" ");
+    const partner = [family.humannamePartnerPrefix?.value, family.humannamePartnerName?.value].filter(Boolean).join(" ");
+    return [own, partner].filter(Boolean).join("-") || void 0;
+  }
+  function formatGivenAndFamily(given, family) {
+    return [formatNames(given), formatFamilyName(family)].filter(Boolean).join(" ");
+  }
+  function buildNameElement(text, use, given, family, context) {
+    const { baseProps } = context;
+    const label = NAME_LABEL_BY_USE[use?.value] ?? "fhir.name";
+    const display = text?.value || formatGivenAndFamily(given, family);
     return {
-      id: i18n2,
-      label: formatMessage2(i18n2),
-      children: [
-        ...hcimInstructionsForUse.DoseDuration,
-        hcimInstructionsForUse.DurationOfAdministration,
-        hcimInstructionsForUse.Frequency,
-        hcimInstructionsForUse.FrequencyMax,
-        hcimInstructionsForUse.FrequencyOrInterval,
-        hcimInstructionsForUse.WeekDay,
-        hcimInstructionsForUse.AdministrationTime,
-        hcimInstructionsForUse.TimeOfDay
-      ]
+      ...baseProps(label, text),
+      type: "SINGLE_VALUE",
+      value: { display }
     };
+  }
+  function summaryName(input, context) {
+    const { text, use, birthName, initials, callName, family } = input;
+    const given = birthName ?? initials ?? callName;
+    const nameElement = buildNameElement(text, use, given, family, context);
+    const officialGivenName = formatNames(birthName) || formatNames(initials);
+    const callNameDisplay = formatNames(callName);
+    const showCallNameSeparately = callNameDisplay && officialGivenName && callNameDisplay !== officialGivenName;
+    if (!showCallNameSeparately) {
+      return [nameElement];
+    }
+    const callNameElement = buildNameElement(void 0, code$1("usual"), callName, void 0, context);
+    return [nameElement, callNameElement];
+  }
+  function summaryNames(resources, context, toInput) {
+    return (resources ?? []).flatMap((resource) => summaryName(toInput(resource), context));
+  }
+  function toNameSummaryInput(resource) {
+    return {
+      text: resource.text,
+      use: resource.use,
+      humannameAssemblyOrder: resource.humannameAssemblyOrder,
+      birthName: resource.given.birthName,
+      initials: resource.given.initials,
+      callName: resource.given.callName,
+      family: resource.family
+    };
+  }
+  const summaryNlCoreHumanname = (resource, context) => {
+    if (!resource) {
+      return [];
+    }
+    return summaryName(toNameSummaryInput(resource), context);
   };
-  const profile$R = "http://nictiz.nl/fhir/StructureDefinition/zib-AdministrationSchedule";
+  const summaryNlCoreHumannames = (resources, context) => {
+    return summaryNames(resources, context, toNameSummaryInput);
+  };
+  const profile$S = "http://nictiz.nl/fhir/StructureDefinition/zib-AdministrationSchedule";
   function parseZibAdministrationSchedule(value2) {
     const { repeat: repeat2 } = value2 ?? {};
     return {
-      _profile: profile$R,
+      _profile: profile$S,
       repeat: {
         // HCIM InstructionsForUse-v1.1(2017EN)
         ...oneOfValueX$1(repeat2, ["duration", "range", "period"], "bounds"),
@@ -51579,62 +52490,64 @@ ${indent}}` : "}";
       }
     };
   }
-  const zibAdministrationSchedule = {
-    parse: parseZibAdministrationSchedule,
-    uiSchemaGroup: uiSchemaGroup$1
-  };
-  const i18n$6 = "r3.zib_instructions_for_use";
-  const uiSchemaGroup = (resource, context) => {
-    const { ui, formatMessage: formatMessage2 } = context;
+  const i18n$D = "r3.zib_administration_schedule";
+  const summaryZibAdministrationSchedule = (resource, { ui, formatMessage: formatMessage2 }) => {
+    const { repeat: repeat2 } = resource;
     const hcimInstructionsForUse = {
-      SequenceNumber: ui.integer(`${i18n$6}.sequence`, resource.sequence),
-      Description: ui.string(`${i18n$6}.text`, resource.text),
-      AdditionalInstructions: ui.codeableConcept(`${i18n$6}.additional_instruction`, resource.additionalInstruction),
-      AdministeringSchedule: zibAdministrationSchedule.uiSchemaGroup(resource.timing, context),
-      AsNeeded: ui.codeableConcept(`${i18n$6}.as_needed_codeable_concept`, resource.asNeededCodeableConcept),
-      RouteOfAdministration: ui.codeableConcept(`${i18n$6}.route`, resource.route),
-      Dose: ui.oneOfValueX(`${i18n$6}.dose`, resource, "dose"),
-      MaximumDose: ui.ratio(`${i18n$6}.max_dose_per_period`, resource.maxDosePerPeriod),
-      AdministeringSpeed: ui.oneOfValueX(`${i18n$6}.rate`, resource, "rate")
+      DoseDuration: ui.oneOfValueX(`${i18n$D}.repeat.bounds`, repeat2, "bounds"),
+      DurationOfAdministration: ui.valueWithUnit(`${i18n$D}.repeat.duration`, repeat2?.duration, repeat2?.durationUnit),
+      Frequency: ui.integer(`${i18n$D}.repeat.frequency`, repeat2?.frequency),
+      FrequencyMax: ui.integer(`${i18n$D}.repeat.frequency_max`, repeat2?.frequencyMax),
+      FrequencyOrInterval: ui.valueWithUnit(`${i18n$D}.repeat.period`, repeat2?.period, repeat2?.periodUnit),
+      WeekDay: ui.code(`${i18n$D}.repeat.day_of_week`, repeat2?.dayOfWeek),
+      AdministrationTime: ui.dateTime(`${i18n$D}.repeat.time_of_day`, repeat2?.timeOfDay),
+      TimeOfDay: ui.code(`${i18n$D}.repeat.when`, repeat2?.when)
     };
-    return [
-      {
-        id: i18n$6,
-        label: formatMessage2(i18n$6),
-        children: [
-          hcimInstructionsForUse.Description,
-          hcimInstructionsForUse.RouteOfAdministration,
-          hcimInstructionsForUse.AdditionalInstructions,
-          ...hcimInstructionsForUse.AdministeringSpeed,
-          hcimInstructionsForUse.SequenceNumber,
-          ...hcimInstructionsForUse.Dose,
-          ...hcimInstructionsForUse.MaximumDose,
-          hcimInstructionsForUse.AsNeeded
-        ]
-      },
-      hcimInstructionsForUse.AdministeringSchedule
-    ];
-  };
-  const summary$6 = (resource, context) => {
-    const { ui, formatMessage: formatMessage2 } = context;
     return {
-      id: `summary.${i18n$6}`,
-      label: formatMessage2(`summary.${i18n$6}`, { sequence: resource.sequence?.value }),
+      type: "HEALTH_UI_GROUP",
+      id: i18n$D,
+      label: formatMessage2(i18n$D),
       children: [
-        ui.string(`summary.${i18n$6}.text`, resource.text),
-        ...ui.oneOfValueX(`summary.${i18n$6}.dose`, resource, "dose")
+        ...optional(hcimInstructionsForUse.DoseDuration),
+        ...optional(hcimInstructionsForUse.DurationOfAdministration),
+        ...optional(hcimInstructionsForUse.Frequency),
+        ...optional(hcimInstructionsForUse.FrequencyMax),
+        ...optional(hcimInstructionsForUse.FrequencyOrInterval),
+        ...optional(hcimInstructionsForUse.WeekDay),
+        ...optional(hcimInstructionsForUse.AdministrationTime),
+        ...optional(hcimInstructionsForUse.TimeOfDay)
       ]
     };
   };
-  const profile$Q = "http://nictiz.nl/fhir/StructureDefinition/zib-InstructionsForUse";
+  const i18n$C = "r3.zib_instructions_for_use";
+  const summaryZibInstructionsForUse = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      type: "HEALTH_UI_GROUP",
+      id: `summary.${i18n$C}`,
+      label: formatMessage2(`summary.${i18n$C}`, {
+        sequence: numberToString(resource.sequence?.value)
+      }),
+      children: [
+        ui.string(`${i18n$C}.text`, resource.text),
+        ...optional(ui.oneOfValueX(`${i18n$C}.dose`, resource, "dose")),
+        ...optional(ui.codeableConcept(`${i18n$C}.route`, resource.route)),
+        ...optional(ui.codeableConcept(`${i18n$C}.as_needed_codeable_concept`, resource.asNeededCodeableConcept)),
+        ...optional(ui.ratio(`${i18n$C}.max_dose_per_period`, resource.maxDosePerPeriod)),
+        ...optional(ui.codeableConcept(`${i18n$C}.additional_instruction`, resource.additionalInstruction)),
+        ...summaryZibAdministrationSchedule(resource.timing, context).children
+      ]
+    };
+  };
+  const profile$R = "http://nictiz.nl/fhir/StructureDefinition/zib-InstructionsForUse";
   function parseZibInstructionsForUse(value2) {
     return {
-      _profile: profile$Q,
+      _profile: profile$R,
       // HCIM InstructionsForUse-v1.1(2017EN)
       sequence: integer$1(value2?.sequence),
       text: string$1(value2?.text),
       additionalInstruction: map(value2?.additionalInstruction, codeableConcept$1),
-      timing: zibAdministrationSchedule.parse(value2?.timing),
+      timing: parseZibAdministrationSchedule(value2?.timing),
       asNeededCodeableConcept: codeableConcept$1(value2?.asNeededCodeableConcept),
       route: codeableConcept$1(value2?.route),
       ...oneOfValueX$1(value2, ["range", "quantity"], "dose"),
@@ -51642,10 +52555,63 @@ ${indent}}` : "}";
       ...oneOfValueX$1(value2, ["ratio", "range", "quantity"], "rate")
     };
   }
-  const zibInstructionsForUse = {
-    parse: parseZibInstructionsForUse,
-    uiSchemaGroup,
-    summary: summary$6
+  const profile$Q = "http://fhir.nl/fhir/StructureDefinition/nl-core-location";
+  function parseNlCoreLocation(resource) {
+    return {
+      ...resourceMeta(resource, profile$Q, "R3"),
+      // HCIM HealthcareProvider-v3.1.1(2017EN)
+      // HCIM MedicationDispense-v2.0(2017EN)
+      // HCIM Dispense-v1.0(2017EN)
+      // ART-DECOR Dataset eAfspraak
+      name: string$1(resource.name),
+      managingOrganization: reference$1(resource.managingOrganization),
+      physicalType: codeableConcept$1(resource.physicalType),
+      // HCIM ContactInformation-v1.0(2017EN)
+      telecom: map(resource.telecom, parseNlCoreContactpoint),
+      // HCIM AddressInformation-v1.0(2017EN)
+      address: parseNlCoreAddress(resource.address)
+    };
+  }
+  const nlCoreLocation = {
+    profile: profile$Q,
+    parse: parseNlCoreLocation,
+    uiSchema: generateUiSchema
+  };
+  const i18n$B = "r3.nl_core_organization";
+  const summary$B = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$B,
+      label: card$B(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.string(`${i18n$B}.name`, resource.name),
+            ...optional(ui.string(`${i18n$B}.alias`, resource.alias)),
+            ...optional(ui.codeableConcept(`${i18n$B}.type.organization_type`, resource.type.organizationType)),
+            ...optional(ui.codeableConcept(`${i18n$B}.type.department_specialty`, resource.type.departmentSpecialty))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_contact_details`,
+          label: formatMessage2(`summary.group_contact_details`),
+          children: [
+            ...summaryNlCoreAddresses(resource.address, context),
+            ...summaryNlCoreContactpointPhone(resource.telecom, context),
+            ...summaryNlCoreContactpointEmail(resource.telecom, context)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$B = (resource, context) => {
+    const { cardTitle } = context;
+    return {
+      title: cardTitle(resource.name, i18n$B)
+    };
   };
   const profile$P = "http://fhir.nl/fhir/StructureDefinition/nl-core-organization";
   function parseNlCoreOrganization(resource) {
@@ -51674,7 +52640,9 @@ ${indent}}` : "}";
   const nlCoreOrganization = {
     profile: profile$P,
     parse: parseNlCoreOrganization,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$B,
+    card: card$B
   };
   const relatieCodelijstValueSet$1 = [
     {
@@ -51787,55 +52755,55 @@ ${indent}}` : "}";
       display: "Wettelijke vertegenwoordiger"
     }
   ].map((x) => ({ ...x, system: "urn:oid:2.16.840.1.113883.2.4.3.11.22.472" }));
-  const card$6 = (resource, context) => {
-    const patientName = resource.name?.[0];
-    const { formatMessage: formatMessage2 } = context;
+  const card$A = (resource, context) => {
+    const { cardTitle } = context;
     return {
-      title: patientName?.text?.value || formatMessage2("fhir.unknown"),
+      title: cardTitle(resource.name?.[0]?.text, "fhir.unknown"),
       description: context.organization?.name
     };
   };
-  const i18n$5 = "r3.nl_core_patient";
-  const summary$5 = (resource, context) => {
+  const i18n$A = "r3.nl_core_patient";
+  const summary$A = (resource, context) => {
     const { ui, formatMessage: formatMessage2 } = context;
-    const patientName = resource.name?.[0];
-    const officialAddress = resource.address?.find((x) => x.official?.value);
     return {
-      id: i18n$5,
-      label: card$6(resource, context).title,
+      id: i18n$A,
+      label: card$A(resource, context).title,
       children: [
         {
-          id: `summary.${i18n$5}.default`,
+          type: "HEALTH_UI_GROUP",
           children: [
-            ...nlCoreHumannameSummary(patientName, context),
-            ui.date(`${i18n$5}.birth_date`, resource.birthDate),
-            ui.codeableConcept(`${i18n$5}.gender`, resource.gender.geslachtCodelijst),
-            ui.reference(`${i18n$5}.general_practitioner`, resource.generalPractitioner)
+            ...summaryNlCoreHumannames(resource.name, context),
+            ui.date(`${i18n$A}.birth_date`, resource.birthDate),
+            ui.codeableConcept(`${i18n$A}.gender`, resource.gender.geslachtCodelijst),
+            ui.reference(`${i18n$A}.general_practitioner`, resource.generalPractitioner)
           ]
         },
         {
-          id: `summary.${i18n$5}.group_contact_details`,
-          label: formatMessage2(`summary.${i18n$5}.group_contact_details`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_contact_details`,
+          label: formatMessage2(`summary.group_contact_details`),
           children: [
-            ...nlCoreAddressSummary(officialAddress, context),
-            ...nlCoreContactpointSummaryPhone(resource.telecom, context),
-            ...nlCoreContactpointSummaryEmail(resource.telecom, context)
+            ...summaryNlCoreAddresses(resource.address, context),
+            ...summaryNlCoreContactpointPhone(resource.telecom, context),
+            ...summaryNlCoreContactpointEmail(resource.telecom, context)
           ]
         },
         ...resource.contact?.map((contact, idx) => ({
-          id: `summary.${i18n$5}.group_contacts.${idx}`,
-          label: formatMessage2(`summary.${i18n$5}.group_contacts`, { idx: idx + 1 }),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$A}.group_contacts.${idx}`,
+          label: formatMessage2(`summary.${i18n$A}.group_contacts`, { idx: idx + 1 }),
           children: [
-            ...nlCoreHumannameSummary(contact.name, context),
-            ...nlCoreContactpointSummaryPhone(contact.telecom, context)
+            ...summaryNlCoreHumanname(contact.name, context),
+            ...summaryNlCoreContactpointPhone(contact.telecom, context)
           ]
         })) ?? [],
         {
-          id: `summary.${i18n$5}.group_author`,
-          label: formatMessage2(`summary.${i18n$5}.group_author`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$A}.group_author`,
+          label: formatMessage2(`summary.group_recorded_by`),
           children: [common.organization(context, context.organization)]
         },
-        common.summaryOptions(context, i18n$5, resource)
+        common.summaryOptions(context)
       ]
     };
   };
@@ -51954,8 +52922,40 @@ ${indent}}` : "}";
     profile: profile$O,
     parse: parseNlCorePatient$1,
     uiSchema: generateUiSchema,
-    summary: summary$5,
-    card: card$6
+    summary: summary$A,
+    card: card$A
+  };
+  const i18n$z = "r3.nl_core_practitioner";
+  const summary$z = (resource, context) => {
+    const { formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$z,
+      label: card$z(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [...summaryNlCoreHumannames(resource.name, context)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_contact_details`,
+          label: formatMessage2(`summary.group_contact_details`),
+          children: [
+            ...summaryNlCoreAddresses(resource.address, context),
+            ...summaryNlCoreContactpointPhone(resource.telecom, context),
+            ...summaryNlCoreContactpointEmail(resource.telecom, context)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$z = (resource, context) => {
+    const { cardTitle } = context;
+    return {
+      title: cardTitle(resource.name?.[0]?.text, i18n$z),
+      description: context.organization?.name
+    };
   };
   const profile$N = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitioner";
   function parseNlCorePractitioner(resource) {
@@ -51992,7 +52992,9 @@ ${indent}}` : "}";
   const nlCorePractitioner = {
     profile: profile$N,
     parse: parseNlCorePractitioner,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$z,
+    card: card$z
   };
   const profile$M = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitionerrole";
   function parseNlCorePractitionerRole(resource) {
@@ -52040,39 +53042,40 @@ ${indent}}` : "}";
     parse: parseNlCoreRelatedPerson,
     uiSchema: generateUiSchema
   };
-  const card$5 = (resource, context) => {
-    const { formatMessage: formatMessage2 } = context;
+  const card$y = (resource, context) => {
+    const { cardTitle } = context;
     return {
-      title: resource.appointmentType?.text ?? formatMessage2(i18n$4),
+      title: cardTitle(resource.appointmentType, i18n$y),
       description: context.organization?.name
     };
   };
-  const i18n$4 = "r3.e_afspraak_appointment";
-  const summary$4 = (resource, context) => {
+  const i18n$y = "r3.e_afspraak_appointment";
+  const summary$y = (resource, context) => {
     const { ui, formatMessage: formatMessage2 } = context;
     return {
-      id: i18n$4,
-      label: card$5(resource, context).title,
+      id: i18n$y,
+      label: card$y(resource, context).title,
       children: [
         {
-          id: `summary.${i18n$4}.default`,
+          type: "HEALTH_UI_GROUP",
           children: [
-            ui.codeableConcept(`${i18n$4}.appointment_type`, resource.appointmentType),
-            ui.dateTime(`${i18n$4}.start`, resource.start),
-            ui.reference(`${i18n$4}.indication`, resource.indication),
-            ui.codeableConcept(`${i18n$4}.reason`, resource.reason)
+            ui.codeableConcept(`${i18n$y}.appointment_type`, resource.appointmentType),
+            ui.dateTime(`${i18n$y}.start`, resource.start),
+            ui.reference(`${i18n$y}.indication`, resource.indication),
+            ui.codeableConcept(`${i18n$y}.reason`, resource.reason)
           ]
         },
         {
-          id: `summary.${i18n$4}.group_actor_title`,
-          label: formatMessage2(`summary.${i18n$4}.group_actor_title`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$y}.group_actor_title`,
+          label: formatMessage2(`summary.${i18n$y}.group_actor_title`),
           children: [
-            ui.reference(`${i18n$4}.participant.actor`, resource.participant?.map((p) => p.actor).filter(isNonNullish)),
-            ui.codeableConcept(`${i18n$4}.specialty`, resource.specialty),
+            ui.reference(`${i18n$y}.participant.actor`, resource.participant?.map((p) => p.actor).filter(isNonNullish)),
+            ui.codeableConcept(`${i18n$y}.specialty`, resource.specialty),
             common.organization(context, context.organization)
           ]
         },
-        common.summaryOptions(context, i18n$4, resource)
+        common.summaryOptions(context)
       ]
     };
   };
@@ -52137,8 +53140,86 @@ ${indent}}` : "}";
     profile: profile$K,
     parse: parseEAfspraakAppointment,
     uiSchema: generateUiSchema,
-    summary: summary$4,
-    card: card$5
+    summary: summary$y,
+    card: card$y
+  };
+  const i18n$x = `r3.zib_administration_agreement`;
+  const summary$x = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const [startOfUse, endOfUse] = ui.period(`${i18n$x}.period_of_use`, resource.periodOfUse);
+    const performers = resource.performer?.map((performer) => ({
+      type: "HEALTH_UI_GROUP",
+      id: `${i18n$x}.performer`,
+      label: formatMessage2(`${i18n$x}.performer`),
+      children: [
+        ui.reference(`${i18n$x}.performer.actor`, performer.actor),
+        ...optional(ui.reference(`${i18n$x}.performer.on_behalf_of`, performer.onBehalfOf))
+      ]
+    })) ?? [];
+    const hasSinglePerformer = performers.length === 1;
+    return {
+      id: i18n$x,
+      label: card$x(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_medication`,
+          label: formatMessage2(`summary.group_medication`),
+          children: [
+            ui.reference(`${i18n$x}.medication_reference`, resource.medicationReference)
+          ]
+        },
+        ...map(resource.dosageInstruction, (instruction) => summaryZibInstructionsForUse(instruction, context), true),
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_duration`,
+          label: formatMessage2(`summary.group_duration`),
+          children: [
+            startOfUse,
+            ...optional(ui.duration(`${i18n$x}.usage_duration`, resource.usageDuration)),
+            ...optional(endOfUse),
+            ...optional(ui.codeableConcept(`${i18n$x}.stop_type`, resource.stopType))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_reason`,
+          label: formatMessage2(`summary.group_reason`),
+          children: [
+            ...optional(ui.string(`${i18n$x}.agreement_reason`, resource.agreementReason))
+          ]
+        },
+        ...hasSinglePerformer ? [] : performers,
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_who_when`,
+          label: formatMessage2(`summary.group_who_when`),
+          children: [
+            ...hasSinglePerformer ? performers[0].children : [],
+            ui.dateTime(`${i18n$x}.authored_on`, resource.authoredOn),
+            common.organization(context, context.organization)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [
+            ...optional(ui.annotation(`${i18n$x}.note`, resource.note)),
+            ...optional(ui.codeableConcept(`${i18n$x}.additional_information`, resource.additionalInformation))
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$x = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.medicationReference, i18n$x),
+      description: context.organization?.name,
+      detail: format2.date(resource.authoredOn?.value)
+    };
   };
   const profile$J = "http://nictiz.nl/fhir/StructureDefinition/zib-AdministrationAgreement";
   function parseZibAdministrationAgreement(resource) {
@@ -52193,7 +53274,7 @@ ${indent}}` : "}";
       authorizingPrescription: map(resource.authorizingPrescription, reference$1),
       note: map(resource.note, annotation$1),
       // HCIM InstructionsForUse-v1.1(2017EN)
-      dossageInstruction: map(resource.dosageInstruction, zibInstructionsForUse.parse),
+      dosageInstruction: map(resource.dosageInstruction, parseZibInstructionsForUse),
       repeatPeriodCyclicalSchedule: extension(
         resource,
         "http://nictiz.nl/fhir/StructureDefinition/zib-Medication-RepeatPeriodCyclicalSchedule",
@@ -52212,7 +53293,9 @@ ${indent}}` : "}";
   const zibAdministrationAgreement = {
     profile: profile$J,
     parse: parseZibAdministrationAgreement,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$x,
+    card: card$x
   };
   const typeOfLivingWillValueSet = [
     {
@@ -52267,6 +53350,46 @@ ${indent}}` : "}";
       code: "DO"
     }
   ];
+  const i18n$w = `r3.zib_advance_directive`;
+  const summary$w = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$w,
+      label: card$w(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.reference(`${i18n$w}.disorder`, resource.disorder),
+            ...optional(ui.reference(`${i18n$w}.consenting_party`, resource.consentingParty)),
+            ...optional(ui.string(`${i18n$w}.comment`, resource.comment)),
+            ...ui.oneOfValueX(`${i18n$w}.source`, resource, "source")
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_validity`,
+          label: formatMessage2(`summary.group_validity`),
+          children: [ui.dateTime(`${i18n$w}.date_time`, resource.dateTime)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$w = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.category?.typeOfLivingWill, i18n$w),
+      description: context.organization?.name,
+      detail: format2.date(resource.dateTime?.value)
+    };
+  };
   const profile$I = "http://nictiz.nl/fhir/StructureDefinition/zib-AdvanceDirective";
   function parseZibAdvanceDirective(resource) {
     return {
@@ -52297,38 +53420,122 @@ ${indent}}` : "}";
   const zibAdvanceDirective = {
     profile: profile$I,
     parse: parseZibAdvanceDirective,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$w,
+    card: card$w
+  };
+  const i18n$v = `r3.zib_alcohol_use`;
+  const summary$v = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$v,
+      label: card$v(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$v}.value_codeable_concept`, resource.valueCodeableConcept),
+            ui.quantity(`${i18n$v}.component.amount.value_quantity`, resource.component?.amount?.valueQuantity),
+            ...optional(ui.string(`${i18n$v}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$v}.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [...ui.period(`${i18n$v}.effective_period`, resource.effectivePeriod)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$v}.group_performer`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ...map(resource.performer, (x) => ui.reference(`fhir.x.performer`, x), true),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$v = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.valueCodeableConcept, i18n$v),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectivePeriod?.start)
+    };
   };
   const profile$H = "http://nictiz.nl/fhir/StructureDefinition/zib-AlcoholUse";
   function parseZibAlcoholUse(resource) {
-    const { comment, effectiveDateTime, effectivePeriod, identifier: identifier2, performer, subject, valueCodeableConcept } = parseNlCoreObservationBase(resource);
+    const { comment, effectivePeriod, identifier: identifier2, performer, subject, valueCodeableConcept } = parseNlCoreObservationBase(resource);
+    const component = parseObservationComponents(resource.component, {
+      amount: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "160573003"
+        },
+        type: "quantity"
+      }
+    });
     return {
       ...resourceMeta(resource, profile$H, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
       identifier: identifier2,
       subject,
-      effectiveDateTime,
       effectivePeriod,
       performer,
       // HCIM AlcoholUse-v3.1(2017EN)
       valueCodeableConcept,
       comment,
-      component: parseObservationComponents(resource.component, {
-        amount: {
-          coding: {
-            system: "http://snomed.info/sct",
-            // NOSONAR
-            code: "160573003"
-          },
-          type: "quantity"
-        }
-      })
+      component: component && omitUndefined({ amount: component.amount?.[0] })
     };
   }
   const zibAlcoholUse = {
     profile: profile$H,
     parse: parseZibAlcoholUse,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    card: card$v,
+    summary: summary$v
+  };
+  const card$u = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$u),
+      description: context.organization?.name,
+      detail: format2.date(resource.period?.start)
+    };
+  };
+  const i18n$u = `r3.zib_alert`;
+  const summary$u = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$u,
+      label: card$u(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [ui.codeableConcept(`${i18n$u}.code`, resource.code)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$u}.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [...ui.period(`${i18n$u}.period`, resource.period)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$u}.group_diagnosed_by`,
+          label: formatMessage2(`summary.${i18n$u}.group_diagnosed_by`),
+          children: [
+            ui.reference(`${i18n$u}.author`, resource.author),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
   };
   const profile$G = "http://nictiz.nl/fhir/StructureDefinition/zib-Alert";
   function parseZibAlert(resource) {
@@ -52353,7 +53560,56 @@ ${indent}}` : "}";
   const zibAlert = {
     profile: profile$G,
     parse: parseZibAlert,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$u,
+    card: card$u
+  };
+  const card$t = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$t),
+      description: context.organization?.name,
+      detail: format2.date(resource.onsetDateTime?.value)
+    };
+  };
+  const i18n$t = "r3.zib_allergy_intolerance";
+  const summary$t = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$t,
+      label: card$t(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$t}.code`, resource.code),
+            ...map(resource.category, (category) => ui.codeableConcept(`${i18n$t}.category.allergie_categorie_codelijst`, category.allergieCategorieCodelijst), true),
+            ui.codeableConcept(`${i18n$t}.criticality.critical_extent_codelist`, resource.criticality.criticalExtentCodelist),
+            ...map(resource.reaction, (reaction) => ui.codeableConcept(`${i18n$t}.reaction.manifestation`, reaction.manifestation), true),
+            ui.codeableConcept(`${i18n$t}.clinical_status.allergie_status_codelijst`, resource.clinicalStatus.allergieStatusCodelijst),
+            ui.code(`${i18n$t}.verification_status`, resource.verificationStatus),
+            ui.annotation(`${i18n$t}.note`, resource.note)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$t}.group_important_data`,
+          label: formatMessage2(`summary.${i18n$t}.group_important_data`),
+          children: [
+            ui.dateTime(`${i18n$t}.onset_date_time`, resource.onsetDateTime),
+            ui.dateTime(`${i18n$t}.last_occurrence`, resource.lastOccurrence),
+            ...map(resource.reaction, (reaction) => ui.codeableConcept(`${i18n$t}.reaction.severity.severity_codelist`, reaction.severity.severityCodelist), true)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
   };
   const profile$F = "http://nictiz.nl/fhir/StructureDefinition/zib-AllergyIntolerance";
   function parseZibAllergyIntolerance(resource) {
@@ -52416,11 +53672,115 @@ ${indent}}` : "}";
   const zibAllergyIntolerance = {
     profile: profile$F,
     parse: parseZibAllergyIntolerance,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$t,
+    card: card$t
+  };
+  const i18n$s = `r3.zib_blood_pressure`;
+  const summary$s = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const { component } = resource;
+    return {
+      label: card$s(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...optional([
+              ui.quantity(`${i18n$s}.component.systolic_bp.value_quantity`, component?.systolicBP?.valueQuantity),
+              ui.quantity(`${i18n$s}.component.diastolic_bp.value_quantity`, component?.diastolicBP?.valueQuantity)
+            ]),
+            ...ui.oneOfValueX(`fhir.x.date`, resource, "effective"),
+            ...optional([
+              ui.codeableConcept(`${i18n$s}.component.position_loinc.value_codeable_concept`, component?.positionLoinc?.valueCodeableConcept),
+              ui.codeableConcept(`${i18n$s}.component.position_snomed.value_codeable_concept`, component?.positionSnomed?.valueCodeableConcept)
+            ])
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_measured_by`,
+          label: formatMessage2(`summary.group_measured_by`),
+          children: [
+            ...optional(ui.reference(`${i18n$s}.performer`, resource.performer)),
+            common.organization(context, context.organization)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [...optional(ui.string(`${i18n$s}.comment`, resource.comment))]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  function formatBloodPressure(resource, { format: format2 }) {
+    const systolicValue = numberToString(resource.component?.systolicBP?.valueQuantity?.value);
+    const diastolicValue = format2.systemValue(resource.component?.diastolicBP?.valueQuantity);
+    if (!systolicValue || !diastolicValue)
+      return;
+    return `${systolicValue}/${diastolicValue}`;
+  }
+  const card$s = (resource, context) => {
+    const { format: format2, formatMessage: formatMessage2 } = context;
+    return {
+      title: formatBloodPressure(resource, context) ?? formatMessage2(i18n$s),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectiveDateTime?.value ?? resource.effectivePeriod?.start)
+    };
   };
   const profile$E = "http://nictiz.nl/fhir/StructureDefinition/zib-BloodPressure";
   function parseZibBloodPressure(resource) {
     const { bodySite, comment, effectiveDateTime, effectivePeriod, identifier: identifier2, method, performer, subject } = parseNlCoreObservationBase(resource);
+    const components = parseObservationComponents(resource.component, {
+      systolicBP: {
+        coding: { system: "http://loinc.org", code: "8480-6" },
+        // NOSONAR
+        type: "quantity"
+      },
+      diastolicBP: {
+        coding: { system: "http://loinc.org", code: "8462-4" },
+        // NOSONAR
+        type: "quantity"
+      },
+      averageBloodPressureSnomed: {
+        coding: { system: "http://snomed.info/sct", code: "6797001" },
+        // NOSONAR
+        type: "quantity"
+      },
+      averageBloodPressureLoinc: {
+        coding: { system: "http://loinc.org", code: "8478-0" },
+        // NOSONAR
+        type: "quantity"
+      },
+      diastolicEndpoint: {
+        coding: { system: "http://snomed.info/sct", code: "85549003" },
+        // NOSONAR
+        type: "codeableConcept"
+      },
+      cuffTypeSnomed: {
+        coding: { system: "http://snomed.info/sct", code: "70665002" },
+        // NOSONAR
+        type: "codeableConcept"
+      },
+      cuffTypeLoinc: {
+        coding: { system: "http://loinc.org", code: "8358-4" },
+        // NOSONAR
+        type: "codeableConcept"
+      },
+      positionSnomed: {
+        coding: { system: "http://snomed.info/sct", code: "424724000" },
+        // NOSONAR
+        type: "codeableConcept"
+      },
+      positionLoinc: {
+        coding: { system: "http://loinc.org", code: "8361-8" },
+        // NOSONAR
+        type: "codeableConcept"
+      }
+    });
     return {
       ...resourceMeta(resource, profile$E, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
@@ -52433,59 +53793,67 @@ ${indent}}` : "}";
       comment,
       bodySite,
       method,
-      component: parseObservationComponents(resource.component, {
-        systolicBP: {
-          coding: { system: "http://loinc.org", code: "8480-6" },
-          // NOSONAR
-          type: "quantity"
-        },
-        diastolicBP: {
-          coding: { system: "http://loinc.org", code: "8462-4" },
-          // NOSONAR
-          type: "quantity"
-        },
-        averageBloodPressureSnomed: {
-          coding: { system: "http://snomed.info/sct", code: "6797001" },
-          // NOSONAR
-          type: "quantity"
-        },
-        averageBloodPressureLoinc: {
-          coding: { system: "http://loinc.org", code: "8478-0" },
-          // NOSONAR
-          type: "quantity"
-        },
-        diastolicEndpoint: {
-          coding: { system: "http://snomed.info/sct", code: "85549003" },
-          // NOSONAR
-          type: "codeableConcept"
-        },
-        cuffTypeSnomed: {
-          coding: { system: "http://snomed.info/sct", code: "70665002" },
-          // NOSONAR
-          type: "codeableConcept"
-        },
-        cuffTypeLoinc: {
-          coding: { system: "http://loinc.org", code: "8358-4" },
-          // NOSONAR
-          type: "codeableConcept"
-        },
-        positionSnomed: {
-          coding: { system: "http://snomed.info/sct", code: "424724000" },
-          // NOSONAR
-          type: "codeableConcept"
-        },
-        positionLoinc: {
-          coding: { system: "http://loinc.org", code: "8361-8" },
-          // NOSONAR
-          type: "codeableConcept"
-        }
+      component: components && omitUndefined({
+        systolicBP: components.systolicBP?.[0],
+        diastolicBP: components.diastolicBP?.[0],
+        averageBloodPressureSnomed: components.averageBloodPressureSnomed?.[0],
+        averageBloodPressureLoinc: components.averageBloodPressureLoinc?.[0],
+        diastolicEndpoint: components.diastolicEndpoint?.[0],
+        cuffTypeSnomed: components.cuffTypeSnomed?.[0],
+        cuffTypeLoinc: components.cuffTypeLoinc?.[0],
+        positionSnomed: components.positionSnomed?.[0],
+        positionLoinc: components.positionLoinc?.[0]
       })
     };
   }
   const zibBloodPressure = {
     profile: profile$E,
     parse: parseZibBloodPressure,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$s,
+    card: card$s
+  };
+  const i18n$r = `r3.zib_body_height`;
+  const summary$r = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$r,
+      label: card$r(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.quantity(`${i18n$r}.value_quantity`, resource.valueQuantity),
+            ...ui.oneOfValueX(`fhir.x.effective`, resource, "effective"),
+            ...optional(ui.codeableConcept(`${i18n$r}.code`, resource.code))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_measured_by`,
+          label: formatMessage2(`summary.group_measured_by`),
+          children: [
+            ...optional(ui.reference(`${i18n$r}.performer`, resource.performer)),
+            common.organization(context, context.organization)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [...optional(ui.string(`${i18n$r}.comment`, resource.comment))]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$r = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.valueQuantity, i18n$r),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectiveDateTime?.value ?? resource.effectivePeriod?.start)
+    };
   };
   const profile$D = "http://nictiz.nl/fhir/StructureDefinition/zib-BodyHeight";
   function parseZibBodyHeight(resource) {
@@ -52507,7 +53875,51 @@ ${indent}}` : "}";
   const zibBodyHeight = {
     profile: profile$D,
     parse: parseZibBodyHeight,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$r,
+    card: card$r
+  };
+  const i18n$q = `r3.zib_body_weight`;
+  const summary$q = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$q,
+      label: card$q(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.quantity(`${i18n$q}.value_quantity`, resource.valueQuantity),
+            ...ui.oneOfValueX(`fhir.x.effective`, resource, "effective"),
+            ...optional(ui.codeableConcept(`${i18n$q}.component.clothing.value_codeable_concept`, resource.component?.clothing?.map((c) => c.valueCodeableConcept).filter(isNonNullish)))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_measured_by`,
+          label: formatMessage2(`summary.group_measured_by`),
+          children: [
+            ...optional(ui.reference(`${i18n$q}.performer`, resource.performer)),
+            common.organization(context, context.organization)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [...optional(ui.string(`${i18n$q}.comment`, resource.comment))]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$q = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.valueQuantity, i18n$q),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectiveDateTime?.value ?? resource.effectivePeriod?.start)
+    };
   };
   const profile$C = "http://nictiz.nl/fhir/StructureDefinition/zib-BodyWeight";
   function parseZibBodyWeight(resource) {
@@ -52538,54 +53950,158 @@ ${indent}}` : "}";
   const zibBodyWeight = {
     profile: profile$C,
     parse: parseZibBodyWeight,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$q,
+    card: card$q
+  };
+  const i18n$p = `r3.zib_drug_use`;
+  const summary$p = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const routeOfAdministration = map(resource.component?.routeOfAdministration, (x) => x.valueCodeableConcept);
+    const amount = map(resource.component?.amount, (x) => x.valueString);
+    return {
+      id: i18n$p,
+      label: card$p(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$p}.component.drug_or_medication_type.value_codeable_concept`, resource.component?.drugOrMedicationType?.valueCodeableConcept),
+            ui.string(`${i18n$p}.component.amount.value_string`, amount),
+            ...optional(ui.codeableConcept(`${i18n$p}.component.route_of_administration.value_codeable_concept`, routeOfAdministration)),
+            ...optional(ui.string(`${i18n$p}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$p}.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [...ui.period(`${i18n$p}.effective_period`, resource.effectivePeriod)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$p}.group_performer`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ...map(resource.performer, (x) => ui.reference(`fhir.x.performer`, x), true),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$p = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.component?.drugOrMedicationType?.valueCodeableConcept, i18n$p),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectivePeriod?.start)
+    };
   };
   const profile$B = "http://nictiz.nl/fhir/StructureDefinition/zib-DrugUse";
   function parseZibDrugUse(resource) {
-    const { comment, effectiveDateTime, effectivePeriod, identifier: identifier2, performer, subject, valueCodeableConcept } = parseNlCoreObservationBase(resource);
+    const { comment, effectivePeriod, identifier: identifier2, performer, subject, valueCodeableConcept } = parseNlCoreObservationBase(resource);
+    const component = parseObservationComponents(resource.component, {
+      drugOrMedicationType: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "410942007"
+        },
+        type: "codeableConcept"
+      },
+      routeOfAdministration: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "410675002"
+        },
+        type: "codeableConcept"
+      },
+      amount: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "228390007"
+        },
+        type: "string"
+      }
+    });
     return {
       ...resourceMeta(resource, profile$B, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
       identifier: identifier2,
       subject,
-      effectiveDateTime,
       effectivePeriod,
       performer,
       // HCIM DrugUse-v3.2(2017EN)
       valueCodeableConcept,
       comment,
-      component: parseObservationComponents(resource.component, {
-        drugOrMedicationType: {
-          coding: {
-            system: "http://snomed.info/sct",
-            // NOSONAR
-            code: "410942007"
-          },
-          type: "codeableConcept"
-        },
-        routeOfAdministration: {
-          coding: {
-            system: "http://snomed.info/sct",
-            // NOSONAR
-            code: "410675002"
-          },
-          type: "codeableConcept"
-        },
-        amount: {
-          coding: {
-            system: "http://snomed.info/sct",
-            // NOSONAR
-            code: "228390007"
-          },
-          type: "string"
-        }
-      })
+      component: component && {
+        ...component,
+        drugOrMedicationType: component.drugOrMedicationType?.[0]
+      }
     };
   }
   const zibDrugUse = {
     profile: profile$B,
     parse: parseZibDrugUse,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$p,
+    card: card$p
+  };
+  const i18n$o = `r3.zib_family_situation`;
+  const summary$o = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$o,
+      label: card$o(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$o}.component.family_composition.value_codeable_concept`, resource.component?.familyComposition?.valueCodeableConcept),
+            ...optional(ui.string(`${i18n$o}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$o}.group_children`,
+          label: formatMessage2(`summary.${i18n$o}.group_children`),
+          children: [
+            ui.quantity(`${i18n$o}.component.number_of_children.value_quantity`, resource.component?.numberOfChildren?.valueQuantity),
+            ui.quantity(`${i18n$o}.component.number_of_children_living_at_home.value_quantity`, resource.component?.numberOfChildrenLivingAtHome?.valueQuantity)
+          ]
+        },
+        ...resource.children?.map((child, index) => ({
+          type: "HEALTH_UI_GROUP",
+          id: `${i18n$o}.children`,
+          label: formatMessage2(`summary.${i18n$o}.group_child`, { index: index + 1 }),
+          children: [
+            ui.dateTime(`${i18n$o}.children.date_time`, child.dateTime),
+            ui.boolean(`${i18n$o}.children.living_at_home`, child.livingAtHome)
+          ]
+        })) ?? [],
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ui.reference(`fhir.x.performer`, resource.performer),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$o = (resource, context) => {
+    const { cardTitle } = context;
+    return {
+      title: cardTitle(resource.component?.familyComposition?.valueCodeableConcept, i18n$o),
+      description: context.organization?.name
+    };
   };
   const profile$A = "http://nictiz.nl/fhir/StructureDefinition/zib-FamilySituation";
   function parseChildren(children) {
@@ -52608,6 +54124,40 @@ ${indent}}` : "}";
       // NOSONAR
       code: "67822003"
     });
+    const component = parseObservationComponents(resource.component, {
+      familyComposition: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "224130005"
+        },
+        type: "codeableConcept"
+      },
+      numberOfChildren: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "224118004"
+        },
+        type: "quantity"
+      },
+      numberOfChildrenLivingAtHome: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "55811000146107"
+        },
+        type: "quantity"
+      },
+      careResponsibility: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "406192005"
+        },
+        type: "string"
+      }
+    });
     return {
       ...resourceMeta(resource, profile$A, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
@@ -52620,41 +54170,11 @@ ${indent}}` : "}";
       performer,
       // HCIM FamilySituation-v3.0(2017EN)
       comment,
-      component: {
-        ...parseObservationComponents(resource.component, {
-          familyComposition: {
-            coding: {
-              system: "http://snomed.info/sct",
-              // NOSONAR
-              code: "224130005"
-            },
-            type: "codeableConcept"
-          },
-          numberOfChildren: {
-            coding: {
-              system: "http://snomed.info/sct",
-              // NOSONAR
-              code: "224118004"
-            },
-            type: "quantity"
-          },
-          numberOfChildrenLivingAtHome: {
-            coding: {
-              system: "http://snomed.info/sct",
-              // NOSONAR
-              code: "55811000146107"
-            },
-            type: "quantity"
-          },
-          careResponsibility: {
-            coding: {
-              system: "http://snomed.info/sct",
-              // NOSONAR
-              code: "406192005"
-            },
-            type: "string"
-          }
-        })
+      component: component && {
+        ...component,
+        familyComposition: component.familyComposition?.[0],
+        numberOfChildren: component.numberOfChildren?.[0],
+        numberOfChildrenLivingAtHome: component.numberOfChildrenLivingAtHome?.[0]
       },
       ...parseChildren(children)
     };
@@ -52662,7 +54182,52 @@ ${indent}}` : "}";
   const zibFamilySituation = {
     profile: profile$A,
     parse: parseZibFamilySituation,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$o,
+    card: card$o
+  };
+  const i18n$n = `r3.zib_functional_or_mental_status`;
+  const summary$n = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$n,
+      label: card$n(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`summary.${i18n$n}.code`, resource.code),
+            ui.codeableConcept(`summary.${i18n$n}.value_codeable_concept`, resource.valueCodeableConcept),
+            ...optional(ui.reference(`${i18n$n}.medical_device`, resource.medicalDevice)),
+            ...optional(ui.string(`summary.${i18n$n}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$n}.group_period`,
+          label: formatMessage2(`summary.${i18n$n}.group_period`),
+          children: [...ui.period(`${i18n$n}.effective_period`, resource.effectivePeriod)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$n}.group_prescriber`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ui.reference(`fhir.x.performer`, resource.performer),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$n = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$n),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectivePeriod?.start)
+    };
   };
   const profile$z = "http://nictiz.nl/fhir/StructureDefinition/zib-FunctionalOrMentalStatus";
   function parseZibFunctionalOrMentalStatus(resource) {
@@ -52690,7 +54255,41 @@ ${indent}}` : "}";
   const zibFunctionalOrMentalStatus = {
     profile: profile$z,
     parse: parseZibFunctionalOrMentalStatus,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$n,
+    card: card$n
+  };
+  const i18n$m = "r3.zib_help_from_others";
+  const summary$m = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$m,
+      label: card$m(resource, context).title,
+      children: [
+        ...resource.activity?.map((activity, index) => ({
+          type: "HEALTH_UI_GROUP",
+          id: `${i18n$m}.activity.${index}`,
+          label: formatMessage2(`summary.${i18n$m}.group_activity`),
+          children: [
+            ...optional(ui.string(`${i18n$m}.activity.detail.code`, activity.detail?.code)),
+            ...optional(ui.codeableConcept(`${i18n$m}.activity.detail.category`, activity.detail?.category)),
+            ...optional(ui.period(`${i18n$m}.period`, resource.period)),
+            ...optional(ui.string(`${i18n$m}.activity.detail.scheduled_string`, activity.detail?.scheduledString)),
+            ...optional(ui.reference(`${i18n$m}.activity.detail.performer`, activity.detail?.performer)),
+            ...optional(ui.string(`${i18n$m}.activity.detail.description`, activity.detail?.description))
+          ]
+        })) ?? [],
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$m = (resource, context) => {
+    const { cardTitle } = context;
+    const detail = resource.activity?.[0]?.detail;
+    return {
+      title: cardTitle(detail?.performer?.[0] ?? detail?.category, i18n$m),
+      description: context.organization?.name
+    };
   };
   const profile$y = "http://nictiz.nl/fhir/StructureDefinition/zib-HelpFromOthers";
   function parseZibHelpFromOthers(resource) {
@@ -52715,11 +54314,73 @@ ${indent}}` : "}";
   const zibHelpFromOthers = {
     profile: profile$y,
     parse: parseZibHelpFromOthers,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$m,
+    card: card$m
+  };
+  const i18n$l = `r3.zib_laboratory_test_result_specimen`;
+  const summary$l = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const { bodySite } = resource.collection;
+    return {
+      id: i18n$l,
+      label: card$l(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...ui.oneOfValueX(`fhir.x.collection.collected`, resource.collection, "collected")
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_where_collected`,
+          label: formatMessage2(`summary.group_where_collected`),
+          children: [
+            ...optional([
+              ui.codeableConcept(`${i18n$l}.collection.body_site`, bodySite),
+              ui.codeableConcept(`fhir.x.laterality`, bodySite?.laterality)
+            ])
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [...optional(ui.annotation(`${i18n$l}.note`, resource.note))]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$l = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    const { collectedDateTime, collectedPeriod } = resource.collection;
+    return {
+      title: cardTitle(resource.type, i18n$l),
+      description: context.organization?.name,
+      detail: format2.date(collectedPeriod ? collectedPeriod.start : collectedDateTime?.value)
+    };
   };
   const profile$x = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Specimen";
   function parseZibLaboratoryTestResultSpecimen(resource) {
     const collection = resource.collection;
+    const parsedBodySite = codeableConcept$1(collection?.bodySite);
+    const bodySite = parsedBodySite && {
+      ...parsedBodySite,
+      laterality: extensionMultiple(
+        collection?.bodySite,
+        "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
+        // NOSONAR
+        "codeableConcept"
+      ),
+      morphology: extensionMultiple(
+        collection?.bodySite,
+        "http://nictiz.nl/fhir/StructureDefinition/Morphology",
+        // NOSONAR
+        "codeableConcept"
+      )
+    };
     return {
       ...resourceMeta(resource, profile$x, "R3"),
       // HCIM LaboratoryTestResult-v4.1(2017EN)
@@ -52732,21 +54393,7 @@ ${indent}}` : "}";
         ...oneOfValueX$1(collection, ["dateTime", "period"], "collected"),
         quantity: simpleQuantity$1(collection?.quantity),
         method: codeableConcept$1(collection?.method),
-        bodySite: {
-          ...codeableConcept$1(collection?.bodySite),
-          laterality: extensionMultiple(
-            collection?.bodySite,
-            "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
-            // NOSONAR
-            "codeableConcept"
-          ),
-          morphology: extensionMultiple(
-            collection?.bodySite,
-            "http://nictiz.nl/fhir/StructureDefinition/Morphology",
-            // NOSONAR
-            "codeableConcept"
-          )
-        }
+        bodySite
       },
       container: map(resource.container, (container) => ({
         identifier: map(container?.identifier, identifier$1),
@@ -52758,11 +54405,74 @@ ${indent}}` : "}";
   const zibLaboratoryTestResultSpecimen = {
     profile: profile$x,
     parse: parseZibLaboratoryTestResultSpecimen,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$l,
+    card: card$l
+  };
+  const i18n$k = `r3.zib_laboratory_test_result_specimen_isolate`;
+  const summary$k = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const { bodySite } = resource.collection;
+    return {
+      id: i18n$k,
+      label: card$k(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...ui.oneOfValueX(`fhir.x.collection.collected`, resource.collection, "collected")
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_where_collected`,
+          label: formatMessage2(`summary.group_where_collected`),
+          children: [
+            ...optional([
+              ui.reference(`${i18n$k}.parent`, resource.parent),
+              ui.codeableConcept(`${i18n$k}.collection.body_site`, bodySite),
+              ui.codeableConcept(`fhir.x.laterality`, bodySite?.laterality)
+            ])
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [...optional(ui.annotation(`${i18n$k}.note`, resource.note))]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$k = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    const { collectedDateTime, collectedPeriod } = resource.collection;
+    return {
+      title: cardTitle(resource.type, i18n$k),
+      description: context.organization?.name,
+      detail: format2.date(collectedPeriod ? collectedPeriod.start : collectedDateTime?.value)
+    };
   };
   const profile$w = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Specimen-Isolate";
   function parseZibLaboratoryTestResultSpecimenIsolate(resource) {
     const collection = resource.collection;
+    const parsedBodySite = codeableConcept$1(collection?.bodySite);
+    const bodySite = parsedBodySite && {
+      ...parsedBodySite,
+      laterality: extensionMultiple(
+        collection?.bodySite,
+        "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
+        // NOSONAR
+        "codeableConcept"
+      ),
+      morphology: extensionMultiple(
+        collection?.bodySite,
+        "http://nictiz.nl/fhir/StructureDefinition/Morphology",
+        // NOSONAR
+        "codeableConcept"
+      )
+    };
     return {
       ...resourceMeta(resource, profile$w, "R3"),
       // HCIM LaboratoryTestResult-v4.1(2017EN)
@@ -52773,23 +54483,9 @@ ${indent}}` : "}";
       parent: map(resource.parent, reference$1),
       collection: {
         ...oneOfValueX$1(collection, ["dateTime", "period"], "collected"),
-        quantity: quantity$1(collection?.quantity),
+        quantity: simpleQuantity$1(collection?.quantity),
         method: codeableConcept$1(collection?.method),
-        bodySite: {
-          value: codeableConcept$1(collection?.bodySite),
-          laterality: extension(
-            collection?.bodySite,
-            "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
-            // NOSONAR
-            "codeableConcept"
-          ),
-          morphology: extension(
-            collection?.bodySite,
-            "http://nictiz.nl/fhir/StructureDefinition/Morphology",
-            // NOSONAR
-            "codeableConcept"
-          )
-        }
+        bodySite
       },
       container: map(resource.container, (container) => ({
         identifier: map(container?.identifier, identifier$1),
@@ -52801,7 +54497,9 @@ ${indent}}` : "}";
   const zibLaboratoryTestResultSpecimenIsolate = {
     profile: profile$w,
     parse: parseZibLaboratoryTestResultSpecimenIsolate,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$k,
+    card: card$k
   };
   const profile$v = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Substance";
   function parseZibLaboratoryTestResultSubstance(resource) {
@@ -52815,6 +54513,42 @@ ${indent}}` : "}";
     profile: profile$v,
     parse: parseZibLaboratoryTestResultSubstance,
     uiSchema: generateUiSchema
+  };
+  const i18n$j = `r3.zib_living_situation`;
+  const summary$j = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$j,
+      label: card$j(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$j}.value_codeable_concept`, resource.valueCodeableConcept),
+            ui.dateTime(`${i18n$j}.effective_datetime`, resource.effectiveDateTime),
+            ...optional(ui.string(`${i18n$j}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$j}.group_prescriber`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ui.reference(`fhir.x.performer`, resource.performer),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$j = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.valueCodeableConcept, i18n$j),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectiveDateTime?.value)
+    };
   };
   const profile$u = "http://nictiz.nl/fhir/StructureDefinition/zib-LivingSituation";
   const parseZibLivingSituation = (resource) => {
@@ -52835,7 +54569,56 @@ ${indent}}` : "}";
   const zibLivingSituation = {
     profile: profile$u,
     parse: parseZibLivingSituation,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$j,
+    card: card$j
+  };
+  const i18n$i = `r3.zib_medical_device`;
+  const summary$i = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const [inUseSince, noLongerInUseSince] = ui.period(`${i18n$i}.when_used`, resource.whenUsed);
+    return {
+      id: i18n$i,
+      label: card$i(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.reference(`${i18n$i}.device`, resource.device),
+            inUseSince,
+            ...optional(noLongerInUseSince),
+            ...optional(ui.codeableConcept(`${i18n$i}.body_site`, resource.bodySite)),
+            ...optional(ui.codeableConcept(`${i18n$i}.body_site.laterality`, resource.bodySite?.laterality)),
+            ...optional(ui.reference(`${i18n$i}.indication_problem`, resource.indicationProblem))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$i}.group_provided_by`,
+          label: formatMessage2(`summary.${i18n$i}.group_provided_by`),
+          children: [
+            ...optional(ui.reference(`${i18n$i}.health_care_provider`, resource.healthCareProvider)),
+            ...optional(ui.reference(`${i18n$i}.health_professional`, resource.healthProfessional)),
+            common.organization(context, context.organization)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [...optional(ui.annotation(`${i18n$i}.note`, resource.note))]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$i = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.device ?? resource.indicationProblem, i18n$i),
+      description: context.organization?.name,
+      detail: format2.date(resource.whenUsed?.start)
+    };
   };
   const profile$t = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDevice";
   function parseZibMedicalDevice(resource) {
@@ -52847,15 +54630,15 @@ ${indent}}` : "}";
         "reference"
       );
     });
-    const bodySite = {
-      laterality: extension(
-        resource,
+    const parsedBodySite = codeableConcept$1(resource.bodySite);
+    const bodySite = parsedBodySite && {
+      ...parsedBodySite,
+      laterality: extensionMultiple(
+        resource.bodySite,
         "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
         // NOSONAR
         "codeableConcept"
-      ),
-      coding: map(resource.bodySite?.coding, (x) => coding$1(x)),
-      text: string$1(resource.bodySite?.text)
+      )
     };
     return {
       ...resourceMeta(resource, profile$t, "R3"),
@@ -52886,7 +54669,42 @@ ${indent}}` : "}";
   const zibMedicalDevice = {
     profile: profile$t,
     parse: parseZibMedicalDevice,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$i,
+    card: card$i
+  };
+  const i18n$h = `r3.zib_medical_device_product`;
+  const summary$h = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$h,
+      label: card$h(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$h}.type`, resource.type),
+            ...optional(ui.annotation(`${i18n$h}.note`, resource.note)),
+            ...optional(ui.string(`${i18n$h}.udi.device_identifier`, resource.udi.deviceIdentifier)),
+            ...optional(ui.string(`${i18n$h}.lot_number`, resource.lotNumber))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$h = (resource, context) => {
+    const { cardTitle, formatMessage: formatMessage2 } = context;
+    return {
+      title: cardTitle(resource.type ?? resource.note, i18n$h),
+      description: formatMessage2(i18n$h)
+    };
   };
   const profile$s = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDeviceProduct";
   function parseZibMedicalDeviceProduct(resource) {
@@ -52910,7 +54728,53 @@ ${indent}}` : "}";
   const zibMedicalDeviceProduct = {
     profile: profile$s,
     parse: parseZibMedicalDeviceProduct,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$h,
+    card: card$h
+  };
+  const i18n$g = `r3.zib_medical_device_request`;
+  const summary$g = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$g,
+      label: card$g(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...ui.oneOfValueX(`${i18n$g}.code`, resource, "code"),
+            ...optional(ui.codeableConcept(`${i18n$g}.status.order_status`, resource.status.orderStatus))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$g}.group_frequency`,
+          label: formatMessage2(`summary.${i18n$g}.group_frequency`),
+          children: [
+            ...optional(ui.oneOfValueX(`${i18n$g}.occurrence`, resource, "occurrence"))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$g}.group_requested_by`,
+          label: formatMessage2(`summary.${i18n$g}.group_requested_by`),
+          children: [
+            ui.reference(`${i18n$g}.requester`, resource.requester),
+            ...optional(ui.coding(`${i18n$g}.performer_type.health_professional_role`, resource.performerType.healthProfessionalRole)),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$g = (resource, context) => {
+    const { cardTitle, format: format2, formatMessage: formatMessage2 } = context;
+    return {
+      title: cardTitle(resource.codeReference ?? resource.codeCodeableConcept, i18n$g),
+      description: formatMessage2(i18n$g),
+      detail: format2.date(resource.occurrencePeriod?.start ?? resource.occurrenceDateTime?.value)
+    };
   };
   const profile$r = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDeviceRequest";
   function parseZibMedicalDeviceRequest(resource) {
@@ -52941,7 +54805,77 @@ ${indent}}` : "}";
   const zibMedicalDeviceRequest = {
     profile: profile$r,
     parse: parseZibMedicalDeviceRequest,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$g,
+    card: card$g
+  };
+  const i18n$f = `r3.zib_medication_agreement`;
+  const summary$f = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const [startOfUse, endOfUse] = ui.period(`${i18n$f}.period_of_use`, resource.periodOfUse);
+    return {
+      id: i18n$f,
+      label: card$f(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_medication`,
+          label: formatMessage2(`summary.group_medication`),
+          children: [
+            ui.reference(`${i18n$f}.medication_reference`, resource.medicationReference)
+          ]
+        },
+        ...map(resource.dosageInstruction, (x) => summaryZibInstructionsForUse(x, context), true),
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_duration`,
+          label: formatMessage2(`summary.group_duration`),
+          children: [
+            startOfUse,
+            ...optional(ui.duration(`${i18n$f}.usage_duration`, resource.usageDuration)),
+            ...optional(endOfUse),
+            ...optional(ui.codeableConcept(`${i18n$f}.stop_type`, resource.stopType))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_reason`,
+          label: formatMessage2(`summary.group_reason`),
+          children: [
+            ...optional(ui.codeableConcept(`${i18n$f}.reason_code`, resource.reasonCode)),
+            ...optional(ui.reference(`${i18n$f}.reason_reference`, resource.reasonReference))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_who_when`,
+          label: formatMessage2(`summary.group_who_when`),
+          children: [
+            ui.reference(`${i18n$f}.requester.agent`, resource.requester.agent),
+            ui.dateTime(`${i18n$f}.authored_on`, resource.authoredOn),
+            common.organization(context, context.organization)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [
+            ...optional(ui.annotation(`${i18n$f}.note`, resource.note)),
+            ...optional(ui.codeableConcept(`${i18n$f}.additional_information`, resource.additionalInformation))
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$f = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.medicationReference, i18n$f),
+      description: context.organization?.name,
+      detail: format2.date(resource.authoredOn?.value)
+    };
   };
   const profile$q = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicationAgreement";
   function parseZibMedicationAgreement(resource) {
@@ -52977,11 +54911,13 @@ ${indent}}` : "}";
       ),
       medicationReference: reference$1(resource.medicationReference),
       authoredOn: dateTime$1(resource.authoredOn),
-      requester: reference$1(resource.requester),
+      requester: {
+        agent: reference$1(resource.requester?.agent)
+      },
       reasonCode: map(resource.reasonCode, codeableConcept$1),
       reasonReference: map(resource.reasonReference, reference$1),
       note: map(resource.note, annotation$1),
-      dossageInstruction: map(resource.dosageInstruction, zibInstructionsForUse.parse),
+      dosageInstruction: map(resource.dosageInstruction, parseZibInstructionsForUse),
       // HCIM InstructionsForUse-v1.1(2017EN)
       repeatPeriodCyclicalSchedule: extension(
         resource,
@@ -53001,49 +54937,79 @@ ${indent}}` : "}";
   const zibMedicationAgreement = {
     profile: profile$q,
     parse: parseZibMedicationAgreement,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$f,
+    card: card$f
   };
-  const i18n$3 = `r3.zib_medication_use`;
-  const summary$3 = (resource, context) => {
+  const i18n$e = `r3.zib_medication_use`;
+  const summary$e = (resource, context) => {
     const { ui, formatMessage: formatMessage2 } = context;
-    const instructions = map(resource.dosage, (x) => zibInstructionsForUse.summary(x, context), true);
-    const hasSingleInstruction = instructions.length === 1;
+    const [startOfUse, endOfUse] = ui.period(`${i18n$e}.effective_period`, resource.effectivePeriod);
     return {
-      id: i18n$3,
-      label: card$4(resource, context).title,
+      id: i18n$e,
+      label: card$e(resource, context).title,
       children: [
         {
-          id: `summary.${i18n$3}.default`,
+          type: "HEALTH_UI_GROUP",
           children: [
-            ...hasSingleInstruction ? instructions[0].children : [],
-            ui.code(`summary.${i18n$3}.status`, resource.status, {
-              i18nCode: "r3.zib_medication_use.status"
-            }),
-            ui.codeableConcept(`${i18n$3}.reason_code.text`, resource.reasonCode)
+            ui.reference(`${i18n$e}.medication_reference`, resource.medicationReference)
           ]
         },
-        ...hasSingleInstruction ? [] : instructions,
         {
-          id: `summary.${i18n$3}.group_period`,
-          label: formatMessage2(`summary.${i18n$3}.group_period`),
-          children: [...ui.period(`${i18n$3}.effective_period`, resource.effectivePeriod)]
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$e}.group_use`,
+          label: formatMessage2(`summary.${i18n$e}.group_use`),
+          children: [
+            ui.code(`${i18n$e}.taken`, resource.taken, { i18nCode: `${i18n$e}.taken` }),
+            ui.code(`${i18n$e}.status`, resource.status, { i18nCode: `${i18n$e}.status` }),
+            ...optional(ui.boolean(`${i18n$e}.as_agreed_indicator`, resource.asAgreedIndicator))
+          ]
+        },
+        ...map(resource.dosage, (x) => summaryZibInstructionsForUse(x, context), true),
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_duration`,
+          label: formatMessage2(`summary.group_duration`),
+          children: [
+            startOfUse,
+            ...optional(ui.duration(`${i18n$e}.effective_period.duration`, resource.effectivePeriod.duration)),
+            ...optional(endOfUse),
+            ...optional(ui.codeableConcept(`${i18n$e}.reason_for_change_or_discontinuation_of_use`, resource.reasonForChangeOrDiscontinuationOfUse))
+          ]
         },
         {
-          id: `summary.${i18n$3}.group_prescriber`,
-          label: formatMessage2(`summary.${i18n$3}.group_prescriber`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_reason`,
+          label: formatMessage2(`summary.group_reason`),
           children: [
-            ui.reference(`summary.${i18n$3}.prescriber`, resource.prescriber),
+            ...optional(ui.codeableConcept(`${i18n$e}.reason_code`, resource.reasonCode))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_who_when`,
+          label: formatMessage2(`summary.group_who_when`),
+          children: [
+            ui.reference(`${i18n$e}.information_source`, resource.informationSource),
+            ...optional(ui.reference(`${i18n$e}.prescriber`, resource.prescriber)),
+            ui.dateTime(`${i18n$e}.date_asserted`, resource.dateAsserted),
             common.organization(context, context.organization)
           ]
         },
-        common.summaryOptions(context, i18n$3, resource)
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_good_to_know`,
+          label: formatMessage2(`summary.group_good_to_know`),
+          children: [...optional(ui.annotation(`${i18n$e}.note`, resource.note))]
+        },
+        common.summaryOptions(context)
       ]
     };
   };
-  const card$4 = (resource, context) => {
-    const { formatMessage: formatMessage2, format: format2 } = context;
+  const card$e = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
     return {
-      title: capitalize(resource.medicationReference?.display) || resource.id || formatMessage2(i18n$3),
+      title: cardTitle(resource.medicationReference, i18n$e),
       description: context.organization?.name,
       detail: format2.date(resource.effectivePeriod?.start)
     };
@@ -53119,9 +55085,53 @@ ${indent}}` : "}";
   const zibMedicationUse = {
     profile: profile$p,
     parse: parseZibMedicationUse,
-    summary: summary$3,
-    card: card$4,
+    summary: summary$e,
+    card: card$e,
     uiSchema: generateUiSchema
+  };
+  const i18n$d = `r3.zib_nutrition_advice`;
+  const summary$d = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$d,
+      label: card$d(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.string(`${i18n$d}.oral_diet.type`, map(resource.oralDiet.type, (type) => type.text)),
+            ui.string(`${i18n$d}.oral_diet.fluid_consistency_type`, map(resource.oralDiet.fluidConsistencyType, (type) => type.text)),
+            ui.string(`${i18n$d}.oral_diet.texture.modifier`, map(resource.oralDiet.texture, (texture) => texture.modifier?.text)),
+            ui.string(`${i18n$d}.oral_diet.texture.food_type`, map(resource.oralDiet.texture, (texture) => texture.foodType?.text)),
+            ...optional(ui.string(`${i18n$d}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$d}.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [ui.dateTime(`${i18n$d}.date_time`, resource.dateTime)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$d}.group_performer`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ui.reference(`fhir.x.performer`, resource.orderer),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$d = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.oralDiet?.type, i18n$d),
+      description: context.organization?.name,
+      detail: format2.date(resource.dateTime?.value)
+    };
   };
   const profile$o = "http://nictiz.nl/fhir/StructureDefinition/zib-NutritionAdvice";
   function parseZibNutritionAdvice(resource) {
@@ -53153,11 +55163,75 @@ ${indent}}` : "}";
   const zibNutritionAdvice = {
     profile: profile$o,
     parse: parseZibNutritionAdvice,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    card: card$d,
+    summary: summary$d
+  };
+  const i18n$c = `r3.zib_participation_in_society`;
+  const summary$c = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$c,
+      label: card$c(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.string(`${i18n$c}.component.work_situation.value_string`, resource.component?.workSituation?.valueString),
+            ui.string(`${i18n$c}.component.social_network.value_string`, resource.component?.socialNetwork?.valueString),
+            ui.string(`${i18n$c}.component.hobby.value_string`, resource.component?.hobby?.valueString),
+            ...optional(ui.string(`${i18n$c}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ui.reference(`fhir.x.performer`, resource.performer),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$c = (_resource, context) => {
+    const { formatMessage: formatMessage2 } = context;
+    return {
+      title: formatMessage2(i18n$c),
+      description: context.organization?.name
+    };
   };
   const profile$n = "http://nictiz.nl/fhir/StructureDefinition/zib-ParticipationInSociety";
   function parseZibParticipationInSociety(resource) {
     const { comment, effectiveDateTime, effectivePeriod, identifier: identifier2, performer, subject } = parseNlCoreObservationBase(resource);
+    const component = parseObservationComponents(resource.component, {
+      socialNetwork: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "365469004"
+        },
+        type: "string"
+      },
+      hobby: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "405081003"
+        },
+        type: "string"
+      },
+      workSituation: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "364703007"
+        },
+        type: "string"
+      }
+    });
     return {
       ...resourceMeta(resource, profile$n, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
@@ -53170,40 +55244,65 @@ ${indent}}` : "}";
       performer,
       // HCIM ParticipationInSociety-v3.1(2017EN)
       comment,
-      component: {
-        ...parseObservationComponents(resource.component, {
-          socialNetwork: {
-            coding: {
-              system: "http://snomed.info/sct",
-              // NOSONAR
-              code: "365469004"
-            },
-            type: "string"
-          },
-          hobby: {
-            coding: {
-              system: "http://snomed.info/sct",
-              // NOSONAR
-              code: "405081003"
-            },
-            type: "string"
-          },
-          workSituation: {
-            coding: {
-              system: "http://snomed.info/sct",
-              // NOSONAR
-              code: "364703007"
-            },
-            type: "string"
-          }
-        })
-      }
+      component: component && omitUndefined({
+        ...component,
+        socialNetwork: component.socialNetwork?.[0],
+        hobby: component.hobby?.[0],
+        workSituation: component.workSituation?.[0]
+      })
     };
   }
   const zibParticipationInSociety = {
     profile: profile$n,
     parse: parseZibParticipationInSociety,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    card: card$c,
+    summary: summary$c
+  };
+  const i18n$b = `r3.zib_payer`;
+  const summary$b = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$b,
+      label: card$b(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ...optional(ui.codeableConcept(`${i18n$b}.type`, resource.type)),
+            ...optional(ui.string(`${i18n$b}.subscriber_id`, resource.subscriberId))
+          ]
+        },
+        ...map(resource.payor, (payor) => ({
+          type: "HEALTH_UI_GROUP",
+          id: `${i18n$b}.payor`,
+          label: formatMessage2(`${i18n$b}.payor`),
+          children: [
+            ui.reference(`${i18n$b}.payor`, payor),
+            ...map(payor.bankInformation, (bankInformation) => optional([
+              ui.string(`${i18n$b}.payor.bank_information.bank_name`, bankInformation.bankName),
+              ui.string(`${i18n$b}.payor.bank_information.account_number`, bankInformation.accountNumber),
+              ui.string(`${i18n$b}.payor.bank_information.bankcode`, bankInformation.bankcode)
+            ]), true).flat()
+          ]
+        }), true),
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [...optional(ui.period(`${i18n$b}.period`, resource.period))]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$b = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.type, i18n$b),
+      description: context.organization?.name,
+      detail: format2.date(resource.period?.start)
+    };
   };
   const profile$m = "http://nictiz.nl/fhir/StructureDefinition/zib-Payer";
   function parseZibPayer(resource) {
@@ -53239,46 +55338,50 @@ ${indent}}` : "}";
   const zibPayer = {
     profile: profile$m,
     parse: parseZibPayer,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$b,
+    card: card$b
   };
-  const card$3 = (resource, context) => {
-    const { formatMessage: formatMessage2 } = context;
+  const card$a = (resource, context) => {
+    const { cardTitle } = context;
     return {
-      title: resource.code?.coding.map((x) => x.display).join(", ") ?? formatMessage2(i18n$2),
+      title: cardTitle(resource.code, i18n$a),
       description: context.organization?.name
     };
   };
-  const i18n$2 = "r3.zib_problem";
-  const summary$2 = (resource, context) => {
+  const i18n$a = "r3.zib_problem";
+  const summary$a = (resource, context) => {
     const { ui, formatMessage: formatMessage2 } = context;
-    const label = resource.code?.coding.map((x) => x.display).join(", ") ?? formatMessage2(i18n$2);
+    const label = resource.code?.coding.map((x) => x.display).join(", ") ?? formatMessage2(i18n$a);
     return {
       id: label,
-      label: card$3(resource, context).title,
+      label: card$a(resource, context).title,
       children: [
         {
-          id: `summary.${i18n$2}.default`,
+          type: "HEALTH_UI_GROUP",
           children: [
-            ui.codeableConcept(`${i18n$2}.code`, resource.code),
-            ui.codeableConcept(`${i18n$2}.body_site`, resource.bodySite),
-            ui.codeableConcept(`${i18n$2}.clinical_status`, resource.clinicalStatus.problemStatusCodelist),
-            ...optional(ui.annotation(`${i18n$2}.note`, resource.note))
+            ui.codeableConcept(`${i18n$a}.code`, resource.code),
+            ui.codeableConcept(`${i18n$a}.body_site`, resource.bodySite),
+            ui.codeableConcept(`${i18n$a}.clinical_status`, resource.clinicalStatus.problemStatusCodelist),
+            ...optional(ui.annotation(`${i18n$a}.note`, resource.note))
           ]
         },
         {
-          id: `summary.${i18n$2}.group_period_of_time`,
-          label: formatMessage2(`summary.${i18n$2}.group_period_of_time`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$a}.group_period_of_time`,
+          label: formatMessage2(`summary.group_period`),
           children: [
-            ui.dateTime(`${i18n$2}.onset_date_time`, resource.onsetDateTime),
-            ui.dateTime(`${i18n$2}.abatement_date_time`, resource.abatementDateTime)
+            ui.dateTime(`${i18n$a}.onset_date_time`, resource.onsetDateTime),
+            ui.dateTime(`${i18n$a}.abatement_date_time`, resource.abatementDateTime)
           ]
         },
         {
-          id: `summary.${i18n$2}.group_health_professional`,
-          label: formatMessage2(`summary.${i18n$2}.group_health_professional`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
           children: [common.organization(context, context.organization)]
         },
-        common.summaryOptions(context, i18n$2, resource)
+        common.summaryOptions(context)
       ]
     };
   };
@@ -53310,15 +55413,18 @@ ${indent}}` : "}";
       },
       category: map(resource.category, codeableConcept$1),
       code: codeableConcept$1(resource.code),
-      bodySite: map(resource.bodySite, (bodySite) => ({
-        ...codeableConcept$1(bodySite),
-        laterality: extension(
-          bodySite,
-          "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
-          // NOSONAR
-          "codeableConcept"
-        )
-      })),
+      bodySite: map(resource.bodySite, (bodySite) => {
+        const parsedBodySite = codeableConcept$1(bodySite);
+        return parsedBodySite && {
+          ...parsedBodySite,
+          laterality: extensionMultiple(
+            bodySite,
+            "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
+            // NOSONAR
+            "codeableConcept"
+          )
+        };
+      }),
       abatementDateTime: dateTime$1(resource.abatementDateTime),
       note: map(resource.note, annotation$1)
     };
@@ -53327,8 +55433,8 @@ ${indent}}` : "}";
     profile: profile$l,
     parse: parseZibProblem,
     uiSchema: generateUiSchema,
-    summary: summary$2,
-    card: card$3
+    summary: summary$a,
+    card: card$a
   };
   function parseFocalDevice(value2) {
     return {
@@ -53341,6 +55447,44 @@ ${indent}}` : "}";
       healthProfessionalRole: codeableConcept$1(value2?.role)
     };
   }
+  const card$9 = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$9),
+      description: context.organization?.name,
+      detail: format2.date(resource.performedPeriod?.start)
+    };
+  };
+  const i18n$9 = "r3.zib_procedure";
+  const summary$9 = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$9,
+      label: card$9(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$9}.code`, resource.code),
+            ui.reference(`${i18n$9}.reason_reference`, resource.reasonReference),
+            ui.reference(`${i18n$9}.location`, resource.location),
+            ...map(resource.focalDevice, (focalDevice) => ui.reference(`${i18n$9}.focal_device.manipulated`, focalDevice.manipulated), true),
+            ui.reference(`${i18n$9}.report`, resource.report),
+            ...map(resource.performer, (performer) => ui.reference(`${i18n$9}.performer.actor`, performer.actor), true),
+            ui.reference(`${i18n$9}.based_on`, resource.basedOn),
+            ...ui.period(`${i18n$9}.performed_period`, resource.performedPeriod)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
   const profile$k = "http://nictiz.nl/fhir/StructureDefinition/zib-Procedure";
   function parseZibProcedure(resource) {
     return {
@@ -53363,22 +55507,80 @@ ${indent}}` : "}";
       performer: map(resource.performer, parsePerformer),
       location: reference$1(resource.location),
       reasonReference: map(resource.reasonReference, reference$1),
-      bodySite: map(resource.bodySite, (bodySite) => ({
-        ...codeableConcept$1,
-        procedureLaterality: extension(
-          bodySite,
-          "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
-          // NOSONAR
-          "codeableConcept"
-        )
-      })),
+      bodySite: map(resource.bodySite, (bodySite) => {
+        const parsedBodySite = codeableConcept$1(bodySite);
+        return parsedBodySite && {
+          ...parsedBodySite,
+          procedureLaterality: extensionMultiple(
+            bodySite,
+            "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
+            // NOSONAR
+            "codeableConcept"
+          )
+        };
+      }),
       focalDevice: map(resource.focalDevice, parseFocalDevice)
     };
   }
   const zibProcedure = {
     profile: profile$k,
     parse: parseZibProcedure,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$9,
+    card: card$9
+  };
+  const i18n$8 = `r3.zib_procedure_request`;
+  const summary$8 = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    const occurrence = optional([
+      ...ui.period(`${i18n$8}.occurrence_period`, resource.occurrencePeriod),
+      ui.dateTime(`${i18n$8}.occurrence_date_time`, resource.occurrenceDateTime),
+      ...ui.timing(`${i18n$8}.occurrence_timing`, resource.occurrenceTiming).children
+    ]);
+    return {
+      id: i18n$8,
+      label: card$8(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$8}.code`, resource.code),
+            ui.reference(`${i18n$8}.reason_reference`, resource.reasonReference),
+            ui.codeableConcept(`${i18n$8}.body_site`, resource.bodySite),
+            ui.codeableConcept(
+              `${i18n$8}.body_site.procedure_laterality`,
+              // `bodySite` and its laterality are both repeating, so flatten the
+              // pairs into the single list of sides the row renders.
+              map(resource.bodySite, (bodySite) => bodySite.procedureLaterality)?.flat()
+            ),
+            ui.reference(`${i18n$8}.performer`, resource.performer)
+          ]
+        },
+        ...occurrence.length > 0 ? [
+          {
+            type: "HEALTH_UI_GROUP",
+            id: `summary.group_period`,
+            label: formatMessage2(`summary.group_period`),
+            children: occurrence
+          }
+        ] : [],
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$8 = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$8),
+      description: context.organization?.name,
+      detail: format2.date(resource.occurrencePeriod?.start ?? resource.occurrenceDateTime?.value)
+    };
   };
   const profile$j = "http://nictiz.nl/fhir/StructureDefinition/zib-ProcedureRequest";
   function parseZibProcedureRequest(resource) {
@@ -53400,15 +55602,18 @@ ${indent}}` : "}";
       code: codeableConcept$1(resource.code),
       performer: reference$1(resource.performer),
       reasonReference: map(resource.reasonReference, reference$1),
-      bodySite: map(resource.bodySite, (bodySite) => ({
-        ...codeableConcept$1(bodySite),
-        procedureLaterality: extension(
-          bodySite,
-          "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
-          // NOSONAR
-          "codeableConcept"
-        )
-      })),
+      bodySite: map(resource.bodySite, (bodySite) => {
+        const parsedBodySite = codeableConcept$1(bodySite);
+        return parsedBodySite && {
+          ...parsedBodySite,
+          procedureLaterality: extensionMultiple(
+            bodySite,
+            "http://nictiz.nl/fhir/StructureDefinition/BodySite-Qualifier",
+            // NOSONAR
+            "codeableConcept"
+          )
+        };
+      }),
       // HCIM PlannedCareActivityForTransfer-v3.1(2017EN)
       status: {
         orderStatus: extension(
@@ -53423,7 +55628,9 @@ ${indent}}` : "}";
   const zibProcedureRequest = {
     profile: profile$j,
     parse: parseZibProcedureRequest,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$8,
+    card: card$8
   };
   const profile$i = "http://nictiz.nl/fhir/StructureDefinition/zib-Product";
   function parseZibProduct(resource) {
@@ -53451,6 +55658,42 @@ ${indent}}` : "}";
     profile: profile$i,
     parse: parseZibProduct,
     uiSchema: generateUiSchema
+  };
+  const i18n$7 = "r3.zib_text_result";
+  const summary$7 = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$7,
+      label: card$7(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.string(`${i18n$7}.conclusion`, resource.conclusion),
+            ui.codeableConcept(`${i18n$7}.status`, resource.status),
+            ...ui.oneOfValueX(`fhir.x.date`, resource, "effective")
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_performed_by`,
+          label: formatMessage2(`summary.group_performed_by`),
+          children: [
+            ...map(resource.performer, (performer) => ui.reference(`${i18n$7}.performer.actor`, performer.actor), true),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$7 = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.code, i18n$7),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectivePeriod?.start ?? resource.effectiveDateTime?.value)
+    };
   };
   const profile$h = "http://nictiz.nl/fhir/StructureDefinition/zib-TextResult";
   function parseZibTextResult(resource) {
@@ -53483,54 +55726,149 @@ ${indent}}` : "}";
   const zibTextResult = {
     profile: profile$h,
     parse: parseZibTextResult,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$7,
+    card: card$7
+  };
+  const i18n$6 = `r3.zib_tobacco_use`;
+  const summary$6 = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$6,
+      label: card$6(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$6}.component.typeOfTobaccoUsed.value_codeable_concept`, resource.valueCodeableConcept),
+            ui.quantity(`${i18n$6}.component.amount.value_quantity`, resource.component?.amount?.valueQuantity),
+            ...optional(ui.string(`${i18n$6}.comment`, resource.comment))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$6}.group_period`,
+          label: formatMessage2(`summary.group_period`),
+          children: [...ui.period(`${i18n$6}.effective_period`, resource.effectivePeriod)]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$6}.group_performer`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ...map(resource.performer, (x) => ui.reference(`fhir.x.performer`, x), true),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$6 = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.valueCodeableConcept, i18n$6),
+      description: context.organization?.name,
+      detail: format2.date(resource.effectivePeriod?.start)
+    };
   };
   const profile$g = "http://nictiz.nl/fhir/StructureDefinition/zib-TobaccoUse";
   function parseZibTobaccoUse(resource) {
-    const { comment, effectiveDateTime, effectivePeriod, identifier: identifier2, performer, subject, valueCodeableConcept } = parseNlCoreObservationBase(resource);
+    const { comment, effectivePeriod, identifier: identifier2, performer, subject, valueCodeableConcept } = parseNlCoreObservationBase(resource);
+    const component = parseObservationComponents(resource.component, {
+      typeOfTobaccoUsed: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "53661000146106"
+        },
+        type: "codeableConcept"
+      },
+      amount: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "266918002"
+        },
+        type: "quantity"
+      },
+      packYears: {
+        coding: {
+          system: "http://snomed.info/sct",
+          // NOSONAR
+          code: "401201003"
+        },
+        type: "quantity"
+      }
+    });
     return {
       ...resourceMeta(resource, profile$g, "R3"),
       // HCIM BasicElements-v1.0(2017EN)
       identifier: identifier2,
       subject,
-      effectiveDateTime,
       effectivePeriod,
       performer,
       // HCIM TobaccoUse-v3.1(2017EN)
       valueCodeableConcept,
       comment,
-      component: parseObservationComponents(resource.component, {
-        typeOfTobaccoUsed: {
-          coding: {
-            system: "http://snomed.info/sct",
-            // NOSONAR
-            code: "53661000146106"
-          },
-          type: "codeableConcept"
-        },
-        amount: {
-          coding: {
-            system: "http://snomed.info/sct",
-            // NOSONAR
-            code: "266918002"
-          },
-          type: "quantity"
-        },
-        packYears: {
-          coding: {
-            system: "http://snomed.info/sct",
-            // NOSONAR
-            code: "401201003"
-          },
-          type: "quantity"
-        }
+      component: component && omitUndefined({
+        typeOfTobaccoUsed: component.typeOfTobaccoUsed?.[0],
+        amount: component.amount?.[0],
+        packYears: component.packYears?.[0]
       })
     };
   }
   const zibTobaccoUse = {
     profile: profile$g,
     parse: parseZibTobaccoUse,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    card: card$6,
+    summary: summary$6
+  };
+  const i18n$5 = `r3.zib_treatment_directive`;
+  const summary$5 = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$5,
+      label: card$5(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`${i18n$5}.treatment`, resource.treatment),
+            ui.codeableConcept(`${i18n$5}.treatment_permitted`, resource.treatmentPermitted),
+            ui.codeableConcept(`${i18n$5}.verification.verified_with`, resource.verification?.verifiedWith),
+            ...optional(ui.string(`${i18n$5}.except_restrictions`, resource.exceptRestrictions)),
+            ...ui.oneOfValueX(`${i18n$5}.source`, resource, "source")
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_validity`,
+          label: formatMessage2(`summary.group_validity`),
+          children: [
+            ui.dateTime(`${i18n$5}.date_time`, resource.dateTime),
+            ...ui.period(`${i18n$5}.period`, resource.period),
+            ui.dateTime(`${i18n$5}.verification.verification_date`, resource.verification?.verificationDate)
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.group_recorded_by`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$5 = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.treatment, i18n$5),
+      description: context.organization?.name,
+      detail: format2.date(resource.dateTime?.value)
+    };
   };
   const profile$f = "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective";
   function parseZibTreatmentDirective(resource) {
@@ -53578,9 +55916,7 @@ ${indent}}` : "}";
         "codeableConcept"
       ),
       period: period$1(resource.period),
-      sourceAttachment: attachment$1(resource.sourceAttachment),
-      sourceIdentifier: identifier$1(resource.sourceIdentifier),
-      sourceReference: reference$1(resource.sourceReference),
+      ...oneOfValueX$1(resource, ["attachment", "identifier", "reference"], "source"),
       exceptRestrictions: map(resource.except, (x) => extension(
         x,
         "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective-Restrictions",
@@ -53592,7 +55928,9 @@ ${indent}}` : "}";
   const zibTreatmentDirective = {
     profile: profile$f,
     parse: parseZibTreatmentDirective,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$5,
+    card: card$5
   };
   const profile$e = "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentObjective";
   function parseZibTreatmentObjective(resource) {
@@ -53615,6 +55953,42 @@ ${indent}}` : "}";
     profile: profile$e,
     parse: parseZibTreatmentObjective,
     uiSchema: generateUiSchema
+  };
+  const i18n$4 = "r3.zib_vaccination";
+  const summary$4 = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$4,
+      label: card$4(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`summary.${i18n$4}.vaccine_code`, resource.vaccineCode),
+            ui.date(`${i18n$4}.date`, resource.date),
+            ...optional(ui.annotation(`${i18n$4}.note.text`, resource.note))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$4}.group_performer`,
+          label: formatMessage2(`summary.group_recorded_by`),
+          children: [
+            ...map(resource.practitioner, (x) => ui.reference(`${i18n$4}.practitioner.actor`, x.actor), true),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$4 = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.vaccineCode, i18n$4),
+      description: context.organization?.name,
+      detail: format2.date(resource.date?.value)
+    };
   };
   const profile$d = "http://nictiz.nl/fhir/StructureDefinition/zib-Vaccination";
   function parseZibVaccination(resource) {
@@ -53642,7 +56016,42 @@ ${indent}}` : "}";
   const zibVaccination = {
     profile: profile$d,
     parse: parseZibVaccination,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$4,
+    card: card$4
+  };
+  const i18n$3 = `r3.zib_vaccination_recommendation`;
+  const summary$3 = (resource, context) => {
+    const { ui, formatMessage: formatMessage2 } = context;
+    return {
+      id: i18n$3,
+      label: card$3(resource, context).title,
+      children: [
+        ...resource.recommendation?.map((recommendation) => ({
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`summary.${i18n$3}.recommendation.vaccine_code`, recommendation.vaccineCode),
+            ui.dateTime(`${i18n$3}.recommendation.date`, recommendation.date)
+          ]
+        })) ?? [],
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$3}.group_prescriber`,
+          label: formatMessage2(`summary.${i18n$3}.group_prescriber`),
+          children: [common.organization(context, context.organization)]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$3 = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    const firstRecommendation = resource.recommendation?.[0];
+    return {
+      title: cardTitle(firstRecommendation?.vaccineCode, i18n$3),
+      description: context.organization?.name,
+      detail: format2.date(firstRecommendation?.date?.value)
+    };
   };
   const profile$c = "http://nictiz.nl/fhir/StructureDefinition/zib-VaccinationRecommendation";
   function parseZibVaccinationRecommendation(resource) {
@@ -53672,45 +56081,48 @@ ${indent}}` : "}";
   const zibVaccinationRecommendation = {
     profile: profile$c,
     parse: parseZibVaccinationRecommendation,
-    uiSchema: generateUiSchema
+    uiSchema: generateUiSchema,
+    summary: summary$3,
+    card: card$3
   };
   const card$2 = (resource, context) => {
-    const { formatMessage: formatMessage2 } = context;
+    const { cardTitle } = context;
     return {
-      title: resource.content?.[0]?.attachment?.title ?? formatMessage2("fhir.unknown"),
+      title: cardTitle(resource.content?.[0]?.attachment, i18n$2),
       description: context.organization?.name
     };
   };
-  const i18n$1 = "r3.ihe_mhd_minimal_document_reference";
-  const summary$1 = (resource, context) => {
+  const i18n$2 = "r3.ihe_mhd_minimal_document_reference";
+  const summary$2 = (resource, context) => {
     const { ui, formatMessage: formatMessage2 } = context;
+    const documents = map(resource.content, (content) => ui.attachment(`${i18n$2}.content.attachment`, content.attachment), true).flat();
     return {
-      id: i18n$1,
+      id: i18n$2,
       label: card$2(resource, context).title,
       children: [
         {
-          id: `summary.${i18n$1}.default`,
+          type: "HEALTH_UI_GROUP",
           children: [
-            ui.instant(`${i18n$1}.indexed`, resource.indexed),
-            ui.codeableConcept(`${i18n$1}.type`, resource.type)
+            ui.instant(`${i18n$2}.indexed`, resource.indexed),
+            ui.codeableConcept(`${i18n$2}.type`, resource.type)
           ]
         },
         {
-          id: `summary.${i18n$1}.group_attachment`,
-          label: formatMessage2(`summary.${i18n$1}.group_attachment`),
-          children: [
-            ...map(resource.content, (content) => ui.attachment(content.attachment), true)
-          ]
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$2}.group_attachment`,
+          label: formatMessage2(`summary.${i18n$2}.group_attachment`),
+          children: documents
         },
         {
-          id: `summary.${i18n$1}.group_author`,
-          label: formatMessage2(`summary.${i18n$1}.group_author`),
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$2}.group_author`,
+          label: formatMessage2(`summary.${i18n$2}.group_author`),
           children: [
-            ui.reference(`${i18n$1}.author`, resource.author),
+            ui.reference(`${i18n$2}.author`, resource.author),
             common.organization(context, context.organization)
           ]
         },
-        common.summaryOptions(context, i18n$1, resource)
+        common.summaryOptions(context)
       ]
     };
   };
@@ -53746,7 +56158,7 @@ ${indent}}` : "}";
     profile: profile$b,
     parse: parseIheMhdMinimalDocumentReference,
     uiSchema: generateUiSchema,
-    summary: summary$1,
+    summary: summary$2,
     card: card$2
   };
   const resourcesR3 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
@@ -53761,6 +56173,7 @@ ${indent}}` : "}";
     nlCoreCarePlan,
     nlCoreCareTeam,
     nlCoreEpisodeofcare,
+    nlCoreLocation,
     nlCoreObservation,
     nlCoreOrganization,
     nlCorePatient,
@@ -53805,14 +56218,85 @@ ${indent}}` : "}";
     zibVaccination,
     zibVaccinationRecommendation
   }, Symbol.toStringTag, { value: "Module" }));
-  const card$1 = (resource, context) => {
-    const { formatMessage: formatMessage2 } = context;
+  function isDicomDocument(resource) {
+    return !!resource.content?.some((content) => content.attachment?.contentType === "application/dicom+json");
+  }
+  function getAccessionNumber(resource) {
+    return resource.context.related.accessionNumber.identifier;
+  }
+  function isSameAccessionNumber(a, b) {
+    if (!a?.value || a.value !== b?.value)
+      return false;
+    return !a.system || !b.system || a.system === b.system;
+  }
+  function getModalities(resource, context) {
+    const { value: value2 } = context.ui.codeableConcept(`${i18n$1}.context.event.modality`, resource.context.event.modality);
+    return [value2 ?? []].flat().map(({ display }) => display);
+  }
+  function toReferenceLink(resource, context) {
+    const isImage = isDicomDocument(resource);
+    const details = isImage ? getModalities(resource, context) : resource.author.performer?.map((performer) => performer.display);
+    const date2 = context.format.date(resource.date?.value?.slice(0, 10));
+    const description = [date2, ...details ?? []].filter(Boolean).join(" · ");
     return {
-      title: resource.content?.[0]?.attachment?.title ?? formatMessage2("fhir.unknown"),
+      id: resource.referenceId,
+      type: "REFERENCE_LINK",
+      label: card$1(resource, context).title,
+      reference: resource.referenceId,
+      ...description ? { description } : {},
+      icon: isImage ? "image" : "docs"
+    };
+  }
+  function relatedDocuments(resource, context) {
+    const accessionNumber = getAccessionNumber(resource);
+    const documents = context.resources.filter((other) => other.profile === resource.profile && other.referenceId !== resource.referenceId && !!other.content?.length && isSameAccessionNumber(accessionNumber, getAccessionNumber(other)));
+    return {
+      type: "HEALTH_UI_GROUP",
+      id: "summary.group_related_documents",
+      label: context.formatMessage("summary.group_related_documents"),
+      children: documents.map((document) => toReferenceLink(document, context))
+    };
+  }
+  const i18n$1 = "r4.bbs_document_reference";
+  const summary$1 = (resource, context) => {
+    const { ui } = context;
+    const documents = map(resource.content, (content) => ui.attachment(`${i18n$1}.content.attachment.title`, content.attachment), true).flat();
+    const titles = map(resource.content, (content) => string$1(content.attachment?.title));
+    const hasImage = documents.some((document) => document.type === "DICOM_VIEWER");
+    return {
+      id: i18n$1,
+      label: card$1(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [...documents]
+        },
+        relatedDocuments(resource, context),
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n$1}.group_about`,
+          label: context.formatMessage(`summary.${i18n$1}.group_about`),
+          children: [
+            ui.dateTime(`${i18n$1}.date`, resource.date),
+            ...optional(ui.string(`${i18n$1}.content.attachment.title`, titles)),
+            ...optional(common.organization(context, context.organization)),
+            ...optional(ui.reference(`${i18n$1}.author.performer`, resource.author.performer)),
+            ...hasImage ? optional(ui.codeableConcept(`${i18n$1}.context.event.modality`, resource.context.event.modality)) : []
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card$1 = (resource, context) => {
+    const { cardTitle } = context;
+    return {
+      title: cardTitle(resource.content?.[0]?.attachment, i18n$1),
       description: context.organization?.name
     };
   };
   const profile$a = "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference";
+  const accessionNumberCode = "urn:ihe:iti:xds:2013:accession";
   function parseBbsDocumentReference(resource) {
     return {
       ...resourceMeta(resource, profile$a, "R4"),
@@ -53820,16 +56304,31 @@ ${indent}}` : "}";
       type: codeableConcept$1(resource.type),
       subject: reference$1(resource.subject),
       date: dateTime$1(resource.date),
-      author: map(resource.author, reference$1),
+      author: {
+        performer: map(resource.author?.filter((author) => author.reference?.startsWith("Practitioner")), reference$1),
+        location: map(resource.author?.filter((author) => author.reference?.startsWith("Organization")), reference$1)
+      },
       content: map(resource.content, (item) => ({
         attachment: attachment$1(item.attachment),
         format: coding$1(item.format)
       })),
       context: {
+        event: {
+          modality: map(resource.context?.event?.filter((event) => event.coding?.some(
+            (coding2) => coding2.system === "http://dicom.nema.org/resources/ontology/DCM"
+            // NOSONAR
+          )), codeableConcept$1)
+        },
         period: period$1(resource.context?.period),
         facilityType: codeableConcept$1(resource.context?.facilityType),
         practiceSetting: codeableConcept$1(resource.context?.practiceSetting),
-        sourcePatientInfo: reference$1(resource.context?.sourcePatientInfo)
+        sourcePatientInfo: reference$1(resource.context?.sourcePatientInfo),
+        // Shared identifier (bbs-medmij-dataelement-3) linking images and reports of the same study
+        related: {
+          accessionNumber: {
+            identifier: identifier$1(resource.context?.related?.map((related) => related.identifier).find((identifier2) => identifier2?.type?.coding?.some((coding2) => coding2.code === accessionNumberCode)))
+          }
+        }
       }
     };
   }
@@ -53837,12 +56336,239 @@ ${indent}}` : "}";
     profile: profile$a,
     parse: parseBbsDocumentReference,
     uiSchema: generateUiSchema,
+    summary: summary$1,
     card: card$1
   };
-  const profile$9 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-AddressInformation";
+  const profile$9 = "http://nictiz.nl/fhir/StructureDefinition/imm-PharmaceuticalProduct";
+  function parseImmPharmaceuticalProduct(resource) {
+    return {
+      ...resourceMeta(resource, profile$9, "R4"),
+      // ART-DECOR Dataset Vaccination-Immunization
+      identifier: map(resource.identifier, identifier$1),
+      batch: {
+        lotNumber: string$1(resource.batch?.lotNumber)
+      },
+      // zib PharmaceuticalProduct-v2.1.2(2020EN)
+      description: extension(
+        resource,
+        "http://nictiz.nl/fhir/StructureDefinition/ext-PharmaceuticalProduct.Description",
+        // NOSONAR
+        "string"
+      ),
+      code: {
+        text: string$1(resource.code?.text),
+        coding: map(resource.code?.coding, coding$1)
+      },
+      form: codeableConcept$1(resource.form),
+      ingredient: map(resource.ingredient, (ingredient) => ({
+        ...oneOfValueX$1(ingredient, ["codeableConcept", "reference"], "item"),
+        strength: ratio$1(ingredient.strength)
+      }))
+    };
+  }
+  const immPharmaceuticalProductR4 = {
+    profile: profile$9,
+    parse: parseImmPharmaceuticalProduct,
+    uiSchema: generateUiSchema
+  };
+  const vaccinationIndicationValueSet = [
+    {
+      display: "Kwetsbare oudere (bevinding)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "404904002"
+    },
+    {
+      display: "Aandoening van long (aandoening)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "19829001"
+    },
+    {
+      display: "Overgewicht (bevinding)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "238131007"
+    },
+    {
+      display: "Immunodeficiëntie (aandoening)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "234532001"
+    },
+    {
+      display: "Zwangerschap (bevinding)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "77386006"
+    },
+    {
+      display: "Verwonding (aandoening)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "416462003"
+    }
+  ];
+  const vaccinationMotiveValueSet = [
+    {
+      display: "Immunisatie nodig vanuit vaccinatieprogramma (situatie)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "159741000146107"
+    },
+    {
+      display: "Immunisatie nodig vanuit rijksvaccinatieprogramma (situatie)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "159731000146104"
+    },
+    {
+      display: "Immunisatie nodig voor werk (situatie)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "159721000146101"
+    },
+    {
+      display: "Vaccinatie (verrichting)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "33879002"
+    },
+    {
+      display: "Passieve immunisatie (verrichting)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "51116004"
+    },
+    {
+      display: "Reizigersvaccinatie (verrichting)",
+      system: "http://snomed.info/sct",
+      // NOSONAR
+      code: "14747002"
+    }
+  ];
+  const ziekteWaarTegenGevaccineerdWordtWaardelijst = [
+    {
+      code: "6142004",
+      display: "Influenza (aandoening)"
+    },
+    {
+      code: "16814004",
+      display: "Infectieziekte door Streptococcus pneumoniae (aandoening)"
+    },
+    {
+      code: "840539006",
+      display: `Aandoening door infectie door 'Severe acute respiratory syndrome'-coronavirus 2 (aandoening)`
+    },
+    {
+      code: "76902006",
+      display: "Tetanus (aandoening)"
+    },
+    {
+      code: "128241005",
+      display: "Hepatitis (aandoening)"
+    }
+  ].map((x) => ({ ...x, system: "http://snomed.info/sct" }));
+  const i18n = "r4.imm_vaccination_event";
+  const summary = (resource, context) => {
+    const { ui, formatMessage: formatMessage2, resources } = context;
+    const pharmaceuticalProduct = resources.find((r) => r.profile === immPharmaceuticalProductR4.profile);
+    return {
+      id: i18n,
+      label: card(resource, context).title,
+      children: [
+        {
+          type: "HEALTH_UI_GROUP",
+          children: [
+            ui.codeableConcept(`summary.${i18n}.vaccine_code`, resource.vaccineCode),
+            ui.dateTime(`${i18n}.occurrence_date_time`, resource.occurrenceDateTime),
+            ui.codeableConcept(`${i18n}.protocol_applied.target_disease.target_disease`, resource.protocolApplied?.flatMap((p) => p.targetDisease.targetDisease)),
+            ...optional(ui.annotation(`${i18n}.note.text`, resource.note)),
+            ui.code(`${i18n}.status`, resource.status, {
+              i18nCode: "rx.status"
+            }),
+            ...optional(ui.string(`r4.imm_pharmaceutical_product.batch.lot_number`, pharmaceuticalProduct?.batch?.lotNumber))
+          ]
+        },
+        {
+          type: "HEALTH_UI_GROUP",
+          id: `summary.${i18n}.group_performer`,
+          label: formatMessage2(`summary.${i18n}.group_performer`),
+          children: [
+            ...map(resource.performer, (x) => ui.reference(`fhir.x.performer`, x.administrator.actor), true),
+            common.organization(context, context.organization)
+          ]
+        },
+        common.summaryOptions(context)
+      ]
+    };
+  };
+  const card = (resource, context) => {
+    const { cardTitle, format: format2 } = context;
+    return {
+      title: cardTitle(resource.vaccineCode, i18n),
+      description: context.organization?.name,
+      detail: format2.date(resource.occurrenceDateTime?.value)
+    };
+  };
+  const profile$8 = "http://nictiz.nl/fhir/StructureDefinition/imm-Vaccination-event";
+  function parseImmVaccinationEvent(resource) {
+    return {
+      ...resourceMeta(resource, profile$8, "R4"),
+      // zib Vaccination-v4.0(2020EN)
+      ...oneOfValueX$1(resource, ["dateTime", "string"], "occurrence"),
+      doseQuantity: quantity$1(resource.doseQuantity),
+      note: map(resource.note, annotation$1),
+      // ART-DECOR Dataset Vaccination-Immunization
+      pharmaceuticalProduct: extension(
+        resource,
+        "http://nictiz.nl/fhir/StructureDefinition/ext-imm-Vaccination.PharmaceuticalProduct",
+        // NOSONAR
+        "reference"
+      ),
+      identifier: map(resource.identifier, identifier$1),
+      status: code$1(resource.status),
+      vaccineCode: codeableConcept$1(resource.vaccineCode),
+      patient: reference$1(resource.patient),
+      location: reference$1(resource.location),
+      route: codeableConcept$1(resource.route),
+      performer: map(resource.performer, (p) => {
+        const administratorFunction = filterCodeableConcept(p.function, {
+          system: "http://terminology.hl7.org/CodeSystem/v2-0443",
+          // NOSONAR
+          code: "AP"
+        });
+        if (administratorFunction) {
+          return {
+            administrator: {
+              actor: reference$1(p.actor)
+            }
+          };
+        }
+        return void 0;
+      }),
+      reasonCode: {
+        vaccinationIndication: map(filterCodeableConcept(resource.reasonCode, vaccinationIndicationValueSet), codeableConcept$1),
+        vaccinationMotive: map(filterCodeableConcept(resource.reasonCode, vaccinationMotiveValueSet), codeableConcept$1)
+      },
+      protocolApplied: map(resource.protocolApplied, (protocolApplied) => ({
+        targetDisease: {
+          targetDisease: map(filterCodeableConcept(protocolApplied?.targetDisease, ziekteWaarTegenGevaccineerdWordtWaardelijst), codeableConcept$1, true)
+        }
+      }))
+    };
+  }
+  const r4ImmVaccinationEvent = {
+    profile: profile$8,
+    parse: parseImmVaccinationEvent,
+    uiSchema: generateUiSchema,
+    summary,
+    card
+  };
+  const profile$7 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-AddressInformation";
   function parseNlCoreAddressInformation(value2) {
     return {
-      _profile: profile$9,
+      _profile: profile$7,
       use: code$1(value2?.use),
       type: code$1(value2?.type),
       line: map(value2?._line, (line) => ({
@@ -53938,147 +56664,6 @@ ${indent}}` : "}";
       emailAddresses
     };
   }
-  const profile$8 = "http://nictiz.nl/fhir/StructureDefinition/zib-NameInformation";
-  const profileGiven = "http://nictiz.nl/fhir/StructureDefinition/zib-NameInformation.Given";
-  function parseNlCoreNameInformation(value2) {
-    if (value2?.use === "usual") {
-      return {
-        _profile: profileGiven,
-        text: string$1(value2?.text),
-        given: map(value2.given, string$1),
-        period: period$1(value2?.period)
-      };
-    }
-    const birthNames = filterPrimitiveByExtension(value2, "given", {
-      url: "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
-      // NOSONAR
-      valueCode: "BR"
-    });
-    const initials = filterPrimitiveByExtension(value2, "given", {
-      url: "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
-      // NOSONAR
-      valueCode: "IN"
-    });
-    return {
-      _profile: profile$8,
-      text: string$1(value2?.text),
-      family: {
-        humannameOwnPrefix: extension(
-          value2?._family,
-          "http://hl7.org/fhir/StructureDefinition/humanname-own-prefix",
-          // NOSONAR
-          "string"
-        ),
-        humannameOwnName: extension(
-          value2?._family,
-          "http://hl7.org/fhir/StructureDefinition/humanname-own-name",
-          // NOSONAR
-          "string"
-        ),
-        humannamePartnerPrefix: extension(
-          value2?._family,
-          "http://hl7.org/fhir/StructureDefinition/humanname-partner-prefix",
-          // NOSONAR
-          "string"
-        ),
-        humannamePartnerName: extension(
-          value2?._family,
-          "http://hl7.org/fhir/StructureDefinition/humanname-partner-name",
-          // NOSONAR
-          "string"
-        )
-      },
-      given: {
-        birthName: map(birthNames, string$1),
-        initials: map(initials, string$1)
-      },
-      prefix: map(value2?.prefix, string$1),
-      suffix: map(value2?.suffix, string$1),
-      period: period$1(value2?.period)
-    };
-  }
-  const profile$7 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider";
-  function parseNlCoreHealthcareProvider(resource) {
-    return {
-      ...resourceMeta(resource, profile$7, "R4"),
-      // zib ContactInformation-v1.2(2020EN)
-      telecom: parseNlCoreContactInformation(resource.telecom),
-      // zib HealthcareProvider-v3.4(2020EN)
-      name: string$1(resource.name),
-      address: parseNlCoreAddressInformation(resource.address),
-      managingOrganization: reference$1(resource.managingOrganization)
-    };
-  }
-  const nlCoreHealthcareProvider = {
-    profile: profile$7,
-    parse: parseNlCoreHealthcareProvider,
-    uiSchema: generateUiSchema
-  };
-  const profile$6 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider-Organization";
-  function parseNlCoreHealthcareProviderOrganization(resource) {
-    return {
-      ...resourceMeta(resource, profile$6, "R4"),
-      // zib HealthcareProvider-v3.4(2020EN)
-      identifier: map(resource.identifier, identifier$1),
-      type: {
-        departmentSpecialty: map(filterCodeableConcept(resource.type, {
-          system: "urn:oid:2.16.840.1.113883.2.4.6.7"
-        }), codeableConcept$1),
-        organizationType: map(filterCodeableConcept(
-          resource.type,
-          { system: "http://nictiz.nl/fhir/NamingSystem/organization-type" }
-          // NOSONAR
-        ), codeableConcept$1)
-      },
-      name: string$1(resource.name),
-      address: map(resource.address, parseNlCoreAddressInformation),
-      telecom: parseNlCoreContactInformation(resource.telecom)
-    };
-  }
-  const nlCoreHealthcareProviderOrganization = {
-    profile: profile$6,
-    parse: parseNlCoreHealthcareProviderOrganization,
-    uiSchema: generateUiSchema
-  };
-  const profile$5 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner";
-  function parseNlCoreHealthProfessionalPractitioner(resource) {
-    return {
-      ...resourceMeta(resource, profile$5, "R4"),
-      // zib HealthProfessional-v3.5(2020EN)
-      identifier: map(resource.identifier, identifier$1),
-      name: map(resource.name, parseNlCoreNameInformation),
-      telecom: parseNlCoreContactInformation(resource.telecom),
-      address: map(resource.address, parseNlCoreAddressInformation),
-      gender: code$1(resource.gender)
-    };
-  }
-  const r4NlCoreHealthProfessionalPractitioner = {
-    profile: profile$5,
-    parse: parseNlCoreHealthProfessionalPractitioner,
-    uiSchema: generateUiSchema
-  };
-  const profile$4 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-PractitionerRole";
-  function parseNlCoreHealthProfessionalPractitionerRole(resource) {
-    return {
-      ...resourceMeta(resource, profile$4, "R4"),
-      // zib ContactInformation-v1.2(2020EN)
-      telecom: parseNlCoreContactInformation(resource.telecom),
-      // zib HealthProfessional-v3.5(2020EN)
-      organization: reference$1(resource.organization),
-      specialty: {
-        specialty: codeableConcept$1(filterCodeableConcept(resource.specialty, [
-          { system: "http://fhir.nl/fhir/NamingSystem/uzi-rolcode" },
-          // NOSONAR
-          { system: "urn:oid:2.16.840.1.113883.2.4.6.7" }
-        ])?.[0])
-      }
-    };
-  }
-  const nlCoreHealthProfessionalPractitionerRole = {
-    profile: profile$4,
-    parse: parseNlCoreHealthProfessionalPractitionerRole,
-    uiSchema: generateUiSchema
-  };
   const relatieCodelijstValueSet = [
     {
       display: "Other",
@@ -54190,10 +56775,77 @@ ${indent}}` : "}";
       display: "Wettelijke vertegenwoordiger"
     }
   ].map((x) => ({ ...x, system: "urn:oid:2.16.840.1.113883.2.4.3.11.22.472" }));
-  const profile$3 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-ContactPerson";
+  const profile$6 = "http://nictiz.nl/fhir/StructureDefinition/zib-NameInformation";
+  const profileGiven = "http://nictiz.nl/fhir/StructureDefinition/zib-NameInformation.Given";
+  function parseNlCoreNameInformation(value2) {
+    if (value2?.use === "usual") {
+      return {
+        _profile: profileGiven,
+        text: string$1(value2?.text),
+        use: code$1(value2?.use),
+        given: map(value2.given, string$1),
+        period: period$1(value2?.period)
+      };
+    }
+    const birthNames = filterPrimitiveByExtension(value2, "given", {
+      url: "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+      // NOSONAR
+      valueCode: "BR"
+    });
+    const initials = filterPrimitiveByExtension(value2, "given", {
+      url: "http://hl7.org/fhir/StructureDefinition/iso21090-EN-qualifier",
+      // NOSONAR
+      valueCode: "IN"
+    });
+    return {
+      _profile: profile$6,
+      text: string$1(value2?.text),
+      use: code$1(value2?.use),
+      nameUsage: extension(
+        value2,
+        "http://hl7.org/fhir/StructureDefinition/humanname-assembly-order",
+        // NOSONAR
+        "code"
+      ),
+      family: {
+        humannameOwnPrefix: extension(
+          value2?._family,
+          "http://hl7.org/fhir/StructureDefinition/humanname-own-prefix",
+          // NOSONAR
+          "string"
+        ),
+        humannameOwnName: extension(
+          value2?._family,
+          "http://hl7.org/fhir/StructureDefinition/humanname-own-name",
+          // NOSONAR
+          "string"
+        ),
+        humannamePartnerPrefix: extension(
+          value2?._family,
+          "http://hl7.org/fhir/StructureDefinition/humanname-partner-prefix",
+          // NOSONAR
+          "string"
+        ),
+        humannamePartnerName: extension(
+          value2?._family,
+          "http://hl7.org/fhir/StructureDefinition/humanname-partner-name",
+          // NOSONAR
+          "string"
+        )
+      },
+      given: {
+        birthName: map(birthNames, string$1),
+        initials: map(initials, string$1)
+      },
+      prefix: map(value2?.prefix, string$1),
+      suffix: map(value2?.suffix, string$1),
+      period: period$1(value2?.period)
+    };
+  }
+  const profile$5 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-ContactPerson";
   function parseNlCoreContactPerson(contact) {
     return {
-      _profile: profile$3,
+      _profile: profile$5,
       relationship: {
         role: map(filterCodeableConcept(contact?.relationship, rolCodelijstValueSet), codeableConcept$1),
         relationship: map(filterCodeableConcept(contact?.relationship, relatieCodelijstValueSet), codeableConcept$1)
@@ -54203,7 +56855,89 @@ ${indent}}` : "}";
       telecom: parseNlCoreContactInformation(contact?.telecom)
     };
   }
-  const profile$2 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient";
+  const profile$4 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider";
+  function parseNlCoreHealthcareProvider(resource) {
+    return {
+      ...resourceMeta(resource, profile$4, "R4"),
+      // zib ContactInformation-v1.2(2020EN)
+      telecom: parseNlCoreContactInformation(resource.telecom),
+      // zib HealthcareProvider-v3.4(2020EN)
+      name: string$1(resource.name),
+      address: parseNlCoreAddressInformation(resource.address),
+      managingOrganization: reference$1(resource.managingOrganization)
+    };
+  }
+  const nlCoreHealthcareProvider = {
+    profile: profile$4,
+    parse: parseNlCoreHealthcareProvider,
+    uiSchema: generateUiSchema
+  };
+  const profile$3 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider-Organization";
+  function parseNlCoreHealthcareProviderOrganization(resource) {
+    return {
+      ...resourceMeta(resource, profile$3, "R4"),
+      // zib HealthcareProvider-v3.4(2020EN)
+      identifier: map(resource.identifier, identifier$1),
+      type: {
+        departmentSpecialty: map(filterCodeableConcept(resource.type, {
+          system: "urn:oid:2.16.840.1.113883.2.4.6.7"
+        }), codeableConcept$1),
+        organizationType: map(filterCodeableConcept(
+          resource.type,
+          { system: "http://nictiz.nl/fhir/NamingSystem/organization-type" }
+          // NOSONAR
+        ), codeableConcept$1)
+      },
+      name: string$1(resource.name),
+      address: map(resource.address, parseNlCoreAddressInformation),
+      telecom: parseNlCoreContactInformation(resource.telecom)
+    };
+  }
+  const nlCoreHealthcareProviderOrganization = {
+    profile: profile$3,
+    parse: parseNlCoreHealthcareProviderOrganization,
+    uiSchema: generateUiSchema
+  };
+  const profile$2 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner";
+  function parseNlCoreHealthProfessionalPractitioner(resource) {
+    return {
+      ...resourceMeta(resource, profile$2, "R4"),
+      // zib HealthProfessional-v3.5(2020EN)
+      identifier: map(resource.identifier, identifier$1),
+      name: map(resource.name, parseNlCoreNameInformation),
+      telecom: parseNlCoreContactInformation(resource.telecom),
+      address: map(resource.address, parseNlCoreAddressInformation),
+      gender: code$1(resource.gender)
+    };
+  }
+  const r4NlCoreHealthProfessionalPractitioner = {
+    profile: profile$2,
+    parse: parseNlCoreHealthProfessionalPractitioner,
+    uiSchema: generateUiSchema
+  };
+  const profile$1 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-PractitionerRole";
+  function parseNlCoreHealthProfessionalPractitionerRole(resource) {
+    return {
+      ...resourceMeta(resource, profile$1, "R4"),
+      // zib ContactInformation-v1.2(2020EN)
+      telecom: parseNlCoreContactInformation(resource.telecom),
+      // zib HealthProfessional-v3.5(2020EN)
+      organization: reference$1(resource.organization),
+      specialty: {
+        specialty: codeableConcept$1(filterCodeableConcept(resource.specialty, [
+          { system: "http://fhir.nl/fhir/NamingSystem/uzi-rolcode" },
+          // NOSONAR
+          { system: "urn:oid:2.16.840.1.113883.2.4.6.7" }
+        ])?.[0])
+      }
+    };
+  }
+  const nlCoreHealthProfessionalPractitionerRole = {
+    profile: profile$1,
+    parse: parseNlCoreHealthProfessionalPractitionerRole,
+    uiSchema: generateUiSchema
+  };
+  const profile = "http://nictiz.nl/fhir/StructureDefinition/nl-core-Patient";
   function parseLanguageProficiency(communication) {
     const result = {
       languageControlListening: void 0,
@@ -54230,7 +56964,7 @@ ${indent}}` : "}";
   }
   function parseNlCorePatient(resource) {
     return {
-      ...resourceMeta(resource, profile$2, "R4"),
+      ...resourceMeta(resource, profile, "R4"),
       // zib Patient-v3.2(2020EN)
       identifier: {
         bsn: identifier$1(resource.identifier?.find(
@@ -54280,231 +57014,20 @@ ${indent}}` : "}";
     };
   }
   const r4NlCorePatient = {
-    profile: profile$2,
+    profile,
     parse: parseNlCorePatient,
     uiSchema: generateUiSchema
   };
-  const profile$1 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-PharmaceuticalProduct";
-  function parseNlCorePharmaceuticalProduct(resource) {
-    return {
-      ...resourceMeta(resource, profile$1, "R4"),
-      // ART-DECOR Dataset Vaccination-Immunization
-      identifier: map(resource.identifier, identifier$1),
-      batch: {
-        lotNumber: string$1(resource.batch?.lotNumber)
-      },
-      // zib PharmaceuticalProduct-v2.1.2(2020EN)
-      code: {
-        text: string$1(resource.code?.text),
-        coding: map(resource.code?.coding, coding$1)
-      },
-      form: codeableConcept$1(resource.form),
-      ingredient: map(resource.ingredient, (ingredient) => ({
-        ...oneOfValueX$1(ingredient, ["codeableConcept", "reference"], "item"),
-        strength: ratio$1(ingredient.strength)
-      }))
-    };
-  }
-  const nlCorePharmaceuticalProductR4 = {
-    profile: profile$1,
-    parse: parseNlCorePharmaceuticalProduct,
-    uiSchema: generateUiSchema
-  };
-  const vaccinationIndicationValueSet = [
-    {
-      display: "Kwetsbare oudere (bevinding)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "404904002"
-    },
-    {
-      display: "Aandoening van long (aandoening)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "19829001"
-    },
-    {
-      display: "Overgewicht (bevinding)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "238131007"
-    },
-    {
-      display: "Immunodeficiëntie (aandoening)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "234532001"
-    },
-    {
-      display: "Zwangerschap (bevinding)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "77386006"
-    },
-    {
-      display: "Verwonding (aandoening)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "416462003"
-    }
-  ];
-  const vaccinationMotiveValueSet = [
-    {
-      display: "Immunisatie nodig vanuit vaccinatieprogramma (situatie)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "159741000146107"
-    },
-    {
-      display: "Immunisatie nodig vanuit rijksvaccinatieprogramma (situatie)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "159731000146104"
-    },
-    {
-      display: "Immunisatie nodig voor werk (situatie)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "159721000146101"
-    },
-    {
-      display: "Vaccinatie (verrichting)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "33879002"
-    },
-    {
-      display: "Passieve immunisatie (verrichting)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "51116004"
-    },
-    {
-      display: "Reizigersvaccinatie (verrichting)",
-      system: "http://snomed.info/sct",
-      // NOSONAR
-      code: "14747002"
-    }
-  ];
-  const ziekteWaarTegenGevaccineerdWordtWaardelijst = [
-    {
-      code: "6142004",
-      display: "Influenza (aandoening)"
-    },
-    {
-      code: "16814004",
-      display: "Infectieziekte door Streptococcus pneumoniae (aandoening)"
-    },
-    {
-      code: "840539006",
-      display: `Aandoening door infectie door 'Severe acute respiratory syndrome'-coronavirus 2 (aandoening)`
-    },
-    {
-      code: "76902006",
-      display: "Tetanus (aandoening)"
-    },
-    {
-      code: "128241005",
-      display: "Hepatitis (aandoening)"
-    }
-  ].map((x) => ({ ...x, system: "http://snomed.info/sct" }));
-  const card = (resource, context) => {
-    return {
-      title: capitalize(resource.vaccineCode?.coding?.at(0)?.display) || context.formatMessage(i18n),
-      description: context.organization?.name
-    };
-  };
-  const i18n = "r4.nl_core_vaccination_event";
-  const summary = (resource, context) => {
-    const { ui, formatMessage: formatMessage2 } = context;
-    return {
-      id: i18n,
-      label: card(resource, context).title,
-      children: [
-        {
-          id: `summary.${i18n}.default`,
-          children: [
-            ui.dateTime(`${i18n}.occurrence_date_time`, resource.occurrenceDateTime),
-            ui.annotation(`${i18n}.note.text`, resource.note)
-          ]
-        },
-        {
-          id: `summary.${i18n}.group_performer`,
-          label: formatMessage2(`summary.${i18n}.group_performer`),
-          children: [
-            ...map(resource.performer, (x) => ui.reference(`${i18n}.performer.administrator.actor`, x.administrator.actor), true),
-            common.organization(context, context.organization)
-          ]
-        },
-        common.summaryOptions(context, i18n, resource)
-      ]
-    };
-  };
-  const profile = "http://nictiz.nl/fhir/StructureDefinition/nl-core-Vaccination-event";
-  function parseNlCoreVaccinationEvent(resource) {
-    return {
-      ...resourceMeta(resource, profile, "R4"),
-      // zib PharmaceuticalProduct-v2.1.2(2020EN)
-      vaccineCode: codeableConcept$1(resource.vaccineCode),
-      // zib Vaccination-v4.0(2020EN)
-      ...oneOfValueX$1(resource, ["dateTime", "string"], "occurrence"),
-      doseQuantity: quantity$1(resource.doseQuantity),
-      note: map(resource.note, annotation$1),
-      // ART-DECOR Dataset Vaccination-Immunization
-      pharmaceuticalProduct: extension(
-        resource,
-        "http://nictiz.nl/fhir/StructureDefinition/ext-Vaccination.PharmaceuticalProduct",
-        // NOSONAR
-        "reference"
-      ),
-      identifier: map(resource.identifier, identifier$1),
-      status: string$1(resource.status),
-      patient: reference$1(resource.patient),
-      location: reference$1(resource.location),
-      route: codeableConcept$1(resource.route),
-      performer: map(resource.performer, (p) => {
-        const administratorFunction = filterCodeableConcept(p.function, {
-          system: "http://terminology.hl7.org/CodeSystem/v2-0443",
-          // NOSONAR
-          code: "AP"
-        });
-        if (administratorFunction) {
-          return {
-            administrator: {
-              actor: reference$1(p.actor)
-            }
-          };
-        }
-        return void 0;
-      }),
-      reasonCode: {
-        vaccinationIndication: map(filterCodeableConcept(resource.reasonCode, vaccinationIndicationValueSet), codeableConcept$1),
-        vaccinationMotive: map(filterCodeableConcept(resource.reasonCode, vaccinationMotiveValueSet), codeableConcept$1)
-      },
-      protocolApplied: map(resource.protocolApplied, (protocolApplied) => ({
-        targetDisease: {
-          targetDisease: map(filterCodeableConcept(protocolApplied?.targetDisease, ziekteWaarTegenGevaccineerdWordtWaardelijst), codeableConcept$1)
-        }
-      }))
-    };
-  }
-  const r4NlCoreVaccinationEvent = {
-    profile,
-    parse: parseNlCoreVaccinationEvent,
-    uiSchema: generateUiSchema,
-    summary,
-    card
-  };
   const resourcesR4 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.defineProperty({
     __proto__: null,
+    immPharmaceuticalProductR4,
     nlCoreHealthProfessionalPractitionerRole,
     nlCoreHealthcareProvider,
     nlCoreHealthcareProviderOrganization,
-    nlCorePharmaceuticalProductR4,
     r4BbsDocumentReference,
+    r4ImmVaccinationEvent,
     r4NlCoreHealthProfessionalPractitioner,
-    r4NlCorePatient,
-    r4NlCoreVaccinationEvent
+    r4NlCorePatient
   }, Symbol.toStringTag, { value: "Module" }));
   const resourcesMapR3 = Object.fromEntries(Object.entries(resourcesR3).map(([_name, config2]) => [config2.profile.toLowerCase(), config2]));
   const resourcesMapR4 = Object.fromEntries(Object.entries(resourcesR4).map(([_name, config2]) => [config2.profile.toLowerCase(), config2]));
@@ -54526,10 +57049,15 @@ ${indent}}` : "}";
     const uiContext = createUiContext({ locale, ignoreMissingTranslations, isSummary });
     const uiHelpers = createUiHelpers(uiContext);
     const formatHelpers = createFormatHelpers(uiContext);
+    const cardTitle = createCardTitleFormatter({
+      ...uiContext,
+      isSummary: true
+    });
     return {
       ...uiContext,
       ui: uiHelpers,
       format: formatHelpers,
+      cardTitle,
       resources,
       organization: organization2,
       isSummary
@@ -54548,20 +57076,20 @@ ${indent}}` : "}";
       ignoreMissingTranslations: true,
       ...options
     });
-    const uiSchema = config2.uiSchema(resource, context);
-    return setEmptyEntries(context)(uiSchema);
+    const draftSchema = config2.uiSchema(resource, context);
+    return finalizeSchema(context)(draftSchema);
   }
   const defaultOptions = {
     fhirVersion: "R3"
   };
   function getMgoResource(resource, options = {}) {
-    const { fhirVersion } = { ...defaultOptions, ...options };
+    const { fhirVersion, log: log3 = consoleLogger } = { ...defaultOptions, ...options };
     if (!isFhirResource(resource)) {
       throw new Error(`input does not seem to be a valid Fhir Resource. Received resourceType: "${resource?.resourceType}"`);
     }
     const config2 = getResourceConfig(resource.meta?.profile ?? [], fhirVersion);
     if (!config2) {
-      console.error(`No config found for fhir resourceType: "${resource.resourceType}" with profile: "${resource.meta?.profile}" for fhir version: "${fhirVersion}"`);
+      log3.error(`No config found for fhir resourceType: "${resource.resourceType}" with profile: "${resource.meta?.profile}" for fhir version: "${fhirVersion}"`);
       return;
     }
     return config2.parse(resource);
@@ -54579,15 +57107,15 @@ ${indent}}` : "}";
         label: getCard(resource, options).title,
         children: [
           {
+            type: "HEALTH_UI_GROUP",
             id: "options",
             label: "Opties",
             excludeFromPrint: true,
             children: [
               {
-                id: "reference_link",
-                type: "REFERENCE_LINK",
-                label: "Bekijk alle gegevens",
-                reference: resource.referenceId
+                id: "summary.show_details",
+                type: "DETAILS_LINK",
+                label: "Bekijk alle gegevens"
               }
             ]
           }
@@ -54600,8 +57128,8 @@ ${indent}}` : "}";
       isSummary: true,
       ...options
     });
-    const summaryUiSchema = config2.summary(resource, context);
-    return setEmptyEntries(context)(summaryUiSchema);
+    const draftSchema = config2.summary(resource, context);
+    return finalizeSchema(context)(draftSchema);
   }
   function getCard(resource, options) {
     if (!isMgoResource(resource)) {

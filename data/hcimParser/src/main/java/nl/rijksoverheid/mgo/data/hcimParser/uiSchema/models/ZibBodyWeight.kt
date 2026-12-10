@@ -26,8 +26,8 @@ data class ZibBodyWeight(
     val fhirVersion: String = "R3",
     val comment: MgoString? = null,
     val id: String? = null,
-    val valueQuantity: MgoQuantity? = null,
-    val resourceType: String
+    val resourceType: String,
+    val valueQuantity: MgoQuantity? = null
 ) {
 
     init {

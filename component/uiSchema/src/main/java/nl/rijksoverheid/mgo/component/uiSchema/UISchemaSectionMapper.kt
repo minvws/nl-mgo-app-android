@@ -2,11 +2,16 @@ package nl.rijksoverheid.mgo.component.uiSchema
 
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceReferenceId
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceStore
+import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DetailsLink
+import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DicomViewer
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DisplayValue
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DownloadBinary
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DownloadLink
+import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.EmptyValue
+import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiGroup
+import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiGroupChildren
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiSchema
-import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.MultipleGroupedValues
+import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiSubGroup
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.MultipleValues
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.ReferenceLink
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.ReferenceValue
@@ -20,26 +25,72 @@ class UISchemaSectionMapper
     private val mgoResourceStore: MgoResourceStore,
   ) {
     fun map(uiSchema: HealthUiSchema): List<UISchemaSection> =
-      uiSchema.children.map { uiSchemaChild ->
-        UISchemaSection(
-          heading = uiSchemaChild.label,
-          rows = uiSchemaChild.children.mapNotNull { uiElement -> uiElement.toRow() },
-        )
+      uiSchema.children.mapNotNull { uiSchemaChild ->
+        when (uiSchemaChild) {
+          is HealthUiGroup -> {
+            UISchemaSection.UISchemaSectionCard(
+              heading = uiSchemaChild.label,
+              rows = uiSchemaChild.children.map { groupChild -> groupChild.toRow() },
+            )
+          }
+
+          is DicomViewer -> {
+            val url = uiSchemaChild.url ?: return@mapNotNull null
+            UISchemaSection.UISchemaDicomViewer(url = url)
+          }
+        }
       }
 
-    private fun UiElement.toRow(): UISchemaRow? {
-      val test =
-        when (this) {
-          is DownloadBinary -> mapDownloadBinary(this)
-          is DownloadLink -> mapDownloadLink(this)
-          is MultipleGroupedValues -> mapMultipleGroupedValues(this)
-          is MultipleValues -> mapMultipleValues(this)
-          is ReferenceLink -> mapReferenceLink(this)
-          is ReferenceValue -> mapReferenceValue(this)
-          is SingleValue -> mapSingleValue(this)
+    private fun HealthUiGroupChildren.toRow(): UISchemaRows =
+      when (this) {
+        is DownloadBinary -> {
+          UISchemaRows(heading = null, rows = listOf(mapDownloadBinary(this)))
         }
-      return test
-    }
+
+        is DownloadLink -> {
+          UISchemaRows(heading = null, rows = listOfNotNull(mapDownloadLink(this)))
+        }
+
+        is MultipleValues -> {
+          UISchemaRows(heading = null, rows = listOfNotNull(mapMultipleValues(this)))
+        }
+
+        is ReferenceLink -> {
+          UISchemaRows(heading = null, rows = listOf(mapReferenceLink(this)))
+        }
+
+        is ReferenceValue -> {
+          UISchemaRows(heading = null, rows = listOfNotNull(mapReferenceValue(this)))
+        }
+
+        is SingleValue -> {
+          UISchemaRows(heading = null, rows = listOfNotNull(mapSingleValue(this)))
+        }
+
+        is EmptyValue -> {
+          UISchemaRows(heading = null, rows = listOf(mapEmptyValue(this)))
+        }
+
+        is HealthUiSubGroup -> {
+          UISchemaRows(heading = label, rows = children.mapNotNull { uiElement -> uiElement.toRow() })
+        }
+
+        is DetailsLink -> {
+          UISchemaRows(heading = null, rows = listOf(mapDetailsLink(this)))
+        }
+      }
+
+    private fun UiElement.toRow(): UISchemaRow? =
+      when (this) {
+        is DownloadBinary -> mapDownloadBinary(this)
+        is DownloadLink -> mapDownloadLink(this)
+        is MultipleValues -> mapMultipleValues(this)
+        is ReferenceLink -> mapReferenceLink(this)
+        is ReferenceValue -> mapReferenceValue(this)
+        is SingleValue -> mapSingleValue(this)
+        is EmptyValue -> mapEmptyValue(this)
+        is DetailsLink -> mapDetailsLink(this)
+      }
 
     private fun mapDownloadBinary(uiElement: DownloadBinary): UISchemaRow {
       val heading = uiElement.label
@@ -62,22 +113,10 @@ class UISchemaSectionMapper
     private fun mapDownloadLink(uiElement: DownloadLink): UISchemaRow? {
       val url = uiElement.url ?: return null
 
-      return UISchemaRow.Link(
+      return UISchemaRow.Link.NotDownloaded.Idle(
         heading = uiElement.label,
         value = uiElement.label,
         url = url,
-      )
-    }
-
-    private fun mapMultipleGroupedValues(uiElement: MultipleGroupedValues): UISchemaRow? {
-      val groupedValues = uiElement.value ?: return null
-      val flattenedValues = groupedValues.flatten()
-      val staticValues = flattenedValues.mapNotNull { it.toStaticValue() }
-      if (staticValues.isEmpty()) return null
-
-      return UISchemaRow.Static(
-        heading = uiElement.label,
-        value = staticValues,
       )
     }
 
@@ -94,11 +133,22 @@ class UISchemaSectionMapper
 
     private fun mapReferenceLink(uiElement: ReferenceLink): UISchemaRow =
       if (isReferenceClickable(uiElement.reference)) {
-        UISchemaRow.Reference(
-          heading = null,
-          value = uiElement.label,
-          referenceId = uiElement.reference,
-        )
+        if (uiElement.icon != null) {
+          // Shown as a title with the description below it
+          UISchemaRow.Reference(
+            heading = uiElement.label,
+            value = uiElement.description ?: "",
+            icon = uiElement.icon,
+            referenceId = uiElement.reference,
+          )
+        } else {
+          UISchemaRow.Reference(
+            heading = null,
+            value = uiElement.label,
+            icon = null,
+            referenceId = uiElement.reference,
+          )
+        }
       } else {
         UISchemaRow.Static(
           heading = uiElement.label,
@@ -114,6 +164,7 @@ class UISchemaSectionMapper
           UISchemaRow.Reference(
             heading = uiElement.label,
             value = display,
+            icon = null,
             referenceId = reference,
           )
         } else {
@@ -142,6 +193,19 @@ class UISchemaSectionMapper
         value = listOf(staticValue),
       )
     }
+
+    private fun mapEmptyValue(uiElement: EmptyValue): UISchemaRow =
+      UISchemaRow.Static(
+        heading = uiElement.label,
+        value = listOf(UISchemaRowStaticValue(uiElement.display)),
+        isEmpty = true,
+      )
+
+    private fun mapDetailsLink(uiElement: DetailsLink): UISchemaRow =
+      UISchemaRow.DetailsLink(
+        referenceId = uiElement.id,
+        heading = uiElement.label,
+      )
 
     private fun DisplayValue?.toStaticValue(): UISchemaRowStaticValue? = this?.display?.let { UISchemaRowStaticValue(it, getSnomedCode()) }
 

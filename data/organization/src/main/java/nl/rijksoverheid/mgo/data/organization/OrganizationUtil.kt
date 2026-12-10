@@ -1,12 +1,17 @@
 package nl.rijksoverheid.mgo.data.organization
 
-internal fun String.normalizeText(): String =
-  this
-    .replace(".", "")
-    .replace(",", "")
-    .replace("\\s+".toRegex(), " ")
-    .trim()
-    .lowercase()
+private val whitespace = "\\s+".toRegex()
+
+internal fun String.normalizeText(): String {
+  if (isEmpty()) return this
+  val withoutPunctuation = StringBuilder(length)
+  for (char in this) {
+    if (char != '.' && char != ',') {
+      withoutPunctuation.append(char)
+    }
+  }
+  return whitespace.replace(withoutPunctuation, " ").trim().lowercase()
+}
 
 internal fun String.editDistance1Variants(): List<String> {
   val chars = this.toCharArray().toList()

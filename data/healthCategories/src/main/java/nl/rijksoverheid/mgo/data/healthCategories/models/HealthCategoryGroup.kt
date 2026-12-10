@@ -2,6 +2,7 @@ package nl.rijksoverheid.mgo.data.healthCategories.models
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 typealias HealthCategoryStringResource = String
@@ -22,9 +23,13 @@ data class HealthCategoryGroup(
     val id: HealthCategoryId,
     val icon: HealthCategoryIcon,
     val heading: HealthCategoryStringResource,
-    val subheading: HealthCategoryStringResource,
+    val description: HealthCategoryStringResource,
+    @SerialName("short_description") val shortDescription: HealthCategoryStringResource,
     val subcategories: List<Subcategory>,
   ) : Parcelable {
+    val profiles: List<String>
+      get() = subcategories.flatMap { subcategory -> subcategory.profiles }
+
     @Serializable
     @Parcelize
     data class Subcategory(
@@ -40,7 +45,8 @@ val TEST_HEALTH_CATEGORY_PROBLEMS =
     id = "problems",
     icon = "health_cross",
     heading = "hc_problems.heading",
-    subheading = "hc_problems.subheading",
+    description = "hc_problems.description",
+    shortDescription = "hc_problems.short_description",
     subcategories =
       listOf(
         HealthCategoryGroup.HealthCategory.Subcategory(
@@ -56,7 +62,8 @@ val TEST_HEALTH_CATEGORY_ALLERGIES =
     id = "allergies",
     icon = "allergy",
     heading = "hc_allergies.heading",
-    subheading = "hc_allergies.subheading",
+    description = "hc_allergies.description",
+    shortDescription = "hc_allergies.short_description",
     subcategories =
       listOf(
         HealthCategoryGroup.HealthCategory.Subcategory(
@@ -72,7 +79,8 @@ val TEST_HEALTH_CATEGORY_LIFESTYLE =
     id = "lifestyle",
     icon = "nutrition",
     heading = "hc_lifestyle.heading",
-    subheading = "hc_lifestyle.subheading",
+    description = "hc_lifestyle.description",
+    shortDescription = "hc_lifestyle.short_description",
     subcategories =
       listOf(
         HealthCategoryGroup.HealthCategory.Subcategory(
@@ -108,7 +116,8 @@ val TEST_HEALTH_CATEGORY_MEDICATION =
     id = "medication",
     icon = "pill",
     heading = "hc_medication.heading",
-    subheading = "hc_medication.subheading",
+    description = "hc_medication.description",
+    shortDescription = "hc_medication.short_description",
     subcategories =
       listOf(
         HealthCategoryGroup.HealthCategory.Subcategory(

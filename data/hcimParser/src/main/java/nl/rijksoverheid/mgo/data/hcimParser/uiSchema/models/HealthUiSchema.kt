@@ -15,6 +15,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class HealthUiSchema(
-    val children: List<HealthUiGroup>,
+    val children: List<HealthUiSchemaChildren>,
     val label: String
 )

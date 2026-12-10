@@ -11,6 +11,6 @@ fun Endpoint.toFhirRequest(): FhirRequest =
     resourceEndpoint = resourceEndpoint,
     fhirVersion = fhirVersion,
     organizationId = organization.id,
-    medmijId = organization.medMijId,
+    organizationMedmijId = organization.medMijId,
     organizationName = organization.name,
   )

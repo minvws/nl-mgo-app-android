@@ -1,6 +1,7 @@
 package nl.rijksoverheid.mgo.feature.dashboard.editOverview
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -9,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -27,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
@@ -42,7 +42,11 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import nl.rijksoverheid.mgo.component.mgo.MgoBottomSheet
 import nl.rijksoverheid.mgo.component.mgo.MgoCard
+import nl.rijksoverheid.mgo.component.mgo.MgoListItemCardPosition
 import nl.rijksoverheid.mgo.component.mgo.MgoTopAppBar
+import nl.rijksoverheid.mgo.component.mgo.getShape
+import nl.rijksoverheid.mgo.component.mgo.mgoListItemCardPosition
+import nl.rijksoverheid.mgo.component.theme.BackgroundsSecondary
 import nl.rijksoverheid.mgo.component.theme.CategoriesRijkslint
 import nl.rijksoverheid.mgo.component.theme.DefaultPreviews
 import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
@@ -91,8 +95,8 @@ private fun EditOverviewBottomSheetContent(
   onClickSave: (favorites: List<HealthCategoryGroup.HealthCategory>, nonFavorites: List<HealthCategoryGroup>) -> Unit,
   onNavigateBack: () -> Unit,
 ) {
-  var favorites by remember { mutableStateOf(viewState.favorites) }
-  var nonFavorites by remember { mutableStateOf(viewState.nonFavorites) }
+  var favorites by remember(viewState.favorites) { mutableStateOf(viewState.favorites) }
+  var nonFavorites by remember(viewState.nonFavorites) { mutableStateOf(viewState.nonFavorites) }
 
   Scaffold(
     modifier = Modifier.fillMaxWidth().fillMaxHeight(0.95f),
@@ -101,7 +105,7 @@ private fun EditOverviewBottomSheetContent(
         title = stringResource(CopyR.string.edit_overview_heading),
         onNavigateBack = onNavigateBack,
         windowInsets = WindowInsets(0),
-        navigationIcon = Icons.Default.Close,
+        navigationIcon = Icons.Rounded.Close,
         actions = {
           TextButton(
             { onClickSave(favorites, nonFavorites) },
@@ -179,7 +183,7 @@ private fun EditOverviewBottomSheetContent(
 
 @Composable
 private fun FavoriteEmptyCard(modifier: Modifier = Modifier) {
-  MgoCard(modifier = modifier) {
+  MgoCard(modifier = modifier, shape = MgoListItemCardPosition.SINGLE.getShape()) {
     Text(
       modifier = Modifier.fillMaxWidth().padding(16.dp),
       text = stringResource(CopyR.string.edit_overview_favorites_empty),
@@ -197,21 +201,31 @@ private fun FavoritesCard(
   modifier: Modifier = Modifier,
 ) {
   val view = LocalView.current
-  MgoCard(modifier = modifier) {
-    ReorderableColumn(
-      list = favorites,
-      onSettle = onReorderFavorites,
-      onMove = {
-        ViewCompat.performHapticFeedback(
-          view,
-          HapticFeedbackConstantsCompat.SEGMENT_FREQUENT_TICK,
-        )
-      },
-    ) { _, item, isDragging ->
-      key(item) {
-        ReorderableItem {
-          val elevation by animateDpAsState(if (isDragging) 4.dp else 0.dp)
-          Surface(shadowElevation = elevation, shape = if (isDragging) CardDefaults.shape else RectangleShape) {
+  ReorderableColumn(
+    modifier = modifier,
+    list = favorites,
+    verticalArrangement = Arrangement.spacedBy(2.dp),
+    onSettle = onReorderFavorites,
+    onMove = {
+      ViewCompat.performHapticFeedback(
+        view,
+        HapticFeedbackConstantsCompat.SEGMENT_FREQUENT_TICK,
+      )
+    },
+  ) { index, item, isDragging ->
+    key(item) {
+      ReorderableItem {
+        val elevation by animateDpAsState(if (isDragging) 4.dp else 0.dp)
+        val position = mgoListItemCardPosition(index = index, size = favorites.size)
+        val shape = if (isDragging) CardDefaults.shape else position.getShape()
+
+        Surface(
+          shadowElevation = elevation,
+          tonalElevation = 0.dp,
+          shape = shape,
+          color = MaterialTheme.colorScheme.BackgroundsSecondary(),
+        ) {
+          MgoCard(shape = shape) {
             HealthCategoryListItem(
               category = item,
               state = HealthCategoryListItemState.REMOVE,
@@ -233,7 +247,7 @@ private fun FavoritesCard(
                     )
                   },
                 ),
-              hasDivider = !isDragging && favorites.indexOf(item) != favorites.lastIndex,
+              hasDivider = false,
             )
           }
         }
@@ -248,16 +262,17 @@ private fun CategoriesCard(
   onClickHealthCategory: (category: HealthCategoryGroup.HealthCategory, favorite: Boolean) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  Column(modifier = modifier) {
-    MgoCard {
-      categories.forEachIndexed { index, category ->
+  Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    categories.forEachIndexed { index, category ->
+      val position = mgoListItemCardPosition(index = index, size = categories.size)
+      MgoCard(shape = position.getShape()) {
         HealthCategoryListItem(
           category = category,
           state = HealthCategoryListItemState.ADD,
           onClick = {
             onClickHealthCategory(category, true)
           },
-          hasDivider = index != categories.lastIndex,
+          hasDivider = false,
         )
       }
     }

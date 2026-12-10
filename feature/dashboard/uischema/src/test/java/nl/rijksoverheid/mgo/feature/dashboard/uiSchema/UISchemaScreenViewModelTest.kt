@@ -1,19 +1,12 @@
 package nl.rijksoverheid.mgo.feature.dashboard.uiSchema
 
-import android.content.Context
-import androidx.test.core.app.ApplicationProvider
 import app.cash.turbine.test
 import kotlinx.coroutines.test.runTest
 import nl.rijksoverheid.mgo.component.organization.MgoOrganization
-import nl.rijksoverheid.mgo.component.organization.TEST_DOCUMENTS_DATA_SERVICE
 import nl.rijksoverheid.mgo.component.organization.TEST_MGO_ORGANIZATION
 import nl.rijksoverheid.mgo.component.pdfViewer.PdfViewerState
 import nl.rijksoverheid.mgo.component.uiSchema.UISchemaRow
 import nl.rijksoverheid.mgo.component.uiSchema.UISchemaSectionMapper
-import nl.rijksoverheid.mgo.data.fhir.FhirBinary
-import nl.rijksoverheid.mgo.data.fhir.TestFhirRepository
-import nl.rijksoverheid.mgo.data.hcimParser.MgoResourceParserFactory
-import nl.rijksoverheid.mgo.data.hcimParser.UiSchemaParserFactory
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceParser
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceReferenceId
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceStore
@@ -21,18 +14,16 @@ import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.UiSchemaParser
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiSchema
 import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.pdf.TestCreatePdfUiSchema
 import nl.rijksoverheid.mgo.framework.fhir.FhirVersion
+import nl.rijksoverheid.mgo.framework.javascript.ExecuteJavascriptRule
 import nl.rijksoverheid.mgo.framework.test.readResourceFile
 import nl.rijksoverheid.mgo.framework.test.rules.MainDispatcherRule
-import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.File
 
 @Config(sdk = [34])
 @RunWith(RobolectricTestRunner::class)
@@ -40,20 +31,19 @@ class UISchemaScreenViewModelTest {
   @get:Rule
   val mainDispatcherRule = MainDispatcherRule()
 
-  private lateinit var context: Context
-  private val fhirRepository = TestFhirRepository()
   private val mgoResourceStore = MgoResourceStore()
   private val uiSchemaSectionMapper = UISchemaSectionMapper(mgoResourceStore)
-  private lateinit var mgoResourceParser: MgoResourceParser
-  private lateinit var uiSchemaParser: UiSchemaParser
 
-  @Before
-  fun setup() =
-    runTest {
-      context = ApplicationProvider.getApplicationContext()
-      mgoResourceParser = MgoResourceParserFactory.createForJvm(mainDispatcherRule.testDispatcher)
-      uiSchemaParser = UiSchemaParserFactory.createForJvm(mainDispatcherRule.testDispatcher)
-    }
+  @get:Rule
+  val executeJavascriptRule =
+    ExecuteJavascriptRule(
+      javascriptFiles = listOf("mgo-hcim-api.iife.js"),
+      dispatcher = mainDispatcherRule.testDispatcher,
+    )
+
+  private val mgoResourceParser = MgoResourceParser(executeJavascriptRule.get())
+
+  private val uiSchemaParser = UiSchemaParser(executeJavascriptRule.get())
 
   @Test
   fun testInitSummary() =
@@ -71,7 +61,7 @@ class UISchemaScreenViewModelTest {
 
       // Then: view state is updated
       viewModel.viewState.test {
-        assertEquals(1, awaitItem().sections.size)
+        assertEquals(4, awaitItem().sections.size)
       }
     }
 
@@ -96,7 +86,7 @@ class UISchemaScreenViewModelTest {
     }
 
   @Test
-  fun testOnClickReferenceRow() =
+  fun testOnClickReferenceRowOpensBottomSheet() =
     runTest {
       // Given alcohol use mgo resource is stored
       val referenceId = setAlcoholUseMgoResource()
@@ -109,94 +99,56 @@ class UISchemaScreenViewModelTest {
           isSummary = false,
         )
 
-      viewModel.navigate.test {
+      viewModel.navigateToBottomSheet.test {
         // When: Calling onClickReferenceRow
-        viewModel.onClickReferenceRow(row = UISchemaRow.Reference(heading = null, value = "Value", referenceId = referenceId))
+        viewModel.onClickReferenceRow(row = UISchemaRow.Reference(heading = null, value = "Value", icon = null, referenceId = referenceId))
 
-        // Then: Navigate flow is called
+        // Then: The reference is opened in a bottom sheet
         assertEquals(referenceId, awaitItem())
       }
     }
 
   @Test
-  fun testOnClickFileRowSuccess() =
+  fun testOnClickReferenceRowInBottomSheetOpensNewScreen() =
     runTest {
-      // Given document reference mgo resource is stored
-      val referenceId = setDocumentReferenceMgoResource()
-
-      // Given: Fhir binary download is success
-      fhirRepository.setFetchBinaryResult(Result.success(FhirBinary(file = File(""), contentType = "application/pdf")))
-
-      // Given: viewmodel
+      // Given: Two stored mgo resources, one shown in a bottom sheet
+      val referenceId = setAlcoholUseMgoResource()
+      val clickedReferenceId = setAlcoholUseMgoResource(organizationId = "2")
       val viewModel =
         createViewModel(
-          organization =
-            TEST_MGO_ORGANIZATION.copy(
-              dataServices =
-                listOf(
-                  TEST_DOCUMENTS_DATA_SERVICE,
-                ),
-            ),
+          organization = TEST_MGO_ORGANIZATION,
           referenceId = referenceId,
-          isSummary = true,
+          isSummary = false,
+          isBottomSheet = true,
         )
 
-      // When: Calling onClickFileRow
-      val row =
-        viewModel.viewState.value.sections[1]
-          .rows
-          .first() as UISchemaRow.Binary.NotDownloaded
-      viewModel.onClickFileRow(row = row)
+      viewModel.navigateToNewScreen.test {
+        // When: Clicking a reference to the other resource
+        viewModel.onClickReferenceRow(row = UISchemaRow.Reference(heading = null, value = "Value", icon = null, referenceId = clickedReferenceId))
 
-      // Then: View state is updated
-      viewModel.viewState.test {
-        assertTrue(
-          awaitItem()
-            .sections[1]
-            .rows
-            .first() is UISchemaRow.Binary.Downloaded,
-        )
+        // Then: The clicked reference is opened as a new screen
+        assertEquals(clickedReferenceId, awaitItem())
       }
     }
 
   @Test
-  fun testOnClickFileRowFailure() =
+  fun testOnClickDetailsLinkOpensNewScreen() =
     runTest {
-      // Given document reference mgo resource is stored
-      val referenceId = setDocumentReferenceMgoResource()
-
-      // Given: Fhir binary download failed
-      fhirRepository.setFetchBinaryResult(Result.failure(IllegalStateException("Something went wrong")))
-
-      // Given: viewmodel
+      // Given: A summary of a stored mgo resource
+      val referenceId = setAlcoholUseMgoResource()
       val viewModel =
         createViewModel(
-          organization =
-            TEST_MGO_ORGANIZATION.copy(
-              dataServices =
-                listOf(
-                  TEST_DOCUMENTS_DATA_SERVICE,
-                ),
-            ),
+          organization = TEST_MGO_ORGANIZATION,
           referenceId = referenceId,
           isSummary = true,
         )
 
-      // When: Calling onClickFileRow
-      val row =
-        viewModel.viewState.value.sections[1]
-          .rows
-          .first() as UISchemaRow.Binary.NotDownloaded
-      viewModel.onClickFileRow(row = row)
+      viewModel.navigateToNewScreen.test {
+        // When: Clicking the details link
+        viewModel.onClickDetailsLink()
 
-      // Then: View state is updated
-      viewModel.viewState.test {
-        Assert.assertTrue(
-          awaitItem()
-            .sections[1]
-            .rows
-            .first() is UISchemaRow.Binary.NotDownloaded,
-        )
+        // Then: The details of this resource are opened as a new screen
+        assertEquals(referenceId, awaitItem())
       }
     }
 
@@ -227,27 +179,15 @@ class UISchemaScreenViewModelTest {
       }
     }
 
-  private suspend fun setAlcoholUseMgoResource(): MgoResourceReferenceId {
+  private suspend fun setAlcoholUseMgoResource(organizationId: String = "1"): MgoResourceReferenceId {
     val mgoResource =
       mgoResourceParser
         .invoke(
           fhirResponse = readResourceFile("alcoholUse.json"),
           fhirVersion = FhirVersion.R3,
-          organizationId = "1",
+          organizationId = organizationId,
           organizationName = "Tandarts Tandje ERbij",
-        ).first()
-    mgoResourceStore.store(mgoResource)
-    return mgoResource.referenceId
-  }
-
-  private suspend fun setDocumentReferenceMgoResource(): MgoResourceReferenceId {
-    val mgoResource =
-      mgoResourceParser
-        .invoke(
-          fhirResponse = readResourceFile("documentReference.json"),
-          fhirVersion = FhirVersion.R3,
-          organizationId = "1",
-          organizationName = "Tandarts Tandje Erbij",
+          dataServiceId = "48",
         ).first()
     mgoResourceStore.store(mgoResource)
     return mgoResource.referenceId
@@ -257,18 +197,17 @@ class UISchemaScreenViewModelTest {
     organization: MgoOrganization,
     referenceId: MgoResourceReferenceId,
     isSummary: Boolean,
+    isBottomSheet: Boolean = false,
   ): UiSchemaScreenViewModel =
     UiSchemaScreenViewModel(
       organization = organization,
       referenceId = referenceId,
       isSummary = isSummary,
-      fhirRepository = fhirRepository,
+      isBottomSheet = isBottomSheet,
       uiSchemaSectionMapper = uiSchemaSectionMapper,
       uiSchemaParser = uiSchemaParser,
       mgoResourceStore = mgoResourceStore,
-      dvaApiBaseUrl = "",
       ioDispatcher = mainDispatcherRule.testDispatcher,
-      context = context,
-      TestCreatePdfUiSchema(),
+      createPdfUiSchema = TestCreatePdfUiSchema(),
     )
 }

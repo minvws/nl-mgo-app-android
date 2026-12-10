@@ -8,4 +8,7 @@ android {
 
 dependencies {
   implementation(libs.kotlin.reflect)
+  implementation(projects.data.organization)
+  implementation(projects.component.organization)
+  testImplementation(testFixtures(projects.data.organization))
 }

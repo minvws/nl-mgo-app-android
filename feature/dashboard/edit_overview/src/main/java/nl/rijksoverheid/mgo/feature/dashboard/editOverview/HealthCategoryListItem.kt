@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddCircle
-import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.RemoveCircle
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -63,7 +62,7 @@ internal fun HealthCategoryListItem(
         modifier =
           Modifier
             .size(32.dp)
-            .background(color = category.icon.getColor().copy(alpha = 0.15f), shape = RoundedCornerShape(8.dp)),
+            .background(color = category.icon.getColor().copy(alpha = 0.15f), shape = RoundedCornerShape(10.dp)),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
@@ -82,7 +81,11 @@ internal fun HealthCategoryListItem(
           modifier = dragHandleModifier,
           onClick = {},
         ) {
-          Icon(imageVector = Icons.Default.DragHandle, tint = MaterialTheme.colorScheme.SymbolsTertiary(), contentDescription = null)
+          Icon(
+            painter = painterResource(R.drawable.ic_drag_indicator),
+            tint = MaterialTheme.colorScheme.SymbolsTertiary(),
+            contentDescription = null,
+          )
         }
       }
     }

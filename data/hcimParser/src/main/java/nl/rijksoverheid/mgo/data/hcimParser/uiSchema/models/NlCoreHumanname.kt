@@ -17,7 +17,8 @@ import kotlinx.serialization.Serializable
 data class NlCoreHumanname(
     val given: Given,
     val _profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-humanname",
-    val humannameAssemblyOrder: MgoCode? = null,
+    val use: MgoCode_Of_string? = null,
+    val humannameAssemblyOrder: MgoCode_Of_string? = null,
     val text: MgoString? = null,
     val family: Family
 ) {

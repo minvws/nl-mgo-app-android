@@ -2,8 +2,10 @@ import com.android.build.gradle.BaseExtension
 import kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.api.tasks.testing.Test
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
+import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 
@@ -14,13 +16,11 @@ class AndroidConventionsPlugin : Plugin<Project> {
     target.configureAndroid()
     target.configureDependencies()
     target.configureKover()
+    target.configureUnitTests()
   }
 
   private fun Project.configurePlugins() {
     plugins.apply {
-      // Bug in Paparazzi 1.3.5, see: https://github.com/cashapp/paparazzi/issues/1692#issuecomment-2489002011
-      CreateSnapshotsDirTask.register(project)
-
       apply(
         versionCatalog
           .findPlugin("kotlinAndroid")
@@ -68,6 +68,15 @@ class AndroidConventionsPlugin : Plugin<Project> {
         // so we need to fallback to jacoco reporting.
         useJacoco()
       }
+    }
+  }
+
+  private fun Project.configureUnitTests() {
+    tasks.withType<Test>().configureEach {
+      // AGP puts R/resources classes on the unit-test classpath even when a module has no
+      // tests. Gradle 9 then fails with failOnNoDiscoveredTests.
+      // https://issuetracker.google.com/issues/411739086
+      failOnNoDiscoveredTests.set(false)
     }
   }
 

@@ -43,4 +43,25 @@ internal class MgoButtonSnapshotTest {
       MgoButtonPrimaryGhostPreview()
     }
   }
+
+  @Test
+  fun disabled() {
+    snapshotTestRule.snapshots(SnapshotDevices.PhoneLightDarkPortrait) {
+      MgoButtonPrimaryGhostPreview()
+    }
+  }
+
+  @Test
+  fun solidSmall() {
+    snapshotTestRule.snapshots(SnapshotDevices.PhoneLightDarkPortrait) {
+      MgoButtonSmallSolidPreview()
+    }
+  }
+
+  @Test
+  fun ghostSmall() {
+    snapshotTestRule.snapshots(SnapshotDevices.PhoneLightDarkPortrait) {
+      MgoButtonSmallGhostPreview()
+    }
+  }
 }

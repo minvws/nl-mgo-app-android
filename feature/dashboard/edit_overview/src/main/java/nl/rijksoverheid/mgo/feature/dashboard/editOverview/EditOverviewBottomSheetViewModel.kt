@@ -12,8 +12,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import nl.rijksoverheid.mgo.data.healthCategories.FavoriteHealthCategoriesRepository
 import nl.rijksoverheid.mgo.data.healthCategories.GetHealthCategoriesFromDisk
+import nl.rijksoverheid.mgo.data.healthCategories.PinnedHealthCategoriesRepository
 import nl.rijksoverheid.mgo.data.healthCategories.models.HealthCategoryGroup
 import nl.rijksoverheid.mgo.data.healthCategories.models.HealthCategoryId
 import javax.inject.Inject
@@ -25,10 +25,10 @@ class EditOverviewBottomSheetViewModel
   constructor(
     @Named("ioDispatcher") private val ioDispatcher: CoroutineDispatcher,
     getHealthCategoriesFromDisk: GetHealthCategoriesFromDisk,
-    private val favoriteRepository: FavoriteHealthCategoriesRepository,
+    private val pinnedRepository: PinnedHealthCategoriesRepository,
   ) : ViewModel() {
     private val groups = runBlocking(ioDispatcher) { getHealthCategoriesFromDisk() }
-    private val initialFavorites = runBlocking(ioDispatcher) { favoriteRepository.observe().first() }
+    private val initialFavorites = runBlocking(ioDispatcher) { pinnedRepository.observe().first() }
     private val initialState =
       EditOverviewBottomSheetViewState(
         groups = groups,
@@ -41,13 +41,28 @@ class EditOverviewBottomSheetViewModel
     private val _closeBottomSheet = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val closeBottomSheet = _closeBottomSheet.asSharedFlow()
 
+    init {
+      // ViewModel is scoped to the overview screen, so keep favorites in sync when
+      // they are reordered elsewhere (e.g. long-press on the overview cards).
+      viewModelScope.launch(ioDispatcher) {
+        pinnedRepository.observe().collect { favoriteIds ->
+          _viewState.update { viewState ->
+            viewState.copy(
+              favorites = groups.getFavorites(favoriteIds),
+              nonFavorites = groups.filterFavorites(favoriteIds),
+            )
+          }
+        }
+      }
+    }
+
     fun save(
       favorites: List<HealthCategoryGroup.HealthCategory>,
       nonFavorites: List<HealthCategoryGroup>,
     ) {
       viewModelScope.launch(ioDispatcher) {
-        favoriteRepository.store(
-          favorites = favorites.map { favorite -> favorite.id },
+        pinnedRepository.store(
+          pinned = favorites.map { favorite -> favorite.id },
         )
         _viewState.update { viewState -> viewState.copy(favorites = favorites, nonFavorites = nonFavorites) }
         _closeBottomSheet.tryEmit(Unit)

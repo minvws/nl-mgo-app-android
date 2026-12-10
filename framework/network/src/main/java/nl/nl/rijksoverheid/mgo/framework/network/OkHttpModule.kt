@@ -10,6 +10,7 @@ import dagger.hilt.components.SingletonComponent
 import nl.nl.rijksoverheid.mgo.framework.network.auth.MgoAuthentication
 import okhttp3.Cache
 import okhttp3.OkHttpClient
+import okhttp3.logging.HttpLoggingInterceptor
 import java.io.File
 import javax.inject.Singleton
 
@@ -31,7 +32,7 @@ internal object OkHttpModule {
       OkHttpClient
         .Builder()
         .cache(cache)
-        // .addInterceptor(HttpLoggingInterceptor().also { it.setLevel(HttpLoggingInterceptor.Level.BODY) })
+        .addInterceptor(HttpLoggingInterceptor().also { it.setLevel(HttpLoggingInterceptor.Level.BASIC) })
         .addInterceptor(ChuckerInterceptor(context))
 
     if (mgoAuthentication is MgoAuthentication.Basic) {

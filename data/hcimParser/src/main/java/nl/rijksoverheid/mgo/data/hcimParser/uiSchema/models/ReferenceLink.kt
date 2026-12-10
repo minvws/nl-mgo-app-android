@@ -20,8 +20,10 @@ import kotlinx.serialization.Serializable
 @SerialName("REFERENCE_LINK")
                 data class ReferenceLink(
     val reference: String,
-    val label: String,
+    val icon: String? = null,
+    val description: String? = null,
     val id: String,
+    val label: String,
     val type: String = "REFERENCE_LINK"
 ) : UiElement {
 

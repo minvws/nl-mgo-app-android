@@ -10,8 +10,8 @@ sealed class BottomBarItemNavigation {
   data object Overview : BottomBarItemNavigation()
 
   @Serializable
-  data object Organizations : BottomBarItemNavigation()
+  data object MedicalRecord : BottomBarItemNavigation()
 
   @Serializable
-  data object Settings : BottomBarItemNavigation()
+  data object Profile : BottomBarItemNavigation()
 }

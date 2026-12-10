@@ -38,6 +38,7 @@ class AndroidApplicationPlugin : Plugin<Project> {
       apply(HcimParserPlugin::class.java)
       apply(HealthCategoriesPlugin::class.java)
       apply(CiPlugin::class.java)
+      apply(DicomParserPlugin::class.java)
     }
   }
 

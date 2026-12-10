@@ -41,8 +41,8 @@ data class NlCoreRelatedPerson(
         val _profile: String,
         val city: MgoString? = null,
         val addressType: MgoCodeableConcept? = null,
-        val use: MgoCode_Of_string? = null,
         val line: List<NlCoreAddressStreetNameHouseNumber>? = null,
+        val use: MgoCode_Of_string? = null,
         val district: MgoString? = null,
         val postalCode: MgoString? = null,
         val official: MgoBoolean? = null,
@@ -59,6 +59,7 @@ data class NlCoreRelatedPerson(
     data class Name(
         val given: Given,
         val _profile: String,
+        val use: MgoCode_Of_string? = null,
         val humannameAssemblyOrder: MgoCode_Of_string? = null,
         val text: MgoString? = null,
         val family: Family

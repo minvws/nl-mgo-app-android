@@ -16,8 +16,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class MgoRatio(
     val _type: String = "ratio",
-    val numerator: MgoQuantityProps? = null,
-    val denominator: MgoQuantityProps? = null
+    val denominator: MgoQuantityProps? = null,
+    val numerator: MgoQuantityProps? = null
 ) {
 
     init {

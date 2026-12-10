@@ -30,8 +30,9 @@ internal class ListItemsStateMapper
       // True if all the responses failed
       val allError = responses.all { it is FhirResponse.Error } && responses.isNotEmpty()
 
-      // True if all the responses that are successful have no fhir data in the response
-      val allSuccessEmpty = responses.filterIsInstance<FhirResponse.Success>().all { response -> response.isEmpty }
+      // True if all the responses that are successful have no fhir data for this category
+      val allSuccessEmpty =
+        responses.filterIsInstance<FhirResponse.Success>().all { response -> !response.hasAnyProfile(category.profiles) }
 
       // Map responses to state
       return when {
@@ -53,7 +54,12 @@ internal class ListItemsStateMapper
               HealthCategoryScreenType.DATE -> groupedByDateMapper(mgoResources)
               HealthCategoryScreenType.SUBCATEGORY -> groupedBySubcategoryMapper(category = category, mgoResources = mgoResources)
             }
-          HealthCategoryScreenViewState.ListItemsState.Loaded(listItemGroups)
+          // A response can have entries without any of them ending up as a list item for this category
+          if (listItemGroups.all { group -> group.items.isEmpty() }) {
+            HealthCategoryScreenViewState.ListItemsState.NoData
+          } else {
+            HealthCategoryScreenViewState.ListItemsState.Loaded(listItemGroups)
+          }
         }
       }
     }

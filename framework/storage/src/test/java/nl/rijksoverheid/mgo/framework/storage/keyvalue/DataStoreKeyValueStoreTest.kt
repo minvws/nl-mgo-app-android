@@ -163,6 +163,33 @@ internal class DataStoreKeyValueStoreTest {
     }
 
   @Test
+  fun validateObserveLong() =
+    runTest {
+      // Given: long preference
+      val preferenceKey1 = longPreferencesKey("test1")
+      val keyValueStore = DataStoreKeyValueStore(dataStore = context.dataStore)
+      keyValueStore.setLong(preferenceKey1, 1L)
+
+      // When: Observing long preference
+      keyValueStore.observeLong(preferenceKey1).test {
+        // Then: value is emitted
+        assertEquals(1L, awaitItem())
+
+        // When: updating long
+        keyValueStore.setLong(preferenceKey1, 2L)
+
+        // Then: value is emitted
+        assertEquals(2L, awaitItem())
+
+        // When: removing long
+        keyValueStore.removeLong(preferenceKey1)
+
+        // Then: null is emitted
+        assertNull(awaitItem())
+      }
+    }
+
+  @Test
   fun validateClear() =
     runTest {
       // Given

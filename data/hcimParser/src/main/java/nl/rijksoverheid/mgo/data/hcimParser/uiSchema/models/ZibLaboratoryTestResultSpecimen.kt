@@ -17,15 +17,15 @@ import kotlinx.serialization.Serializable
 data class ZibLaboratoryTestResultSpecimen(
     val container: List<Container>? = null,
     val identifier: List<MgoIdentifier>? = null,
-    val parent: List<MgoReference>? = null,
     val note: List<MgoAnnotation>? = null,
+    val parent: List<MgoReference>? = null,
     val subject: MgoReference? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Specimen",
     val collection: Collection,
     val type: MgoCodeableConcept? = null,
     val referenceId: String,
-    val receivedTime: MgoDateTime? = null,
     val fhirVersion: String = "R3",
+    val receivedTime: MgoDateTime? = null,
     val id: String? = null,
     val resourceType: String
 ) {
@@ -43,25 +43,24 @@ data class ZibLaboratoryTestResultSpecimen(
 
     @Serializable
     data class Collection(
-        val bodySite: BodySite,
+        val bodySite: BodySite? = null,
         val quantity: MgoSimpleQuantity? = null,
-        val method: MgoCodeableConcept? = null,
         val collectedPeriod: MgoPeriod? = null,
+        val method: MgoCodeableConcept? = null,
         val collectedDateTime: MgoDateTime? = null
     )
 
     @Serializable
     data class BodySite(
-        val coding: List<MgoCodingProps>? = null,
+        val coding: List<MgoCodingProps>,
         val morphology: List<ExtensionValue_Of_MgoCodeableConcept>,
-        val _type: String? = null,
+        val _type: String,
         val text: String? = null,
         val laterality: List<ExtensionValue_Of_MgoCodeableConcept>
     ) {
 
         init {
-            if (_type != null)
-                require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
+            require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
         }
 
     }

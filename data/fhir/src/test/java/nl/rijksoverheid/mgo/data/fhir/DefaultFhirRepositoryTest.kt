@@ -7,12 +7,15 @@ import io.mockk.InternalPlatformDsl.toStr
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import nl.rijksoverheid.mgo.data.interoplab.InteroplabAccessToken
 import nl.rijksoverheid.mgo.framework.fhir.FhirVersion
 import nl.rijksoverheid.mgo.framework.storage.bytearray.MemoryMgoByteArrayStorage
+import nl.rijksoverheid.mgo.framework.storage.keyvalue.MemoryMgoKeyValueStorage
 import nl.rijksoverheid.mgo.framework.test.readResourceFile
 import nl.rijksoverheid.mgo.framework.test.rules.TestServerRule
 import okhttp3.OkHttpClient
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -35,6 +38,8 @@ class DefaultFhirRepositoryTest {
   private val okHttpClient = OkHttpClient.Builder().build()
   private val testServer = testServerRule.testServer
   private val fileStorage = MemoryMgoByteArrayStorage()
+
+  private val interoplabAccessToken: InteroplabAccessToken = InteroplabAccessToken(MemoryMgoKeyValueStorage())
   private lateinit var context: Context
   private lateinit var repository: DefaultFhirRepository
 
@@ -46,6 +51,7 @@ class DefaultFhirRepositoryTest {
         okHttpClient = okHttpClient,
         mgoByteArrayStorage = fileStorage,
         dvaApiBaseUrl = testServerRule.testServer.url(),
+        interoplabAccessToken = interoplabAccessToken,
         clock = clock,
       )
   }
@@ -61,7 +67,7 @@ class DefaultFhirRepositoryTest {
       val fhirRequest =
         FhirRequest(
           organizationId = "1",
-          medmijId = "medmij_1",
+          organizationMedmijId = "medmij_1",
           dataServiceId = "1",
           endpointId = "alcoholUse",
           resourceEndpoint = "https://www.google.com",
@@ -80,6 +86,40 @@ class DefaultFhirRepositoryTest {
       assertEquals("medmij_1", request?.headers?.get("X-MGO-HEALTHCARE-MEDMIJ-ID"))
       assertEquals("https://www.google.com", request?.headers?.get("X-MGO-DVA-TARGET"))
       assertEquals("application/fhir+json; fhirVersion=3.0", request?.headers?.get("Accept"))
+      assertNotNull(request?.headers?.get("X-Correlation-ID"))
+      assertNull(request?.headers?.get("X-MGO-ACCESS-TOKEN"))
+    }
+
+  @Test
+  fun testHeaderInteropLab() =
+    runTest {
+      // Given: Interoplab access token saved
+      interoplabAccessToken.save(accessToken = "123")
+
+      // Given: Request success
+      val alcoholUseJson = readResourceFile("alcoholUse.json")
+      testServer.enqueueJson(alcoholUseJson)
+
+      // When: Calling fetch
+      val fhirRequest =
+        FhirRequest(
+          organizationId = "1",
+          organizationMedmijId = "medmij.ontwikkel.verplicht.interoplab",
+          dataServiceId = "1",
+          endpointId = "alcoholUse",
+          resourceEndpoint = "https://www.google.com",
+          fhirVersion = FhirVersion.R3,
+          endpointPath = "",
+          organizationName = "Tandarts Tandje Erbij",
+        )
+      repository.fetch(
+        request = fhirRequest,
+        forceRefresh = true,
+      )
+
+      // Then: Access token header is set on FHIR fetch
+      val request = testServer.getRequest()
+      assertEquals("123", request?.headers?.get("X-MGO-ACCESS-TOKEN"))
     }
 
   @Test
@@ -94,7 +134,7 @@ class DefaultFhirRepositoryTest {
         FhirRequest(
           organizationId = "1",
           organizationName = "Tandarts Tandje Erbij",
-          medmijId = "medmij_1",
+          organizationMedmijId = "medmij_1",
           dataServiceId = "1",
           endpointId = "alcoholUse",
           resourceEndpoint = "https://www.google.com",
@@ -116,7 +156,7 @@ class DefaultFhirRepositoryTest {
           FhirResponse.Success(
             request = fhirRequest,
             cacheKey = "1/1/alcoholUse.json",
-            isEmpty = false,
+            profiles = setOf("http://nictiz.nl/fhir/StructureDefinition/zib-AlcoholUse"),
           )
         assertEquals(expectedEmit, awaitItem())
       }
@@ -137,7 +177,7 @@ class DefaultFhirRepositoryTest {
         FhirRequest(
           organizationId = "1",
           organizationName = "Tandarts Tandje Erbij",
-          medmijId = "medmij_1",
+          organizationMedmijId = "medmij_1",
           dataServiceId = "1",
           endpointId = "alcoholUse",
           resourceEndpoint = "https://www.google.com",
@@ -159,7 +199,7 @@ class DefaultFhirRepositoryTest {
           FhirResponse.Success(
             request = fhirRequest,
             cacheKey = "1/1/alcoholUse.json",
-            isEmpty = false,
+            profiles = setOf("http://nictiz.nl/fhir/StructureDefinition/zib-AlcoholUse"),
           )
         assertEquals(expectedEmit, awaitItem())
       }
@@ -177,7 +217,7 @@ class DefaultFhirRepositoryTest {
         FhirRequest(
           organizationId = "1",
           organizationName = "Tandarts Tandje Erbij",
-          medmijId = "1",
+          organizationMedmijId = "1",
           dataServiceId = "1",
           endpointId = "emptyBundle",
           resourceEndpoint = "",
@@ -200,7 +240,7 @@ class DefaultFhirRepositoryTest {
           FhirResponse.Success(
             request = fhirRequest,
             cacheKey = "1/1/emptyBundle.json",
-            isEmpty = true,
+            profiles = setOf(),
           )
         assertEquals(expectedEmit, awaitItem())
       }
@@ -217,7 +257,7 @@ class DefaultFhirRepositoryTest {
         FhirRequest(
           organizationId = "1",
           organizationName = "Tandarts Tandje Erbij",
-          medmijId = "1",
+          organizationMedmijId = "1",
           dataServiceId = "1",
           endpointId = "1",
           resourceEndpoint = "",
@@ -248,7 +288,7 @@ class DefaultFhirRepositoryTest {
         FhirRequest(
           organizationId = "1",
           organizationName = "Tandarts Tandje Erbij",
-          medmijId = "1",
+          organizationMedmijId = "1",
           dataServiceId = "1",
           endpointId = "1",
           resourceEndpoint = "",
@@ -269,7 +309,7 @@ class DefaultFhirRepositoryTest {
         FhirRequest(
           organizationId = "1",
           organizationName = "Tandarts Tandje Erbij",
-          medmijId = "1",
+          organizationMedmijId = "1",
           dataServiceId = "1",
           endpointId = "1",
           resourceEndpoint = "",
@@ -297,7 +337,7 @@ class DefaultFhirRepositoryTest {
         FhirRequest(
           organizationId = "1",
           organizationName = "Tandarts Tandje Erbij",
-          medmijId = "1",
+          organizationMedmijId = "1",
           dataServiceId = "1",
           endpointId = "1",
           resourceEndpoint = "",
@@ -334,12 +374,41 @@ class DefaultFhirRepositoryTest {
           resourceEndpoint = "",
           url = testServer.url(),
           fileDir = context.cacheDir,
+          medmijId = "medmij_1",
         )
 
       // Then: Success result is returned
       assertTrue(result.isSuccess)
       assertEquals("file.pdf", result.getOrNull()?.file?.name)
       assertEquals("application/pdf", result.getOrNull()?.contentType)
+      assertNull(testServer.getRequest()?.headers?.get("X-MGO-ACCESS-TOKEN"))
+    }
+
+  @Test
+  fun testFetchBinaryInteropLabAccessToken() =
+    runTest {
+      // Given: Interoplab access token saved
+      interoplabAccessToken.save(accessToken = "123")
+
+      // Given: Request returns response
+      val responseJson =
+        buildJsonObject {
+          put("id", "file")
+          put("content", "SGVsbG8gV29ybGQ=")
+          put("contentType", "application/pdf")
+        }
+      testServer.enqueueJson(responseJson.toStr())
+
+      // When: calling fetch binary for Interoplab
+      repository.fetchBinary(
+        resourceEndpoint = "",
+        url = testServer.url(),
+        fileDir = context.cacheDir,
+        medmijId = "medmij.ontwikkel.verplicht.interoplab",
+      )
+
+      // Then: Access token header is set
+      assertEquals("123", testServer.getRequest()?.headers?.get("X-MGO-ACCESS-TOKEN"))
     }
 
   @Test
@@ -354,6 +423,7 @@ class DefaultFhirRepositoryTest {
           resourceEndpoint = "",
           url = testServer.url(),
           fileDir = context.cacheDir,
+          medmijId = "medmij_1",
         )
 
       // Then: Failure result is returned

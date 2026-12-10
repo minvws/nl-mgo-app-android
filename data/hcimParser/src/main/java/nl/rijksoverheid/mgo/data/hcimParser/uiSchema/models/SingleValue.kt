@@ -19,8 +19,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 @SerialName("SINGLE_VALUE")
                 data class SingleValue(
-    val label: String,
     val id: String,
+    val label: String,
     val type: String = "SINGLE_VALUE",
     val value: DisplayValue? = null
 ) : UiElement {

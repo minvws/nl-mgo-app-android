@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -86,7 +87,7 @@ fun PdfViewerBottomSheet(
         MgoTopAppBar(
           title = appBarTitle,
           windowInsets = WindowInsets(0),
-          navigationIcon = Icons.Default.Close,
+          navigationIcon = Icons.Rounded.Close,
           containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
           onNavigateBack = {
             coroutineScope.launch {

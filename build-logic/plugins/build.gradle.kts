@@ -8,12 +8,12 @@ plugins {
 group = "nl.rijksoverheid.mgo.buildlogic"
 
 java {
-  sourceCompatibility = JavaVersion.VERSION_17
-  targetCompatibility = JavaVersion.VERSION_17
+  sourceCompatibility = JavaVersion.VERSION_21
+  targetCompatibility = JavaVersion.VERSION_21
 }
 tasks.withType<KotlinCompile>().all {
   compilerOptions {
-    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
   }
 }
 
@@ -28,7 +28,6 @@ dependencies {
   compileOnly(libs.ktlint)
   compileOnly(libs.paparazzi.gradle)
   compileOnly(libs.ksp.gradle)
-  implementation(libs.okhttp)
   implementation(libs.json)
   implementation(libs.kover)
   implementation(libs.json.kotlin.schema.codegen)

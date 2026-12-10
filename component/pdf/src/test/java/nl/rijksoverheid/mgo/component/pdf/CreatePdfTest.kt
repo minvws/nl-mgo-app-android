@@ -36,11 +36,17 @@ class CreatePdfTest {
                       listOf(
                         MgoPdf.Section(
                           heading = "Heading",
-                          rows =
+                          groups =
                             listOf(
-                              MgoPdf.Row(
-                                label = "Label",
-                                content = listOf("Content"),
+                              MgoPdf.Groups(
+                                heading = "Group Heading",
+                                rows =
+                                  listOf(
+                                    MgoPdf.Row(
+                                      label = "Label",
+                                      content = listOf("Content"),
+                                    ),
+                                  ),
                               ),
                             ),
                         ),

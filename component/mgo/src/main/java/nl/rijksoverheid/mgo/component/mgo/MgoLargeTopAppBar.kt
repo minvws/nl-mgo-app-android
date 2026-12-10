@@ -8,7 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -23,13 +23,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import nl.rijksoverheid.mgo.component.theme.LabelsPrimary
+import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
+import nl.rijksoverheid.mgo.component.theme.LabelsVibrant
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.component.theme.MgoTypography
 import nl.rijksoverheid.mgo.component.theme.headlineExtraLarge
-import nl.rijksoverheid.mgo.component.theme.theme.LocalAppThemeProvider
-import nl.rijksoverheid.mgo.component.theme.theme.isDarkTheme
 import nl.rijksoverheid.mgo.framework.copy.R
 
 @Composable
@@ -44,18 +43,13 @@ fun MgoLargeTopAppBar(
 ) {
   val adjustedTypography =
     MgoTypography.copy(
-      titleLarge =
-        MaterialTheme.typography.bodyLarge.copy(
-          fontWeight = FontWeight.Bold,
-          fontSize = 22.sp,
-        ),
-      headlineMedium = MaterialTheme.typography.headlineExtraLarge.copy(fontSize = 34.sp),
+      titleLarge = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.SemiBold),
+      displaySmall = MaterialTheme.typography.headlineExtraLarge,
     )
   MgoTheme(
     typography = adjustedTypography,
-    isDarkTheme = LocalAppThemeProvider.current.appTheme.isDarkTheme(),
   ) {
-    LargeTopAppBar(
+    LargeFlexibleTopAppBar(
       windowInsets = windowInsets,
       title = {
         Text(
@@ -86,6 +80,8 @@ fun MgoLargeTopAppBar(
         TopAppBarDefaults.topAppBarColors(
           containerColor = containerColor,
           scrolledContainerColor = containerColor,
+          titleContentColor = MaterialTheme.colorScheme.LabelsVibrant(),
+          subtitleContentColor = MaterialTheme.colorScheme.LabelsSecondary(),
         ),
       scrollBehavior = scrollBehavior,
       actions = actions,

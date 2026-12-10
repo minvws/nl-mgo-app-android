@@ -16,8 +16,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ZibBodyHeight(
     val identifier: List<MgoIdentifier>? = null,
-    val performer: List<MgoReference>? = null,
     val code: MgoCodeableConcept? = null,
+    val performer: List<MgoReference>? = null,
     val effectivePeriod: MgoPeriod? = null,
     val subject: MgoReference? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-BodyHeight",
@@ -26,8 +26,8 @@ data class ZibBodyHeight(
     val fhirVersion: String = "R3",
     val comment: MgoString? = null,
     val id: String? = null,
-    val valueQuantity: MgoQuantity? = null,
-    val resourceType: String
+    val resourceType: String,
+    val valueQuantity: MgoQuantity? = null
 ) {
 
     init {

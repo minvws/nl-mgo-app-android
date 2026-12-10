@@ -73,8 +73,9 @@ class TestServer {
   fun enqueueJson(
     json: TestServerBody,
     headers: List<Pair<String, String>> = listOf(),
+    responseCode: Int = 200,
   ) {
-    val mockResponse = MockResponse().setBody(json)
+    val mockResponse = MockResponse().setBody(json).setResponseCode(responseCode)
     for (header in headers) {
       mockResponse.setHeader(header.first, header.second)
     }

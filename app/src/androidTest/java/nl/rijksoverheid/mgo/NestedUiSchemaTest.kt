@@ -2,7 +2,7 @@ package nl.rijksoverheid.mgo
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.launchActivity
-import nl.rijksoverheid.mgo.robots.HealthCategoriesScreenRobot
+import nl.rijksoverheid.mgo.robots.DashboardBottomBarScreenRobot
 import nl.rijksoverheid.mgo.rules.SetupAppRule
 import org.junit.Rule
 import org.junit.Test
@@ -25,12 +25,14 @@ class NestedUiSchemaTest {
   @Test
   fun testNestedUiSchema() {
     launchActivity<MainActivity>().use {
-      HealthCategoriesScreenRobot(composeTestRule)
+      DashboardBottomBarScreenRobot(composeTestRule)
+        .selectMedicalRecordTab()
+        .gotoMedicalRecordScreen()
         .clickAddOrganizationButton()
         .gotoManualLocalisationScreen()
         .setSearchInput("testtest")
         .addOrganization("Kwalificatie Medmij: BGZ")
-        .gotoHealthCategoriesScreen()
+        .gotoMedicalRecordScreen()
         .clickCategory("Medicijnen")
         .gotoHealthCategoryScreen()
         .clickFirstListItem()

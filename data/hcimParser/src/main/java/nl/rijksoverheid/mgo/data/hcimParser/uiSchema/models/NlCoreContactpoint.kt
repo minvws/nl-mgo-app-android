@@ -15,9 +15,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class NlCoreContactpoint(
-    val system: MgoCode? = null,
+    val system: MgoCode_Of_string? = null,
     val _profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-contactpoint",
-    val use: MgoCode? = null,
+    val use: MgoCode_Of_string? = null,
     val telecomType: MgoCodeableConcept? = null,
     val value: MgoString? = null
 ) {

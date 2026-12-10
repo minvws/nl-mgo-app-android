@@ -7,13 +7,13 @@ import io.mockk.verify
 import kotlinx.coroutines.test.runTest
 import nl.rijksoverheid.mgo.component.organization.TEST_MGO_ORGANIZATION
 import nl.rijksoverheid.mgo.component.pdf.CreatePdf
-import nl.rijksoverheid.mgo.data.hcimParser.UiSchemaParserFactory
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.TEST_ZIB_PROBLEM
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.createMgoResource
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.UiSchemaParser
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.Profiles
 import nl.rijksoverheid.mgo.data.healthCategories.models.TEST_HEALTH_CATEGORY_PROBLEMS
-import org.junit.Before
+import nl.rijksoverheid.mgo.framework.javascript.ExecuteJavascriptRule
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -25,24 +25,25 @@ import java.time.ZoneOffset
 @Config(sdk = [34])
 @RunWith(RobolectricTestRunner::class)
 internal class DefaultCreatePdfHealthCategoryTest {
+  @get:Rule
+  val executeJavascriptRule =
+    ExecuteJavascriptRule(
+      javascriptFiles = listOf("mgo-hcim-api.iife.js"),
+    )
+
   private val context = ApplicationProvider.getApplicationContext<Context>()
   private val clock = Clock.fixed(Instant.parse("2000-01-01T10:01:00.00Z"), ZoneOffset.UTC)
   private val createPdf = mockk<CreatePdf>(relaxed = true)
-  private lateinit var uiSchemaParser: UiSchemaParser
-  private lateinit var usecase: DefaultCreatePdfHealthCategory
 
-  @Before
-  fun setup() =
-    runTest {
-      uiSchemaParser = UiSchemaParserFactory.createForJvm()
-      usecase =
-        DefaultCreatePdfHealthCategory(
-          context = context,
-          clock = clock,
-          createPdf = createPdf,
-          uiSchemaParser = uiSchemaParser,
-        )
-    }
+  private val uiSchemaParser = UiSchemaParser(executeJavascriptRule.get())
+
+  private val usecase =
+    DefaultCreatePdfHealthCategory(
+      context = context,
+      clock = clock,
+      createPdf = createPdf,
+      uiSchemaParser = uiSchemaParser,
+    )
 
   @Test
   fun testInvoke() =

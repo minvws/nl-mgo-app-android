@@ -18,8 +18,8 @@ data class GpDiagnosticResult(
     val valueBoolean: MgoBoolean? = null,
     val valueTime: MgoTime? = null,
     val code: MgoCodeableConcept? = null,
-    val valueRange: MgoRange? = null,
     val subject: MgoReference? = null,
+    val valueRange: MgoRange? = null,
     val referenceId: String,
     val valueCodeableConcept: MgoCodeableConcept? = null,
     val valueRatio: MgoRatio? = null,
@@ -32,17 +32,17 @@ data class GpDiagnosticResult(
     val valueQuantity: MgoQuantity? = null,
     val identifier: List<MgoIdentifier>? = null,
     val performer: List<MgoReference>? = null,
-    val method: MgoCodeableConcept? = null,
     val effectivePeriod: MgoPeriod? = null,
+    val method: MgoCodeableConcept? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/gp-DiagnosticResult",
     val bodySite: MgoCodeableConcept? = null,
     val valueString: MgoString? = null,
     val effectiveDateTime: MgoDateTime? = null,
-    val valueSampledData: MgoSampledData? = null,
     val valuePeriod: MgoPeriod? = null,
+    val valueSampledData: MgoSampledData? = null,
     val comment: MgoString? = null,
-    val status: Status,
-    val resourceType: String
+    val resourceType: String,
+    val status: Status
 ) {
 
     init {
@@ -52,7 +52,7 @@ data class GpDiagnosticResult(
 
     @Serializable
     data class Related(
-        val type: MgoCode_Of_replaces_has_member_derived_from_sequel_to_qualified_by_interfered_by? = null,
+        val type: MgoCode_Of_string? = null,
         val target: MgoReference? = null
     )
 

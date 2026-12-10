@@ -9,16 +9,23 @@ internal class ManualLocalisationScreenSnapshotTest {
   val snapshotTestRule = SnapshotTestRule()
 
   @Test
-  fun testEmpty() {
+  fun testIdle() {
     snapshotTestRule.snapshots {
-      ManualLocalisationScreenEmptyPreview()
+      ManualLocalisationScreenIdlePreview()
     }
   }
 
   @Test
-  fun testError() {
+  fun testErrorServer() {
     snapshotTestRule.snapshots {
-      ManualLocalisationScreenErrorPreview()
+      ManualLocalisationScreenErrorServerPreview()
+    }
+  }
+
+  @Test
+  fun testErrorClient() {
+    snapshotTestRule.snapshots {
+      ManualLocalisationScreenErrorClientPreview()
     }
   }
 
@@ -26,6 +33,13 @@ internal class ManualLocalisationScreenSnapshotTest {
   fun testNotEmpty() {
     snapshotTestRule.snapshots {
       ManualLocalisationScreenPreview()
+    }
+  }
+
+  @Test
+  fun testOrganizationsAdded() {
+    snapshotTestRule.snapshots {
+      ManualLocalisationScreenSelectedOrganizationsPreview()
     }
   }
 }

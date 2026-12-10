@@ -9,7 +9,9 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import nl.rijksoverheid.mgo.data.interoplab.InteroplabAccessToken
 import nl.rijksoverheid.mgo.framework.storage.bytearray.MgoByteArrayStorage
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import timber.log.Timber
@@ -19,6 +21,7 @@ import java.time.Clock
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Base64
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Named
 import javax.inject.Singleton
@@ -31,6 +34,7 @@ class DefaultFhirRepository
     @Named("encryptedMgoByteArrayStorage") private val mgoByteArrayStorage: MgoByteArrayStorage,
     @Named("dvaApiBaseUrl") private val dvaApiBaseUrl: String,
     @Named("systemUTC") private val clock: Clock,
+    private val interoplabAccessToken: InteroplabAccessToken,
   ) : FhirRepository {
     private val json = Json.Default
     private val cachedFhirResponses = MutableStateFlow<List<FhirResponse>>(listOf())
@@ -57,24 +61,33 @@ class DefaultFhirRepository
           FhirResponse.Success(
             request = request,
             cacheKey = cacheKey,
-            isEmpty = isBundleEmpty(cachedResponseBytes.toString(Charsets.UTF_8)),
+            profiles = getBundleProfiles(cachedResponseBytes.toString(Charsets.UTF_8)),
           )
         updateCachedFhirResponse(fhirResponse = fhirResponse)
         return
       }
 
       val today = LocalDate.now(clock)
-      val modifiedEndpointPath = request.endpointPath.replace("{{today}}", today.format(DateTimeFormatter.ISO_LOCAL_DATE))
+      val modifiedEndpointPath =
+        request.endpointPath
+          .replace("{{today}}", today.format(DateTimeFormatter.ISO_LOCAL_DATE))
+          .replace("|", "%7C")
+      val url = "$dvaApiBaseUrl/fhir$modifiedEndpointPath".toHttpUrl()
       val httpRequest =
         Request
           .Builder()
-          .url("$dvaApiBaseUrl/fhir$modifiedEndpointPath")
+          .url(url)
           .get()
-          .addHeader("X-MGO-HEALTHCARE-MEDMIJ-ID", request.medmijId ?: "none")
+          .addHeader("X-MGO-HEALTHCARE-MEDMIJ-ID", request.organizationMedmijId ?: "none")
           .addHeader("X-MGO-DATASERVICE-ID", request.dataServiceId)
           .addHeader("X-MGO-DVA-TARGET", request.resourceEndpoint)
+          .addHeader("X-Correlation-ID", UUID.randomUUID().toString())
           .addHeader("Accept", "application/fhir+json; fhirVersion=${request.fhirVersion.stringValue}")
-          .build()
+          .also { requestBuilder ->
+            if (request.organizationMedmijId == "medmij.ontwikkel.verplicht.interoplab") {
+              requestBuilder.addHeader("X-MGO-ACCESS-TOKEN", interoplabAccessToken.get())
+            }
+          }.build()
 
       try {
         val response = okHttpClient.newCall(httpRequest).execute()
@@ -92,7 +105,7 @@ class DefaultFhirRepository
             FhirResponse.Success(
               request = request,
               cacheKey = cacheKey,
-              isEmpty = isBundleEmpty(responseBytes.toString(Charsets.UTF_8)),
+              profiles = getBundleProfiles(responseBytes.toString(Charsets.UTF_8)),
             )
           updateCachedFhirResponse(fhirResponse = fhirResponse)
         } else {
@@ -133,16 +146,21 @@ class DefaultFhirRepository
       mgoByteArrayStorage.delete(organizationId)
     }
 
-    private fun isBundleEmpty(bundleJson: String): Boolean {
-      val json = Json.parseToJsonElement(bundleJson).jsonObject
-      val entry = json["entry"]?.jsonArray
-      return entry.isNullOrEmpty()
+    private fun getBundleProfiles(bundleJson: String): Set<String> {
+      val entries = Json.parseToJsonElement(bundleJson).jsonObject["entry"]?.jsonArray.orEmpty()
+      return entries
+        .flatMap { entry ->
+          val resource = entry.jsonObject["resource"]?.jsonObject
+          val meta = resource?.get("meta")?.jsonObject
+          meta?.get("profile")?.jsonArray.orEmpty().map { profile -> profile.jsonPrimitive.content }
+        }.toSet()
     }
 
     override suspend fun fetchBinary(
       resourceEndpoint: String,
       url: String,
       fileDir: File,
+      medmijId: String,
     ): Result<FhirBinary> {
       val request =
         Request
@@ -151,7 +169,11 @@ class DefaultFhirRepository
           .get()
           .addHeader("x-mgo-dva-target", resourceEndpoint)
           .addHeader("Accept", "application/fhir+json; fhirVersion=3.0s")
-          .build()
+          .also { requestBuilder ->
+            if (medmijId == "medmij.ontwikkel.verplicht.interoplab") {
+              requestBuilder.addHeader("X-MGO-ACCESS-TOKEN", interoplabAccessToken.get())
+            }
+          }.build()
 
       try {
         val response = okHttpClient.newCall(request).execute()

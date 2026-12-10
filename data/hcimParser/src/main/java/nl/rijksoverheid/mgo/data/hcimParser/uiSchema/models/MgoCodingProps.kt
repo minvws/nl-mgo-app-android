@@ -17,5 +17,6 @@ import kotlinx.serialization.Serializable
 data class MgoCodingProps(
     val code: String? = null,
     val system: String? = null,
+    val userSelected: Boolean? = null,
     val display: String? = null
 )

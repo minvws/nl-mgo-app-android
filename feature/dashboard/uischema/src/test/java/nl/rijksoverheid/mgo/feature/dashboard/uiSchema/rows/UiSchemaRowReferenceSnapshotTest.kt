@@ -9,6 +9,13 @@ internal class UiSchemaRowReferenceSnapshotTest {
   val snapshotTestRule = SnapshotTestRule()
 
   @Test
+  fun withHeadingAndIcon() {
+    snapshotTestRule.snapshots {
+      UiSchemaRowReferenceWithHeadingAndIconPreview()
+    }
+  }
+
+  @Test
   fun withHeading() {
     snapshotTestRule.snapshots {
       UiSchemaRowReferenceWithHeadingPreview()

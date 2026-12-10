@@ -11,12 +11,27 @@
  */
 package nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models
 
+
+import kotlinx.serialization.SerialName
+
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class HealthUiGroup(
-    val children: List<UiElement>,
+@SerialName("HEALTH_UI_GROUP")
+                data class HealthUiGroup(
+    val children: List<HealthUiGroupChildren>,
     val excludeFromPrint: Boolean? = null,
     val id: String? = null,
-    val label: String? = null
-)
+    val label: String? = null,
+    val type: String = "HEALTH_UI_GROUP"
+) : HealthUiSchemaPropertiesChildrenItems, HealthUiSchemaChildren {
+
+    init {
+        require(type == cg_str0) { "type not constant value $cg_str0 - $type" }
+    }
+
+    companion object {
+        private const val cg_str0 = "HEALTH_UI_GROUP"
+    }
+
+}

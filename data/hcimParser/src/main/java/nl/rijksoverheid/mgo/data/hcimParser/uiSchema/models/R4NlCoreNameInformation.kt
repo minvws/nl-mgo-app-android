@@ -19,10 +19,12 @@ data class R4NlCoreNameInformation(
     val period: MgoPeriod? = null,
     val _profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-NameInformation",
     val prefix: List<MgoString>? = null,
+    val use: MgoCode_Of_string? = null,
+    val nameUsage: MgoCode_Of_string? = null,
     val text: MgoString? = null,
     val family: Family,
     val suffix: List<MgoString>? = null
-) : R4NlCorePatientPropertiesContactItemsPropertiesName {
+) : R4NlCoreContactPersonPropertiesName, R4NlCorePatientPropertiesContactItemsPropertiesName {
 
     init {
         require(_profile == cg_str0) { "_profile not constant value $cg_str0 - $_profile" }

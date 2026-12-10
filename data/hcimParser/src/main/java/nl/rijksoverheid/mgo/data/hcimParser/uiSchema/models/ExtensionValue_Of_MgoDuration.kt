@@ -19,8 +19,8 @@ import kotlinx.serialization.Serializable
 data class ExtensionValue_Of_MgoDuration(
     val comparator: String? = null,
     val unit: String? = null,
-    val system: String? = null,
     val code: String? = null,
+    val system: String? = null,
     val _type: String = "duration",
     val value: Double? = null,
     val _ext: Boolean

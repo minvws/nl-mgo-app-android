@@ -17,8 +17,8 @@ import kotlinx.serialization.Serializable
 data class MgoAnnotation(
     val author: MgoReference? = null,
     val _type: String = "annotation",
-    val time: String? = null,
-    val text: String? = null
+    val text: String? = null,
+    val time: String? = null
 ) {
 
     init {

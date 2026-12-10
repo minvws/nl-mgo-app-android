@@ -15,8 +15,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ZibAdvanceDirective(
-    val sourceReference: MgoReference? = null,
     val dateTime: MgoDateTime? = null,
+    val sourceReference: MgoReference? = null,
     val identifier: MgoIdentifier? = null,
     val sourceIdentifier: MgoIdentifier? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-AdvanceDirective",

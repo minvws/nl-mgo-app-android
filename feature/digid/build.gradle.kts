@@ -7,7 +7,13 @@ android {
 }
 
 dependencies {
-  implementation(projects.data.digid)
-  testImplementation(testFixtures(projects.data.digid))
+  implementation(libs.lottie.compose)
+  implementation(projects.component.organization)
+  implementation(projects.data.organization)
+  implementation(projects.framework.environment)
+  implementation(projects.data.vad)
+  testImplementation(testFixtures(projects.data.organization))
+  testImplementation(testFixtures(projects.framework.environment))
+  testImplementation(testFixtures(projects.framework.storage))
   testImplementation(testFixtures(projects.framework.util))
 }

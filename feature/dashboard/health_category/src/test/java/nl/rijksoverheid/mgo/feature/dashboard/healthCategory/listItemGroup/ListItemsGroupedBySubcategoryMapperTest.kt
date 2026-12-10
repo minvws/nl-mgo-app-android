@@ -7,7 +7,6 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import nl.rijksoverheid.mgo.component.organization.TEST_MGO_ORGANIZATION
-import nl.rijksoverheid.mgo.data.hcimParser.UiSchemaParserFactory
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.TEST_IHEMHDMINIMAL_DOCUMENT_REFERENCE
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.TEST_R4BBS_DOCUMENT_REFERENCE
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.createMgoResource
@@ -15,8 +14,10 @@ import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.UiSchemaParser
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.Profiles
 import nl.rijksoverheid.mgo.data.healthCategories.models.HealthCategoryGroup.HealthCategory
 import nl.rijksoverheid.mgo.data.organization.OrganizationRepository
+import nl.rijksoverheid.mgo.framework.javascript.ExecuteJavascriptRule
 import org.junit.Assert.assertEquals
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -25,18 +26,22 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 @RunWith(RobolectricTestRunner::class)
 internal class ListItemsGroupedBySubcategoryMapperTest {
+  @get:Rule
+  val executeJavascriptRule =
+    ExecuteJavascriptRule(
+      javascriptFiles = listOf("mgo-hcim-api.iife.js"),
+    )
+
   private val context = ApplicationProvider.getApplicationContext<Context>()
   private val organizationRepository = mockk<OrganizationRepository>(relaxed = true)
 
-  private lateinit var uiSchemaParser: UiSchemaParser
-  private lateinit var mapper: ListItemsGroupedBySubcategoryMapper
+  private val uiSchemaParser = UiSchemaParser(executeJavascriptRule.get())
+
+  private val mapper = ListItemsGroupedBySubcategoryMapper(context = context, uiSchemaParser = uiSchemaParser, organizationRepository = organizationRepository)
 
   @Before
   fun setup() =
     runTest {
-      uiSchemaParser = UiSchemaParserFactory.createForJvm()
-      mapper = ListItemsGroupedBySubcategoryMapper(context = context, uiSchemaParser = uiSchemaParser, organizationRepository = organizationRepository)
-
       // Given: Organization is saved
       every { organizationRepository.getSaved(any()) } answers { flowOf(listOf(TEST_MGO_ORGANIZATION)) }
     }
@@ -77,7 +82,8 @@ internal class ListItemsGroupedBySubcategoryMapperTest {
           id = "1",
           icon = "1",
           heading = "Heading",
-          subheading = "Subheading",
+          description = "Description",
+          shortDescription = "Short description",
           subcategories =
             listOf(
               HealthCategory.Subcategory(

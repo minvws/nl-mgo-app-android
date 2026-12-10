@@ -22,10 +22,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.sp
 import nl.rijksoverheid.mgo.component.theme.LabelsPrimary
+import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
+import nl.rijksoverheid.mgo.component.theme.LabelsVibrant
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.component.theme.MgoTypography
-import nl.rijksoverheid.mgo.component.theme.theme.LocalAppThemeProvider
-import nl.rijksoverheid.mgo.component.theme.theme.isDarkTheme
 import nl.rijksoverheid.mgo.framework.copy.R
 
 @Composable
@@ -42,13 +42,12 @@ fun MgoTopAppBar(
     MgoTypography.copy(
       titleLarge =
         MaterialTheme.typography.bodyLarge.copy(
-          fontWeight = FontWeight.Bold,
+          fontWeight = FontWeight.SemiBold,
           fontSize = 22.sp,
         ),
     )
   MgoTheme(
     typography = adjustedTypography,
-    isDarkTheme = LocalAppThemeProvider.current.appTheme.isDarkTheme(),
   ) {
     TopAppBar(
       windowInsets = windowInsets,
@@ -80,6 +79,8 @@ fun MgoTopAppBar(
         TopAppBarDefaults.topAppBarColors(
           containerColor = containerColor,
           scrolledContainerColor = MaterialTheme.colorScheme.background,
+          titleContentColor = MaterialTheme.colorScheme.LabelsVibrant(),
+          subtitleContentColor = MaterialTheme.colorScheme.LabelsSecondary(),
         ),
     )
   }

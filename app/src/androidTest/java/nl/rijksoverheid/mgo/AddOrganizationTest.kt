@@ -2,7 +2,7 @@ package nl.rijksoverheid.mgo
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.launchActivity
-import nl.rijksoverheid.mgo.robots.HealthCategoriesScreenRobot
+import nl.rijksoverheid.mgo.robots.DashboardBottomBarScreenRobot
 import nl.rijksoverheid.mgo.rules.SetupAppRule
 import org.junit.Rule
 import org.junit.Test
@@ -27,12 +27,14 @@ class AddOrganizationTest {
   @Test
   fun testBgz() {
     launchActivity<MainActivity>().use {
-      HealthCategoriesScreenRobot(composeTestRule)
+      DashboardBottomBarScreenRobot(composeTestRule)
+        .selectMedicalRecordTab()
+        .gotoMedicalRecordScreen()
         .clickAddOrganizationButton()
         .gotoManualLocalisationScreen()
         .setSearchInput("testtest")
         .addOrganization("Mocky hospital (all dataservices)")
-        .gotoHealthCategoriesScreen()
+        .gotoMedicalRecordScreen()
         .clickCategory("Uitslagen")
         .gotoHealthCategoryScreen()
         .assertCardsExists()
@@ -42,12 +44,14 @@ class AddOrganizationTest {
   @Test
   fun testGp() {
     launchActivity<MainActivity>().use {
-      HealthCategoriesScreenRobot(composeTestRule)
+      DashboardBottomBarScreenRobot(composeTestRule)
+        .selectMedicalRecordTab()
+        .gotoMedicalRecordScreen()
         .clickAddOrganizationButton()
         .gotoManualLocalisationScreen()
         .setSearchInput("testtest")
         .addOrganization("Mocky hospital (all dataservices)")
-        .gotoHealthCategoriesScreen()
+        .gotoMedicalRecordScreen()
         .clickCategory("Uitslagen")
         .gotoHealthCategoryScreen()
         .assertCardsExists()
@@ -57,12 +61,14 @@ class AddOrganizationTest {
   @Test
   fun testDoc() {
     launchActivity<MainActivity>().use {
-      HealthCategoriesScreenRobot(composeTestRule)
+      DashboardBottomBarScreenRobot(composeTestRule)
+        .selectMedicalRecordTab()
+        .gotoMedicalRecordScreen()
         .clickAddOrganizationButton()
         .gotoManualLocalisationScreen()
         .setSearchInput("testtest")
         .addOrganization("Mocky hospital (all dataservices)")
-        .gotoHealthCategoriesScreen()
+        .gotoMedicalRecordScreen()
         .clickCategory("Documenten")
         .gotoHealthCategoryScreen()
         .assertCardsExists()
@@ -72,12 +78,14 @@ class AddOrganizationTest {
   @Test
   fun testVaccinations() {
     launchActivity<MainActivity>().use {
-      HealthCategoriesScreenRobot(composeTestRule)
+      DashboardBottomBarScreenRobot(composeTestRule)
+        .selectMedicalRecordTab()
+        .gotoMedicalRecordScreen()
         .clickAddOrganizationButton()
         .gotoManualLocalisationScreen()
         .setSearchInput("testtest")
         .addOrganization("Mocky hospital (all dataservices)")
-        .gotoHealthCategoriesScreen()
+        .gotoMedicalRecordScreen()
         .clickCategory("Vaccinaties")
         .gotoHealthCategoryScreen()
         .assertCardsExists()

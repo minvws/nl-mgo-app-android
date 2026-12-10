@@ -1,0 +1,13 @@
+DROP TABLE organizations;
+
+CREATE VIRTUAL TABLE organizations
+USING fts5(
+  id UNINDEXED,
+  displayName,
+  addressLine UNINDEXED,
+  dataServicesJson UNINDEXED,
+  searchBlob,
+  medmijId UNINDEXED,
+  permission UNINDEXED,
+  tokenize = 'porter'
+);

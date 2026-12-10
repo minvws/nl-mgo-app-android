@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import nl.rijksoverheid.mgo.component.theme.CategoriesRijkslint
+import nl.rijksoverheid.mgo.component.theme.LabelsPrimary
 import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.component.uiSchema.UISchemaRow
@@ -80,7 +81,12 @@ internal fun UiSchemaRowStatic(
           // The icon to display at the end of the text if we have a Patient Friendly Term.
           val inlineContent = getInlineContent(lineHeight = textLineHeight)
 
-          val textColor = if (pft == null) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.CategoriesRijkslint()
+          val textColor =
+            when {
+              pft != null -> MaterialTheme.colorScheme.CategoriesRijkslint()
+              row.isEmpty -> MaterialTheme.colorScheme.LabelsSecondary()
+              else -> MaterialTheme.colorScheme.LabelsPrimary()
+            }
           val textStyle = MaterialTheme.typography.bodyMedium.copy(color = textColor, lineHeight = textLineHeight)
 
           var textLayoutResult by remember { mutableStateOf<TextLayoutResult?>(null) }
@@ -227,6 +233,17 @@ internal fun UiSchemaRowStaticSingleValuePreview() {
   MgoTheme {
     UiSchemaRowStatic(
       row = UISchemaRow.Static(heading = "Heading", value = listOf(UISchemaRowStaticValue("Value"))),
+      onClickPft = {},
+    )
+  }
+}
+
+@PreviewLightDark
+@Composable
+internal fun UiSchemaRowStaticSingleValueEmptyPreview() {
+  MgoTheme {
+    UiSchemaRowStatic(
+      row = UISchemaRow.Static(heading = "Heading", value = listOf(UISchemaRowStaticValue("Value")), isEmpty = true),
       onClickPft = {},
     )
   }

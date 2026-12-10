@@ -9,9 +9,16 @@ internal class UiSchemaScreenSnapshotTest {
   val snapshotTestRule = SnapshotTestRule()
 
   @Test
-  fun preview() {
+  fun cards() {
     snapshotTestRule.snapshots {
-      UiSchemaScreenContentPreview()
+      UiSchemaScreenContentCardsPreview()
+    }
+  }
+
+  @Test
+  fun dicomViewer() {
+    snapshotTestRule.snapshots {
+      UiSchemaScreenContentDicomViewerPreview()
     }
   }
 }

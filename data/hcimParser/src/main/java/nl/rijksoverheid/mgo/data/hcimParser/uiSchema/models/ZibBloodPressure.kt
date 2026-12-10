@@ -38,15 +38,15 @@ data class ZibBloodPressure(
 
     @Serializable
     data class Component(
-        val averageBloodPressureLoinc: List<AverageBloodPressureLoinc>? = null,
-        val systolicBP: List<SystolicBP>? = null,
-        val diastolicEndpoint: List<DiastolicEndpoint>? = null,
-        val diastolicBP: List<DiastolicBP>? = null,
-        val cuffTypeLoinc: List<CuffTypeLoinc>? = null,
-        val averageBloodPressureSnomed: List<AverageBloodPressureSnomed>? = null,
-        val cuffTypeSnomed: List<CuffTypeSnomed>? = null,
-        val positionLoinc: List<PositionLoinc>? = null,
-        val positionSnomed: List<PositionSnomed>? = null
+        val averageBloodPressureLoinc: AverageBloodPressureLoinc? = null,
+        val systolicBP: SystolicBP? = null,
+        val diastolicEndpoint: DiastolicEndpoint? = null,
+        val cuffTypeLoinc: CuffTypeLoinc? = null,
+        val diastolicBP: DiastolicBP? = null,
+        val averageBloodPressureSnomed: AverageBloodPressureSnomed? = null,
+        val cuffTypeSnomed: CuffTypeSnomed? = null,
+        val positionLoinc: PositionLoinc? = null,
+        val positionSnomed: PositionSnomed? = null
     )
 
     @Serializable
@@ -65,13 +65,13 @@ data class ZibBloodPressure(
     )
 
     @Serializable
-    data class DiastolicBP(
-        val valueQuantity: MgoQuantity? = null
+    data class CuffTypeLoinc(
+        val valueCodeableConcept: MgoCodeableConcept? = null
     )
 
     @Serializable
-    data class CuffTypeLoinc(
-        val valueCodeableConcept: MgoCodeableConcept? = null
+    data class DiastolicBP(
+        val valueQuantity: MgoQuantity? = null
     )
 
     @Serializable

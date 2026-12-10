@@ -21,13 +21,13 @@ data class GpEncounterReport(
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/gp-EncounterReport",
     val section: List<Section>? = null,
     val encounter: MgoReference? = null,
-    val type: List<MgoCoding>? = null,
     val title: MgoString? = null,
+    val type: List<MgoCoding>? = null,
     val referenceId: String,
     val fhirVersion: String = "R3",
     val id: String? = null,
-    val status: MgoString? = null,
-    val resourceType: String
+    val resourceType: String,
+    val status: MgoCode_Of_string? = null
 ) {
 
     init {

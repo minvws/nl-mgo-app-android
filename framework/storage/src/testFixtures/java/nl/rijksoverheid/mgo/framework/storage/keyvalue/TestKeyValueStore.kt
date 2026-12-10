@@ -76,6 +76,11 @@ class TestKeyValueStore : KeyValueStore {
     flow.update { value }
   }
 
+  override fun observeLong(key: Preferences.Key<Long>): Flow<Long?> =
+    longs.getOrPut(key) {
+      MutableStateFlow(null)
+    }
+
   override fun getLong(key: Preferences.Key<Long>): Long? = longs[key]?.value
 
   override suspend fun removeLong(key: Preferences.Key<Long>) {

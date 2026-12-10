@@ -30,8 +30,8 @@ data class ZibProcedureRequest(
     val fhirVersion: String = "R3",
     val occurrenceDateTime: MgoDateTime? = null,
     val id: String? = null,
-    val status: Status,
-    val resourceType: String
+    val resourceType: String,
+    val status: Status
 ) {
 
     init {
@@ -51,15 +51,14 @@ data class ZibProcedureRequest(
 
     @Serializable
     data class BodySite(
-        val coding: List<MgoCodingProps>? = null,
-        val procedureLaterality: ExtensionValue_Of_MgoCodeableConcept? = null,
-        val _type: String? = null,
+        val coding: List<MgoCodingProps>,
+        val procedureLaterality: List<ExtensionValue_Of_MgoCodeableConcept>,
+        val _type: String,
         val text: String? = null
     ) {
 
         init {
-            if (_type != null)
-                require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
+            require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
         }
 
     }

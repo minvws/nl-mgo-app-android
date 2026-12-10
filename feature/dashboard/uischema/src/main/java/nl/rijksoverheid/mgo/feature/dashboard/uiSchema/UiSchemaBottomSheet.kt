@@ -6,6 +6,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
@@ -13,6 +14,7 @@ import kotlinx.serialization.Serializable
 import nl.rijksoverheid.mgo.component.mgo.MgoBottomSheet
 import nl.rijksoverheid.mgo.component.mgo.navigation.mgoComposable
 import nl.rijksoverheid.mgo.component.organization.MgoOrganization
+import nl.rijksoverheid.mgo.data.dicom.models.DicomViewerStudy
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceReferenceId
 import kotlin.reflect.typeOf
 
@@ -34,6 +36,7 @@ fun UiSchemaBottomSheet(
   organization: MgoOrganization,
   referenceId: MgoResourceReferenceId,
   onDismissRequest: () -> Unit,
+  onNavigateToDicomViewer: (organization: MgoOrganization, selectedInstance: DicomViewerStudy.Instance, dataServiceId: String) -> Unit,
 ) {
   val navController = rememberNavController()
   val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -72,10 +75,11 @@ fun UiSchemaBottomSheet(
           referenceId = referenceId,
           isSummary = false,
           isBottomSheet = true,
-          onNavigateToDetail = { organization, referenceId ->
+          onNavigateToReference = { organization, referenceId ->
             navController.navigate(UiSchema(organization, referenceId))
           },
           onNavigateBack = null,
+          onNavigateToDicomViewer = onNavigateToDicomViewer,
         )
       }
 
@@ -102,10 +106,11 @@ fun UiSchemaBottomSheet(
           referenceId = route.referenceId,
           isSummary = false,
           isBottomSheet = true,
-          onNavigateToDetail = { organization, mgoResource ->
+          onNavigateToReference = { organization, mgoResource ->
             navController.navigate(UiSchema(organization, mgoResource))
           },
-          onNavigateBack = { navController.popBackStack() },
+          onNavigateBack = dropUnlessResumed { navController.popBackStack() },
+          onNavigateToDicomViewer = onNavigateToDicomViewer,
         )
       }
     }

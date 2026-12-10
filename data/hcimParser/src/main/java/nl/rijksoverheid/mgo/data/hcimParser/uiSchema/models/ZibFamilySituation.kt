@@ -21,7 +21,7 @@ data class ZibFamilySituation(
     val subject: MgoReference? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-FamilySituation",
     val referenceId: String,
-    val component: Component,
+    val component: Component? = null,
     val children: List<Children>? = null,
     val effectiveDateTime: MgoDateTime? = null,
     val fhirVersion: String = "R3",
@@ -38,9 +38,9 @@ data class ZibFamilySituation(
     @Serializable
     data class Component(
         val careResponsibility: List<CareResponsibility>? = null,
-        val numberOfChildren: List<NumberOfChildren>? = null,
-        val familyComposition: List<FamilyComposition>? = null,
-        val numberOfChildrenLivingAtHome: List<NumberOfChildrenLivingAtHome>? = null
+        val numberOfChildren: NumberOfChildren? = null,
+        val familyComposition: FamilyComposition? = null,
+        val numberOfChildrenLivingAtHome: NumberOfChildrenLivingAtHome? = null
     )
 
     @Serializable

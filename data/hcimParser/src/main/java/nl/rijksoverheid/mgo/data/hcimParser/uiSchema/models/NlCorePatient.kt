@@ -16,8 +16,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class NlCorePatient(
     val preferredPharmacy: ExtensionValue_Of_MgoReference? = null,
-    val lifeStance: List<ExtensionValue_Of_MgoCodeableConcept>,
     val identifier: Identifier,
+    val lifeStance: List<ExtensionValue_Of_MgoCodeableConcept>,
     val address: List<Addres>? = null,
     val gender: Gender,
     val multipleBirthBoolean: MgoBoolean? = null,
@@ -26,12 +26,12 @@ data class NlCorePatient(
     val birthDate: MgoDate? = null,
     val referenceId: String,
     val deceasedBoolean: MgoBoolean? = null,
-    val nationality: List<ExtensionValue_Of_structure_0_3568393262641907>,
+    val nationality: List<NlCorePatient_nationality>,
     val multipleBirthInteger: MgoInteger? = null,
-    val deceasedDateTime: MgoDateTime? = null,
-    val generalPractitioner: MgoReference? = null,
     val contact: List<Contact>? = null,
+    val deceasedDateTime: MgoDateTime? = null,
     val fhirVersion: String = "R3",
+    val generalPractitioner: MgoReference? = null,
     val name: List<Name>? = null,
     val telecom: List<Telecom1>? = null,
     val id: String? = null,
@@ -56,8 +56,8 @@ data class NlCorePatient(
         val _profile: String,
         val city: MgoString? = null,
         val addressType: MgoCodeableConcept? = null,
-        val use: MgoCode_Of_string? = null,
         val line: List<NlCoreAddressStreetNameHouseNumber>? = null,
+        val use: MgoCode_Of_string? = null,
         val district: MgoString? = null,
         val postalCode: MgoString? = null,
         val official: MgoBoolean? = null,
@@ -117,6 +117,7 @@ data class NlCorePatient(
     data class Name(
         val given: Given,
         val _profile: String,
+        val use: MgoCode_Of_string? = null,
         val humannameAssemblyOrder: MgoCode_Of_string? = null,
         val text: MgoString? = null,
         val family: Family

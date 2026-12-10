@@ -1,10 +1,12 @@
-import okhttp3.Credentials
-import okhttp3.OkHttpClient
-import okhttp3.Request
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.json.JSONObject
 import java.io.IOException
+import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import java.util.Base64
 
 class CiPlugin : Plugin<Project> {
 
@@ -98,24 +100,31 @@ class CiPlugin : Plugin<Project> {
 
     private fun Project.getCodeCoverageFromSonar(): Float {
         val username = System.getenv("SONAR_TOKEN")
-        val password = ""
+        val authorization = Base64.getEncoder().encodeToString("$username:".toByteArray())
+        val request =
+            HttpRequest
+                .newBuilder(
+                    URI.create(
+                        "https://sonarcloud.io/api/measures/component?component=nl-mgo-app-android-private&metricKeys=new_coverage&branch=${getCurrentGitBranch()}",
+                    ),
+                ).header("Authorization", "Basic $authorization")
+                .GET()
+                .build()
 
-        val client = OkHttpClient()
-        val request = Request.Builder()
-            .url("https://sonarcloud.io/api/measures/component?component=nl-mgo-app-android-private&metricKeys=new_coverage&branch=${getCurrentGitBranch()}")
-            .header("Authorization", Credentials.basic(username, password))
-            .build()
-
-        val codeCoverage = client.newCall(request).execute().use { response ->
-            val json = JSONObject(response.body!!.string())
-            val measures = json.getJSONObject("component").getJSONArray("measures")
-            if (measures.isEmpty) {
-                "100"
-            } else {
-                measures.getJSONObject(0).getJSONArray("periods").getJSONObject(0)
-                    .getString("value")
-            }
-        }.toFloat()
+        val codeCoverage =
+            HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).body().let { body ->
+                val json = JSONObject(body)
+                val measures = json.getJSONObject("component").getJSONArray("measures")
+                if (measures.isEmpty) {
+                    "100"
+                } else {
+                    measures
+                        .getJSONObject(0)
+                        .getJSONArray("periods")
+                        .getJSONObject(0)
+                        .getString("value")
+                }
+            }.toFloat()
         println("Code coverage: $codeCoverage")
         return codeCoverage
     }

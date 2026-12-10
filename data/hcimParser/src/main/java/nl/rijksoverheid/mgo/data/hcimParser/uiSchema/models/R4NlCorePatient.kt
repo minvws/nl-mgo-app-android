@@ -23,7 +23,7 @@ data class R4NlCorePatient(
     val birthDate: MgoDate? = null,
     val referenceId: String,
     val deceasedBoolean: MgoBoolean? = null,
-    val nationality: List<ExtensionValue_Of_structure_0_9710173608038375>,
+    val nationality: List<NlCorePatient_nationality>,
     val multipleBirthInteger: MgoInteger? = null,
     val contact: List<Contact>? = null,
     val deceasedDateTime: MgoDateTime? = null,
@@ -51,8 +51,8 @@ data class R4NlCorePatient(
         val country: Country,
         val _profile: String,
         val city: MgoString? = null,
-        val use: MgoCode_Of_string? = null,
         val line: List<Line>? = null,
+        val use: MgoCode_Of_string? = null,
         val district: MgoString? = null,
         val postalCode: MgoString? = null,
         val type: MgoCode_Of_string? = null
@@ -75,9 +75,9 @@ data class R4NlCorePatient(
         val streetName: MgoString? = null,
         val houseNumberLetter: MgoString? = null,
         val countryCode: MgoString? = null,
+        val houseNumberIndication: MgoString? = null,
         val houseNumber: MgoString? = null,
-        val houseNumberAddition: MgoString? = null,
-        val houseNumberIndiciation: MgoString? = null
+        val houseNumberAddition: MgoString? = null
     )
 
     @Serializable

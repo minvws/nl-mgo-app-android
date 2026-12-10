@@ -18,8 +18,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class MgoSimpleQuantity(
     val unit: String? = null,
-    val system: String? = null,
     val code: String? = null,
+    val system: String? = null,
     val _type: String = "simpleQuantity",
     val value: Double? = null
 ) {

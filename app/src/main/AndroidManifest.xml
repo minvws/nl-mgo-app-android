@@ -52,6 +52,30 @@
                     android:host="app"
                     android:path="/login" />
             </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="${deeplinkHost}"
+                    android:host="app"
+                    android:path="/create" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:scheme="${deeplinkHost}"
+                    android:host="app"
+                    android:path="/interoplab" />
+            </intent-filter>
         </activity>
 
     </application>

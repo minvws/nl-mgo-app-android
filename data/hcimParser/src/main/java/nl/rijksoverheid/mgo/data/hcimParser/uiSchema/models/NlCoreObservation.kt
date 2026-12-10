@@ -20,21 +20,21 @@ data class NlCoreObservation(
     val effectivePeriod: MgoPeriod? = null,
     val effectiveDateTime: MgoDateTime? = null,
     val subject: MgoReference? = null,
-    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-observation",
     val fhirVersion: String = "R3",
+    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-observation",
     val id: String? = null,
     val referenceId: String,
     val resourceType: String
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     companion object {
-        private const val cg_str0 = "http://fhir.nl/fhir/StructureDefinition/nl-core-observation"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://fhir.nl/fhir/StructureDefinition/nl-core-observation"
     }
 
 }

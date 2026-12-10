@@ -39,7 +39,7 @@ internal class ObserveListItemsStateTest {
       every { observeFhirResponses.invoke(any(), any()) } answers { flowOf(listOf(TEST_FHIR_RESPONSE_SUCCESS())) }
 
       // Given: Mgo resources can be created
-      coEvery { mgoResourceParser.invoke(any(), any(), any(), any()) } answers { listOf(TEST_MGO_RESOURCE) }
+      coEvery { mgoResourceParser.invoke(any(), any(), any(), any(), any()) } answers { listOf(TEST_MGO_RESOURCE) }
 
       // When: Calling use case
       usecase.invoke(type = HealthCategoryScreenType.SUBCATEGORY, category = TEST_HEALTH_CATEGORY_PROBLEMS, organizations = listOf()).test {

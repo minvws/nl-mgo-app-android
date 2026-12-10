@@ -125,6 +125,14 @@ interface KeyValueStore {
   )
 
   /**
+   * Observes a long value from the key-value store.
+   *
+   * @param key The key associated with the long value.
+   * @return A flow with the stored long value, or null if not found.
+   */
+  fun observeLong(key: Preferences.Key<Long>): Flow<Long?>
+
+  /**
    * Retrieves a long value from the key-value store.
    *
    * @param key The key associated with the long value.

@@ -16,8 +16,8 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ZibTextResult(
     val identifier: List<MgoIdentifier>? = null,
-    val performer: List<Performer>? = null,
     val code: MgoCodeableConcept? = null,
+    val performer: List<Performer>? = null,
     val effectivePeriod: MgoPeriod? = null,
     val subject: MgoReference? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-TextResult",
@@ -26,8 +26,8 @@ data class ZibTextResult(
     val effectiveDateTime: MgoDateTime? = null,
     val fhirVersion: String = "R3",
     val id: String? = null,
-    val status: ExtensionValue_Of_MgoCodeableConcept? = null,
-    val resourceType: String
+    val resourceType: String,
+    val status: ExtensionValue_Of_MgoCodeableConcept? = null
 ) {
 
     init {

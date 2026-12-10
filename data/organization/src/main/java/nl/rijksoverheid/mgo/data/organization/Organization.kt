@@ -10,13 +10,27 @@ typealias DataServiceId = String
 typealias EndpointId = String
 
 @Serializable
+internal data class OrganizationInsert(
+  val id: OrganizationId,
+  @SerialName("medmij_id") val medmijId: String? = null,
+  @SerialName("name") val displayName: String,
+  @SerialName("search_blob") val searchBlob: String = "",
+  @SerialName("address") val addressLine: String? = null,
+  @SerialName("city") val city: String? = null,
+  @SerialName("data_services") val dataServices: List<Organization.DataService>? = null,
+)
+
+@Serializable
 internal data class Organization(
   val id: OrganizationId,
+  @SerialName("medmij_id") val medmijId: String? = null,
   @SerialName("name") val displayName: String,
   @SerialName("search_blob") val searchBlob: String,
   @SerialName("address") val addressLine: String?,
+  @SerialName("city") val city: String? = null,
   @SerialName("added") val added: Boolean? = false,
   @SerialName("data_services") val dataServices: List<DataService>? = null,
+  @SerialName("permission") val permission: Boolean? = false,
 ) {
   @Serializable
   data class DataService(
@@ -32,14 +46,16 @@ internal fun Organization.toMgoOrganization(
   getEndpoint: (id: EndpointId) -> String?,
 ) = MgoOrganization(
   id = id,
-  medMijId = id,
+  medMijId = medmijId,
   name = displayName,
   address = addressLine,
+  city = city,
   dataServices =
     dataServices?.mapNotNull { dataService ->
       dataService.toMgoOrganizationDataService(isSupported = supportedDataServiceIds.contains(dataService.id), getEndpoint = getEndpoint)
     },
   added = added ?: false,
+  permission = permission ?: false,
 )
 
 internal fun Organization.DataService.toMgoOrganizationDataService(

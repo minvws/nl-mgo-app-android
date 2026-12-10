@@ -38,8 +38,8 @@ data class GpJournalEntry(
 
     @Serializable
     data class Component(
-        val ICPC_E: List<ICPC_E>? = null,
-        val ICPC_S: List<ICPC_S>? = null
+        val icpc_e: ICPC_E? = null,
+        val icpc_s: ICPC_S? = null
     )
 
     @Serializable

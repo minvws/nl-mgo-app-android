@@ -27,6 +27,9 @@ data class MgoBottomButton(
   val onClick: () -> Unit,
   val isLoading: Boolean = false,
   @DrawableRes val icon: Int? = null,
+  val iconSize: Dp = 22.dp,
+  val tintIcon: Boolean = true,
+  val theme: MgoButtonTheme,
 )
 
 object MgoBottomButtonsTestTag {
@@ -64,9 +67,11 @@ fun MgoBottomButtons(
             .testTag(MgoBottomButtonsTestTag.PRIMARY_BUTTON),
         buttonText = primaryButton.text,
         onClick = primaryButton.onClick,
-        buttonTheme = MgoButtonTheme.SOLID,
+        buttonTheme = primaryButton.theme,
         isLoading = primaryButton.isLoading,
         icon = primaryButton.icon,
+        iconSize = primaryButton.iconSize,
+        tintIcon = primaryButton.tintIcon,
       )
       if (secondaryButton != null) {
         MgoButton(
@@ -77,8 +82,10 @@ fun MgoBottomButtons(
               .testTag(MgoBottomButtonsTestTag.SECONDARY_BUTTON),
           buttonText = secondaryButton.text,
           onClick = secondaryButton.onClick,
-          buttonTheme = MgoButtonTheme.TONAL,
+          buttonTheme = secondaryButton.theme,
           icon = secondaryButton.icon,
+          iconSize = secondaryButton.iconSize,
+          tintIcon = secondaryButton.tintIcon,
         )
       }
     }
@@ -90,7 +97,7 @@ fun MgoBottomButtons(
 private fun MgoBottomButtonsPrimaryButtonPreview() {
   MgoTheme {
     MgoBottomButtons(
-      primaryButton = MgoBottomButton(text = "Primary Button", onClick = {}),
+      primaryButton = MgoBottomButton(text = "Primary Button", onClick = {}, theme = MgoButtonTheme.SOLID),
       isElevated = true,
     )
   }
@@ -101,8 +108,8 @@ private fun MgoBottomButtonsPrimaryButtonPreview() {
 private fun MgoBottomButtonsPrimaryAndSecondaryButtonsPreview() {
   MgoTheme {
     MgoBottomButtons(
-      primaryButton = MgoBottomButton(text = "Primary Button", onClick = {}),
-      secondaryButton = MgoBottomButton(text = "Secondary Button", onClick = {}),
+      primaryButton = MgoBottomButton(text = "Primary Button", onClick = {}, theme = MgoButtonTheme.SOLID),
+      secondaryButton = MgoBottomButton(text = "Secondary Button", onClick = {}, theme = MgoButtonTheme.TONAL),
       isElevated = true,
     )
   }

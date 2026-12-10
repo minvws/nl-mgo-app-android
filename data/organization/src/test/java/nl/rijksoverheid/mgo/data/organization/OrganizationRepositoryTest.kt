@@ -10,7 +10,6 @@ import nl.rijksoverheid.mgo.component.organization.TEST_MGO_ORGANIZATION
 import nl.rijksoverheid.mgo.data.organization.api.OrganizationApiResponse
 import nl.rijksoverheid.mgo.framework.test.getResource
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -94,6 +93,35 @@ class OrganizationRepositoryTest {
     }
 
   @Test
+  fun testSyncStoresCity() =
+    runTest {
+      // Given: Organizations and endpoints are fetched from remote
+      apiClient.setOrganizationsResult(
+        Result.success(OrganizationApiResponse(response = getResource("organizations.json"), cached = false)),
+      )
+      apiClient.setEndpointsResult(
+        Result.success(OrganizationApiResponse(response = getResource("endpoints.json"), cached = false)),
+      )
+
+      // When: Calling sync
+      organisationRepository.sync()
+
+      // Then: The city is returned with the organization
+      val organization = organisationRepository.search(query = "vries", context = coroutineContext).first().first()
+      assertEquals("Amsterdam", organization.city)
+    }
+
+  @Test
+  fun testSavedOrganizationHasCity() =
+    runTest {
+      // When: Saving an organization
+      organisationRepository.addAndSave(TEST_MGO_ORGANIZATION)
+
+      // Then: The city is returned with the saved organization
+      assertEquals("Roermond", organisationRepository.getSaved(coroutineContext).first().first().city)
+    }
+
+  @Test
   fun testSyncCached() =
     runTest {
       // Given: Organizations are cached
@@ -117,10 +145,10 @@ class OrganizationRepositoryTest {
       )
 
       // When: Calling sync
-      val success = organisationRepository.sync()
+      val result = organisationRepository.sync()
 
       // Then: Sync is success
-      assertTrue(success)
+      assertTrue(result.isSuccess)
     }
 
   @Test
@@ -135,10 +163,24 @@ class OrganizationRepositoryTest {
       apiClient.setEndpointsResult(Result.failure(IllegalStateException("Something went wrong")))
 
       // When: Calling sync
-      val success = organisationRepository.sync()
+      val result = organisationRepository.sync()
 
       // Then: Sync is success
-      assertFalse(success)
+      assertTrue(result.isFailure)
+    }
+
+  @Test
+  fun testHasSavedOrganizations() =
+    runTest {
+      assertEquals(false, organisationRepository.hasSavedOrganizations())
+
+      organisationRepository.addAndSave(TEST_MGO_ORGANIZATION)
+
+      assertEquals(true, organisationRepository.hasSavedOrganizations())
+
+      organisationRepository.delete(TEST_MGO_ORGANIZATION.id)
+
+      assertEquals(false, organisationRepository.hasSavedOrganizations())
     }
 
   @Test
@@ -154,6 +196,44 @@ class OrganizationRepositoryTest {
       organisationRepository.getSaved(coroutineContext).test {
         assertEquals(1, awaitItem().size)
       }
+    }
+
+  @Test
+  fun testUpdatePermission() =
+    runTest {
+      organisationRepository.addAndSave(TEST_MGO_ORGANIZATION)
+
+      organisationRepository.getSaved(coroutineContext).test {
+        assertEquals(false, awaitItem().single().permission)
+      }
+
+      organisationRepository.updatePermission(organizationName = TEST_MGO_ORGANIZATION.name, permission = true)
+
+      organisationRepository.getSaved(coroutineContext).test {
+        assertEquals(true, awaitItem().single().permission)
+      }
+    }
+
+  @Test
+  fun testUpdatePermissionSurvivesSync() =
+    runTest {
+      organisationRepository.sync()
+      val organization =
+        organisationRepository
+          .search(query = "testtest", context = coroutineContext)
+          .first()
+          .first()
+      organisationRepository.save(organization.id)
+      organisationRepository.updatePermission(organizationName = organization.name, permission = true)
+
+      organisationRepository.sync()
+
+      val saved =
+        organisationRepository
+          .getSaved(coroutineContext)
+          .first()
+          .single { savedOrganization -> savedOrganization.id == organization.id }
+      assertEquals(true, saved.permission)
     }
 
   @Test

@@ -32,6 +32,17 @@ class MemoryMgoKeyValueStorageTest {
   }
 
   @Test
+  fun testObserveDeleteAll() =
+    runTest {
+      keyValueStorage.save(key = "key", value = true)
+      keyValueStorage.observe<Boolean>("key").test {
+        assertEquals(true, awaitItem())
+        keyValueStorage.deleteAll()
+        assertNull(awaitItem())
+      }
+    }
+
+  @Test
   fun testDeleteAll() {
     keyValueStorage.save(key = "key", value = true)
     keyValueStorage.save(key = "key2", value = true)

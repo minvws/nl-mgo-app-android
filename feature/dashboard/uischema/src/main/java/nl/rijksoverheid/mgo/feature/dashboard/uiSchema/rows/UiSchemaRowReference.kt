@@ -18,8 +18,10 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
+import nl.rijksoverheid.mgo.component.theme.SymbolsPrimary
 import nl.rijksoverheid.mgo.component.theme.SymbolsSecondary
 import nl.rijksoverheid.mgo.component.uiSchema.UISchemaRow
+import nl.rijksoverheid.mgo.component.uiSchema.toImageVector
 import nl.rijksoverheid.mgo.framework.copy.R as CopyR
 
 @Composable
@@ -28,24 +30,56 @@ internal fun UiSchemaRowReference(
   onClick: (reference: UISchemaRow.Reference) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  Row(modifier = Modifier.clickable { onClick(row) }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+  val icon = row.icon?.toImageVector()
+  Row(
+    modifier = modifier.clickable { onClick(row) }.padding(16.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(16.dp),
+  ) {
+    if (icon != null) {
+      Icon(
+        imageVector = icon,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.SymbolsPrimary(),
+      )
+    }
+
     Column(
-      modifier = modifier.weight(1f),
+      modifier = Modifier.weight(1f),
       verticalArrangement = Arrangement.Center,
     ) {
       val heading = row.heading
-      if (heading != null) {
+      if (icon != null) {
+        // Title with an optional description below it
+        if (heading != null) {
+          Text(
+            text = heading,
+            style = MaterialTheme.typography.bodyMedium,
+          )
+        }
+        if (row.value.isNotBlank()) {
+          Text(
+            modifier = Modifier.padding(top = 4.dp),
+            text = row.value,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.LabelsSecondary(),
+          )
+        }
+      } else {
+        // Optional label above the value
+        if (heading != null) {
+          Text(
+            text = heading,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.LabelsSecondary(),
+          )
+        }
         Text(
-          text = heading,
-          style = MaterialTheme.typography.bodySmall,
-          color = MaterialTheme.colorScheme.LabelsSecondary(),
+          modifier = Modifier.padding(top = 4.dp),
+          text = row.value,
+          style = MaterialTheme.typography.bodyMedium,
         )
       }
-      Text(
-        modifier = Modifier.padding(top = 4.dp),
-        text = row.value,
-        style = MaterialTheme.typography.bodyMedium,
-      )
     }
 
     Icon(
@@ -58,10 +92,27 @@ internal fun UiSchemaRowReference(
 
 @PreviewLightDark
 @Composable
+internal fun UiSchemaRowReferenceWithHeadingAndIconPreview() {
+  MgoTheme {
+    UiSchemaRowReference(
+      row =
+        UISchemaRow.Reference(
+          heading = "Definitief verslag CT abdomen + contrast IV",
+          value = "14 mrt 2025 · J. Jansen, radioloog",
+          referenceId = "1",
+          icon = "docs",
+        ),
+      onClick = {},
+    )
+  }
+}
+
+@PreviewLightDark
+@Composable
 internal fun UiSchemaRowReferenceWithHeadingPreview() {
   MgoTheme {
     UiSchemaRowReference(
-      row = UISchemaRow.Reference(heading = "Heading", value = "Value", referenceId = "1"),
+      row = UISchemaRow.Reference(heading = "Heading", value = "Value", referenceId = "1", icon = null),
       onClick = {},
     )
   }
@@ -72,7 +123,7 @@ internal fun UiSchemaRowReferenceWithHeadingPreview() {
 internal fun UiSchemaRowReferenceWithoutHeadingPreview() {
   MgoTheme {
     UiSchemaRowReference(
-      row = UISchemaRow.Reference(heading = null, value = "Value", referenceId = "1"),
+      row = UISchemaRow.Reference(heading = null, value = "Value", referenceId = "1", icon = null),
       onClick = {},
     )
   }

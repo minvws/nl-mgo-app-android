@@ -7,4 +7,6 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Same as BackgroundsPrimary in the app theme (Gray50), also used as splash screen background -->
+    <color name="app_background">#FFF5F5F5</color>
 </resources>

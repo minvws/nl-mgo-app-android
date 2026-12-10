@@ -24,23 +24,23 @@ import nl.rijksoverheid.mgo.data.healthCategories.models.HealthCategoryIcon
 @DrawableRes
 fun HealthCategoryIcon.getDrawable() =
   when (this) {
-    "health_cross" -> R.drawable.ic_health_cross
-    "allergy" -> R.drawable.ic_allergy
-    "emergency_home" -> R.drawable.ic_emergency_home
-    "syringe" -> R.drawable.ic_syringe
-    "nutrition" -> R.drawable.ic_nutrition
-    "psychology" -> R.drawable.ic_psychology
-    "vital_signs" -> R.drawable.ic_vital_signs
-    "labs" -> R.drawable.ic_labs
-    "medical_services" -> R.drawable.ic_medical_services
-    "pill" -> R.drawable.ic_pill
-    "calendar_today" -> R.drawable.ic_calendar_today
-    "folder" -> R.drawable.ic_folder
-    "patient_list" -> R.drawable.ic_patient_list
-    "health_and_safety" -> R.drawable.ic_health_and_safety
-    "medical_information" -> R.drawable.ic_medical_information
-    "group" -> R.drawable.ic_care_team
-    else -> R.drawable.ic_health_cross
+    "health_cross" -> R.drawable.ic_category_problems
+    "allergy" -> R.drawable.ic_category_allergies
+    "emergency_home" -> R.drawable.ic_category_alerts
+    "syringe" -> R.drawable.ic_category_vaccinations
+    "nutrition" -> R.drawable.ic_category_lifestyle
+    "psychology" -> R.drawable.ic_category_mental_wellbeing
+    "vital_signs" -> R.drawable.ic_category_measurements
+    "labs" -> R.drawable.ic_category_lab_results
+    "medical_services" -> R.drawable.ic_category_treatments
+    "pill" -> R.drawable.ic_category_medication
+    "calendar_today" -> R.drawable.ic_category_appointments
+    "folder" -> R.drawable.ic_category_documents
+    "patient_list" -> R.drawable.ic_category_plans
+    "health_and_safety" -> R.drawable.ic_category_medical_devices
+    "medical_information" -> R.drawable.ic_category_patient
+    "group" -> R.drawable.ic_category_care_team
+    else -> R.drawable.ic_category_problems
   }
 
 @Composable

@@ -20,8 +20,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import nl.rijksoverheid.mgo.component.error.ErrorBannerState
 import nl.rijksoverheid.mgo.component.error.GetErrorBanner
-import nl.rijksoverheid.mgo.component.organization.MgoOrganization
 import nl.rijksoverheid.mgo.component.pdfViewer.PdfViewerState
+import nl.rijksoverheid.mgo.data.healthCategories.PinnedHealthCategoriesRepository
 import nl.rijksoverheid.mgo.data.healthCategories.models.HealthCategoryGroup
 import nl.rijksoverheid.mgo.data.organization.OrganizationRepository
 import nl.rijksoverheid.mgo.feature.dashboard.healthCategory.pdf.CreatePdfHealthCategory
@@ -33,7 +33,6 @@ internal class HealthCategoryScreenViewModel
   @AssistedInject
   constructor(
     @Assisted("category") private val category: HealthCategoryGroup.HealthCategory,
-    @Assisted("filterOrganization") private val filterOrganization: MgoOrganization? = null,
     @Named("ioDispatcher") private val ioDispatcher: CoroutineDispatcher,
     private val organizationRepository: OrganizationRepository,
     private val getErrorBanner: GetErrorBanner,
@@ -41,13 +40,13 @@ internal class HealthCategoryScreenViewModel
     private val observeListItemsState: ObserveListItemsState,
     private val retryFailedRequests: RetryFailedRequests,
     private val onClearScreen: OnClearScreen,
+    private val pinnedRepository: PinnedHealthCategoriesRepository,
     getHealthCategoryScreenType: GetHealthCategoryScreenType,
   ) : ViewModel() {
     @AssistedFactory
     interface Factory {
       fun create(
         @Assisted("category") category: HealthCategoryGroup.HealthCategory,
-        @Assisted("filterOrganization") filterOrganization: MgoOrganization? = null,
       ): HealthCategoryScreenViewModel
     }
 
@@ -70,6 +69,13 @@ internal class HealthCategoryScreenViewModel
       viewModelScope.launch(ioDispatcher) {
         val organizations = getOrganizations()
 
+        // Observe pinned state
+        launch {
+          pinnedRepository.observe().collectLatest { pinned ->
+            _viewState.update { viewState -> viewState.copy(isPinned = pinned.contains(category.id)) }
+          }
+        }
+
         // Observe list items
         launch {
           observeListItemsState(type = type, category = category, organizations = organizations).collectLatest { listItemState ->
@@ -84,6 +90,18 @@ internal class HealthCategoryScreenViewModel
             _viewState.update { viewState -> viewState.copy(banner = banner) }
           }
         }
+      }
+    }
+
+    fun togglePinned() {
+      viewModelScope.launch(ioDispatcher) {
+        val pinned = pinnedRepository.observe().first().toMutableList()
+        if (pinned.contains(category.id)) {
+          pinned.remove(category.id)
+        } else {
+          pinned.add(category.id)
+        }
+        pinnedRepository.store(pinned)
       }
     }
 
@@ -114,14 +132,7 @@ internal class HealthCategoryScreenViewModel
     }
 
     @VisibleForTesting
-    suspend fun getOrganizations() =
-      if (filterOrganization ==
-        null
-      ) {
-        organizationRepository.getSaved(currentCoroutineContext()).first()
-      } else {
-        listOf(filterOrganization)
-      }
+    suspend fun getOrganizations() = organizationRepository.getSaved(currentCoroutineContext()).first()
 
     @VisibleForTesting
     fun clear() {

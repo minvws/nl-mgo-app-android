@@ -13,6 +13,7 @@ val fonts =
     Font(R.font.ro_regular, weight = FontWeight.Normal),
     Font(R.font.ro_bold, weight = FontWeight.Bold),
     Font(R.font.ro_italic, weight = FontWeight.Normal, style = FontStyle.Italic),
+    Font(R.font.ro_semibold, weight = FontWeight.SemiBold),
   )
 
 val MgoTypography =
@@ -58,6 +59,13 @@ val MgoTypography =
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 20.sp,
+      ),
+    labelSmall =
+      TextStyle(
+        fontFamily = fonts,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
       ),
   )
 

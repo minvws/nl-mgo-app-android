@@ -29,12 +29,12 @@ data class ZibAdministrationSchedule(
         val duration: MgoDecimal? = null,
         val boundsRange: MgoRange? = null,
         val period: MgoDecimal? = null,
-        val dayOfWeek: List<MgoCode>? = null,
+        val dayOfWeek: List<MgoCode_Of_string>? = null,
         val frequencyMax: MgoInteger? = null,
         val boundsPeriod: MgoPeriod? = null,
-        val durationUnit: MgoCode? = null,
-        val periodUnit: MgoCode? = null,
-        val `when`: List<MgoCode>? = null,
+        val durationUnit: MgoCode_Of_string? = null,
+        val periodUnit: MgoCode_Of_string? = null,
+        val `when`: List<MgoCode_Of_string>? = null,
         val frequency: MgoInteger? = null,
         val timeOfDay: List<MgoDateTime>? = null
     )

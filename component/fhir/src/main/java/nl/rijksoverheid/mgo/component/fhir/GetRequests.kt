@@ -21,6 +21,7 @@ class GetRequests
             getEndpointsForHealthCategory(category, organization)
           }
         }.flatten()
-        .distinctBy { endpoint -> endpoint.endpointPath to endpoint.resourceEndpoint }
-        .map { endpoint -> endpoint.toFhirRequest() }
+        .distinctBy { endpoint ->
+          Triple(endpoint.organization.id, endpoint.endpointPath, endpoint.resourceEndpoint)
+        }.map { endpoint -> endpoint.toFhirRequest() }
   }

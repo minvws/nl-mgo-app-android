@@ -1,6 +1,11 @@
 package nl.rijksoverheid.mgo.component.pdf
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import androidx.compose.ui.graphics.toArgb
 import com.itextpdf.io.font.constants.StandardFonts
 import com.itextpdf.io.image.ImageDataFactory
@@ -19,34 +24,38 @@ import com.itextpdf.layout.element.Cell
 import com.itextpdf.layout.element.Image
 import com.itextpdf.layout.element.Paragraph
 import com.itextpdf.layout.element.Table
+import com.itextpdf.layout.properties.InlineVerticalAlignment
+import com.itextpdf.layout.properties.InlineVerticalAlignmentType
+import com.itextpdf.layout.properties.Property
+import com.itextpdf.layout.properties.RenderingMode
 import com.itextpdf.layout.properties.TextAlignment
+import com.itextpdf.layout.properties.UnitValue
 import com.itextpdf.layout.properties.VerticalAlignment
 import dagger.hilt.android.qualifiers.ApplicationContext
 import nl.rijksoverheid.mgo.component.theme.Gray100
 import nl.rijksoverheid.mgo.component.theme.Gray500
 import nl.rijksoverheid.mgo.component.theme.Gray600
+import java.io.ByteArrayOutputStream
 import java.io.File
 import javax.inject.Inject
+import kotlin.math.roundToInt
+import android.graphics.Canvas as AndroidCanvas
 import nl.rijksoverheid.mgo.framework.copy.R as CopyR
 
 private object CreatePdfSettings {
   const val PAGE_SPACING: Float = 28f
-  const val TABLE_SPACING_MARGIN: Float = 12f
-  const val TABLE_SPACING_PADDING_VERTICAL_SMALL: Float = 4f
-  const val TABLE_SPACING_PADDING_VERTICAL_BIG: Float = 12f
   const val TABLE_SPACING_PADDING_HORIZONTAL: Float = 12f
 
-  const val HEADING_TEXT_SIZE: Float = 24f
-
-  const val SUBHEADING_TEXT_SIZE: Float = 10f
+  const val DOCUMENT_HEADING_TEXT_SIZE: Float = 24f
 
   const val TABLE_HEADING_TEXT_SIZE: Float = 16f
+  const val SUBHEADING_TEXT_SIZE: Float = 10f
 
-  const val SECTION_HEADING_FIRST_TEXT_SIZE: Float = 14f
-
-  const val SECTION_HEADING_TEXT_SIZE: Float = 12f
+  const val SECTION_HEADING_SIZE = 14f
 
   const val SECTION_TEXT_SIZE = 10f
+  const val LABEL_ICON_SIZE: Float = 11f
+  const val LABEL_ICON_SPACING: Float = 4f
 
   const val FOOTER_TEXT_SIZE = 10f
   val TABLE_CELL_COLOR = Gray100.toArgb().toDeviceRgb()
@@ -75,7 +84,8 @@ class CreatePdf
       )
 
       // Add heading at top of the pdf
-      document.addHeading(pdf.heading)
+      val headingCell = getHeadingCell(pdf.heading)
+      document.add(headingCell)
 
       // Add sub heading at the top right of the pdf
       addSubheading(text = pdf.subheading, page = pdfDoc.firstPage)
@@ -100,12 +110,14 @@ class CreatePdf
       return file
     }
 
-    private fun Document.addHeading(text: String) {
-      val headingParagraph =
-        Paragraph(text)
-          .setFont(PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD))
-          .setFontSize(CreatePdfSettings.HEADING_TEXT_SIZE)
-      add(headingParagraph)
+    private fun getHeadingCell(text: String): Cell {
+      val headingCell =
+        textCell(
+          paragraph = text(value = text, fontSize = CreatePdfSettings.DOCUMENT_HEADING_TEXT_SIZE, bold = true),
+          paddingTop = 16f,
+          paddingBottom = 16f,
+        )
+      return headingCell
     }
 
     private fun addSubheading(
@@ -128,13 +140,9 @@ class CreatePdf
     }
 
     private fun Document.addTables(tables: MgoPdf.Tables) {
-      if (tables.heading != null) {
-        val heading =
-          Paragraph(tables.heading)
-            .setFont(PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD))
-            .setFontSize(CreatePdfSettings.TABLE_HEADING_TEXT_SIZE)
-            .setPadding(0f)
-        add(heading)
+      val headingCell = tables.toHeadingCell()
+      if (headingCell != null) {
+        add(headingCell)
       }
 
       for (table in tables.tables) {
@@ -147,134 +155,188 @@ class CreatePdf
       val numColumns = 2
       val columnWidths = FloatArray(numColumns) { pageWidth / numColumns }
 
-      val table =
+      val rows =
         Table(columnWidths)
-          .setBorder(SolidBorder(CreatePdfSettings.TABLE_CELL_COLOR, 1f))
-          .setMargins(CreatePdfSettings.TABLE_SPACING_MARGIN, 0f, CreatePdfSettings.TABLE_SPACING_MARGIN, 0f)
-          .setKeepTogether(true)
+          .setWidth(UnitValue.createPercentValue(100f))
+          .setBorder(Border.NO_BORDER)
+          .setMargin(0f)
+          .setPadding(0f)
 
       mgoTable.sections.forEachIndexed { index, section ->
-        val headingSize = if (index == 0) CreatePdfSettings.SECTION_HEADING_FIRST_TEXT_SIZE else CreatePdfSettings.SECTION_HEADING_TEXT_SIZE
-        val headingPaddingTop =
-          when {
-            section.heading == null -> CreatePdfSettings.TABLE_SPACING_PADDING_VERTICAL_SMALL
-            index == 0 -> CreatePdfSettings.TABLE_SPACING_PADDING_VERTICAL_BIG
-            else -> 0f
-          }
-        val headingPaddingBottom =
-          when {
-            section.heading == null -> 0f
-            index == 0 -> 4f
-            else -> 0f
-          }
-        table.addTableSection(section = section, headingSize = headingSize, headingPaddingTop = headingPaddingTop, headingPaddingBottom = headingPaddingBottom)
+        rows.addTableSection(section = section, isLastSection = index == mgoTable.sections.lastIndex)
       }
+
+      val inset =
+        Cell()
+          .setBorder(Border.NO_BORDER)
+          .setPadding(CreatePdfSettings.TABLE_SPACING_PADDING_HORIZONTAL)
+          .add(rows)
+
+      val table =
+        Table(1)
+          .setBorder(SolidBorder(CreatePdfSettings.TABLE_CELL_COLOR, 1f))
+          .setMargins(0f, 0f, 16f, 0f)
+          .setPadding(0f)
+          .setKeepTogether(true)
+          .addCell(inset)
 
       add(table)
     }
 
     private fun Table.addTableSection(
       section: MgoPdf.Section,
-      headingSize: Float,
-      headingPaddingTop: Float,
-      headingPaddingBottom: Float,
+      isLastSection: Boolean,
     ) {
-      // Add heading
-      val heading =
-        Paragraph(section.heading ?: "")
-          .setFont(PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD))
-          .setFontSize(headingSize)
-
-      val headingCell =
-        Cell(1, 2)
-          .add(heading)
-          .setPaddings(
-            headingPaddingTop,
-            CreatePdfSettings.TABLE_SPACING_PADDING_HORIZONTAL,
-            headingPaddingBottom,
-            CreatePdfSettings.TABLE_SPACING_PADDING_HORIZONTAL,
-          ).setBorder(Border.NO_BORDER)
-      addCell(headingCell)
+      val headingCell = section.toSectionHeadingCell()
+      if (headingCell != null) {
+        addCell(headingCell)
+      }
 
       // Add rows
-      section.rows.forEachIndexed { index, row ->
-        val paddingBottom =
-          if (index == section.rows.lastIndex) {
-            if (section.heading == null) {
-              CreatePdfSettings.TABLE_SPACING_PADDING_VERTICAL_SMALL
-            } else {
-              CreatePdfSettings.TABLE_SPACING_PADDING_VERTICAL_BIG
-            }
-          } else {
-            0f
-          }
-
-        val innerTable =
-          if (row.labelIcon != null) {
-            Table(floatArrayOf(11f, 1f))
-          } else {
-            Table(1)
-          }.apply {
-            setBorder(Border.NO_BORDER)
-            setPadding(0f)
-          }
-
-        if (row.labelIcon != null) {
-          val labelImage =
-            Image(ImageDataFactory.create(row.labelIcon))
-              .setWidth(11f)
-              .setHeight(11f)
-
-          val imageCell =
-            Cell()
-              .add(labelImage)
-              .setBorder(Border.NO_BORDER)
-              .setPadding(0f)
-              .setVerticalAlignment(VerticalAlignment.MIDDLE)
-
-          innerTable.addCell(imageCell)
+      section.groups.forEachIndexed { groupIndex, group ->
+        val paddingTop = if (groupIndex == 0) 0f else 8f
+        val headingCell = group.toGroupHeadingCell(paddingTop)
+        if (headingCell != null) {
+          addCell(headingCell)
         }
 
-        val textParagraph =
-          Paragraph(row.label)
-            .setFontSize(CreatePdfSettings.SECTION_TEXT_SIZE)
-            .setFontColor(row.labelColor.toArgb().toDeviceRgb())
-
-        val textCell =
-          Cell()
-            .add(textParagraph)
-            .setBorder(Border.NO_BORDER)
-            .setPaddingLeft(if (row.labelIcon != null) 4f else 0f)
-            .setVerticalAlignment(VerticalAlignment.MIDDLE)
-
-        innerTable.addCell(textCell)
-
-        // Make cell full width if there is no content for the other cell
-        val columnSpan = if (row.content.isEmpty()) 2 else 1
-
-        val labelCell =
-          Cell(1, columnSpan)
-            .add(innerTable)
-            .setPaddingTop(2f)
-            .setPaddingBottom(paddingBottom)
-            .setPaddingLeft(CreatePdfSettings.TABLE_SPACING_PADDING_HORIZONTAL)
-            .setPaddingRight(CreatePdfSettings.TABLE_SPACING_PADDING_HORIZONTAL)
-            .setBorder(Border.NO_BORDER)
-            .setVerticalAlignment(VerticalAlignment.TOP)
-
-        addCell(labelCell)
-
-        if (row.content.isNotEmpty()) {
-          val contentHeading =
-            Paragraph(row.content.joinToString("\n"))
-              .setFontColor(row.contentColor.toArgb().toDeviceRgb())
-              .setFontSize(CreatePdfSettings.SECTION_TEXT_SIZE)
-              .setPaddings(2f, CreatePdfSettings.TABLE_SPACING_PADDING_HORIZONTAL, paddingBottom, CreatePdfSettings.TABLE_SPACING_PADDING_HORIZONTAL)
-          val contentCell = Cell().add(contentHeading).setPadding(0f).setBorder(Border.NO_BORDER)
-          addCell(contentCell)
+        group.rows.forEachIndexed { rowIndex, row ->
+          val isLastRow = isLastSection && groupIndex == section.groups.lastIndex && rowIndex == group.rows.lastIndex
+          val paddingBottom = if (isLastRow) 0f else 8f
+          val leftCell = row.toLabelCell(paddingBottom)
+          if (leftCell != null) {
+            addCell(leftCell)
+          }
+          val rightCell = row.toContentCell(paddingBottom)
+          if (rightCell != null) {
+            addCell(rightCell)
+          }
         }
       }
     }
+
+    private fun MgoPdf.Tables.toHeadingCell(): Cell? {
+      val heading = heading ?: return null
+      return textCell(
+        paragraph = text(heading, CreatePdfSettings.TABLE_HEADING_TEXT_SIZE, bold = true),
+        colspan = 2,
+        paddingTop = 8f,
+        paddingBottom = 8f,
+        keepWithNext = true,
+      )
+    }
+
+    private fun MgoPdf.Section.toSectionHeadingCell(): Cell? {
+      val heading = heading ?: return null
+      return textCell(
+        paragraph = text(heading, CreatePdfSettings.SECTION_HEADING_SIZE, bold = true),
+        colspan = 2,
+        paddingTop = 8f,
+        paddingBottom = 8f,
+      )
+    }
+
+    private fun MgoPdf.Groups.toGroupHeadingCell(paddingTop: Float): Cell? {
+      val heading = heading ?: return null
+      return textCell(
+        paragraph = text(heading, CreatePdfSettings.SECTION_TEXT_SIZE, bold = true),
+        colspan = 2,
+        paddingTop = paddingTop,
+        paddingBottom = 8f,
+      )
+    }
+
+    private fun MgoPdf.Row.toLabelCell(paddingBottom: Float): Cell? {
+      val label = label ?: return null
+      return textCell(
+        paragraph = text(label, CreatePdfSettings.SECTION_TEXT_SIZE, color = labelColor.toArgb().toDeviceRgb(), icon = labelIcon),
+        colspan = if (content.isEmpty()) 2 else 1,
+        paddingBottom = paddingBottom,
+      )
+    }
+
+    private fun MgoPdf.Row.toContentCell(paddingBottom: Float): Cell? {
+      if (content.isEmpty()) {
+        return null
+      }
+      return textCell(
+        paragraph = text(content.joinToString("\n"), CreatePdfSettings.SECTION_TEXT_SIZE, color = contentColor.toArgb().toDeviceRgb()),
+        paddingBottom = paddingBottom,
+      )
+    }
+
+    private fun text(
+      value: String?,
+      fontSize: Float,
+      color: DeviceRgb? = null,
+      bold: Boolean = false,
+      icon: ByteArray? = null,
+    ): Paragraph {
+      val paragraph =
+        Paragraph()
+          .setMargin(0f)
+          .setMultipliedLeading(1f)
+          .setFontSize(fontSize)
+      if (bold) {
+        paragraph.setFont(PdfFontFactory.createFont(StandardFonts.HELVETICA_BOLD))
+      }
+      if (color != null) {
+        paragraph.setFontColor(color)
+      }
+      if (icon != null) {
+        val capHeightCenter = PdfFontFactory.createFont(StandardFonts.HELVETICA).getAscent("H", fontSize) / 2f
+        val imageBytes = if (color != null) icon.tinted(color) else icon
+        val image =
+          Image(ImageDataFactory.create(imageBytes))
+            .setWidth(CreatePdfSettings.LABEL_ICON_SIZE)
+            .setHeight(CreatePdfSettings.LABEL_ICON_SIZE)
+            .setMarginRight(CreatePdfSettings.LABEL_ICON_SPACING)
+        image.setProperty(
+          Property.INLINE_VERTICAL_ALIGNMENT,
+          InlineVerticalAlignment(InlineVerticalAlignmentType.FIXED, capHeightCenter - CreatePdfSettings.LABEL_ICON_SIZE / 2f),
+        )
+        paragraph.setProperty(Property.RENDERING_MODE, RenderingMode.HTML_MODE)
+        paragraph.add(image)
+      }
+      if (value != null) {
+        paragraph.add(value)
+      }
+      return paragraph
+    }
+
+    private fun ByteArray.tinted(color: DeviceRgb): ByteArray {
+      val source = BitmapFactory.decodeByteArray(this, 0, size) ?: return this
+      val tinted = Bitmap.createBitmap(source.width, source.height, Bitmap.Config.ARGB_8888)
+      val rgb = color.colorValue
+      val tint =
+        android.graphics.Color.rgb(
+          (rgb[0] * 255).roundToInt(),
+          (rgb[1] * 255).roundToInt(),
+          (rgb[2] * 255).roundToInt(),
+        )
+      val paint = Paint().apply { colorFilter = PorterDuffColorFilter(tint, PorterDuff.Mode.SRC_IN) }
+      AndroidCanvas(tinted).drawBitmap(source, 0f, 0f, paint)
+      return ByteArrayOutputStream().use { stream ->
+        tinted.compress(Bitmap.CompressFormat.PNG, 100, stream)
+        stream.toByteArray()
+      }
+    }
+
+    private fun textCell(
+      paragraph: Paragraph,
+      colspan: Int = 1,
+      paddingTop: Float = 0f,
+      paddingBottom: Float = 0f,
+      keepWithNext: Boolean = false,
+    ): Cell =
+      Cell(1, colspan)
+        .setBorder(Border.NO_BORDER)
+        .setPadding(0f)
+        .setPaddingTop(paddingTop)
+        .setPaddingBottom(paddingBottom)
+        .setVerticalAlignment(VerticalAlignment.TOP)
+        .setKeepWithNext(keepWithNext)
+        .add(paragraph)
 
     private fun Canvas.addFooter() {
       val text = context.resources.getString(CopyR.string.export_pdf_footer)

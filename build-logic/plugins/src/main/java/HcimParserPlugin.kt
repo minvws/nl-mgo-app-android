@@ -172,6 +172,7 @@ class HcimParserPlugin : Plugin<Project> {
 
     // Generate kotlin classes based on the json schema
     CodeGenerator().apply {
+      basePackageName = "nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models"
       baseDirectoryName = File(project.rootDir, "data/hcimParser/src/main/java").path
       configure(File(project.rootDir, "build-logic/plugins/resources/json-schema-config.json"))
       generateAll(JSON.parseNonNull(jsonSchema.toString()), JSONPointer("/definitions"))

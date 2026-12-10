@@ -33,7 +33,9 @@ typealias MgoResourceReferenceId = String
 data class MgoResource(
   val organizationId: String,
   val organizationName: String,
+  val dataServiceId: String,
   val referenceId: MgoResourceReferenceId,
+  val relatedMgoResources: List<MgoResourceReferenceId>,
   val profile: String,
   val json: String,
   val decodedObject: Any?,
@@ -43,7 +45,9 @@ val TEST_MGO_RESOURCE =
   MgoResource(
     organizationId = "",
     organizationName = "",
+    dataServiceId = "",
     referenceId = "1",
+    relatedMgoResources = listOf(),
     profile = "",
     json = "",
     decodedObject = null,
@@ -53,6 +57,7 @@ inline fun <reified O : Any> createMgoResource(
   organizationId: String,
   profile: String,
   decodedObject: O,
+  dataServiceId: String = "",
 ): MgoResource {
   val json =
     Json {
@@ -62,7 +67,9 @@ inline fun <reified O : Any> createMgoResource(
   return MgoResource(
     organizationId = organizationId,
     organizationName = "",
+    dataServiceId = dataServiceId,
     referenceId = "1",
+    relatedMgoResources = listOf(),
     profile = profile,
     json = json.encodeToString(decodedObject),
     decodedObject = decodedObject,
@@ -102,8 +109,13 @@ fun TEST_R4BBS_DOCUMENT_REFERENCE(
     id = id,
     referenceId = "1",
     resourceType = "1",
-    context = R4BbsDocumentReference.Context(),
+    context =
+      R4BbsDocumentReference.Context(
+        event = R4BbsDocumentReference.Event(),
+        related = R4BbsDocumentReference.Related(R4BbsDocumentReference.AccessionNumber()),
+      ),
     date = dateString?.let { MgoDateTime(value = it) },
+    author = R4BbsDocumentReference.Author(),
   )
 }
 

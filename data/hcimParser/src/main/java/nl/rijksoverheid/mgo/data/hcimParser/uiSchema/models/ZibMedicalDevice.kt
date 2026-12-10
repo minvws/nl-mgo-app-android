@@ -23,10 +23,10 @@ data class ZibMedicalDevice(
     val healthCareProvider: ExtensionValue_Of_MgoReference? = null,
     val referenceId: String,
     val healthProfessional: ExtensionValue_Of_MgoReference? = null,
-    val bodySite: BodySite,
+    val bodySite: BodySite? = null,
     val whenUsed: MgoPeriod? = null,
-    val indicationProblem: List<IndicationProblem>? = null,
     val fhirVersion: String = "R3",
+    val indicationProblem: List<IndicationProblem>? = null,
     val id: String? = null,
     val device: MgoReference? = null,
     val resourceType: String
@@ -39,10 +39,17 @@ data class ZibMedicalDevice(
 
     @Serializable
     data class BodySite(
-        val coding: List<MgoCoding>? = null,
-        val text: MgoString? = null,
-        val laterality: ExtensionValue_Of_MgoCodeableConcept? = null
-    )
+        val coding: List<MgoCodingProps>,
+        val _type: String,
+        val text: String? = null,
+        val laterality: List<ExtensionValue_Of_MgoCodeableConcept>
+    ) {
+
+        init {
+            require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
+        }
+
+    }
 
     @Serializable
     data class IndicationProblem(
@@ -53,15 +60,16 @@ data class ZibMedicalDevice(
     ) {
 
         init {
-            require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
+            require(_type == cg_str3) { "_type not constant value $cg_str3 - $_type" }
         }
 
     }
 
     companion object {
         private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDevice"
-        private const val cg_str1 = "reference"
+        private const val cg_str1 = "codeableConcept"
         private const val cg_str2 = "R3"
+        private const val cg_str3 = "reference"
     }
 
 }

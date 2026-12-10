@@ -3,12 +3,14 @@ package nl.rijksoverheid.mgo.feature.digid
 import android.content.Intent
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -23,32 +25,38 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.core.util.Consumer
 import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieConstants
+import com.airbnb.lottie.compose.animateLottieCompositionAsState
+import com.airbnb.lottie.compose.rememberLottieComposition
 import kotlinx.coroutines.flow.collectLatest
 import nl.rijksoverheid.mgo.component.mgo.MgoAlertDialog
 import nl.rijksoverheid.mgo.component.mgo.MgoAutoScrollColumn
 import nl.rijksoverheid.mgo.component.mgo.MgoBottomButton
 import nl.rijksoverheid.mgo.component.mgo.MgoBottomButtons
+import nl.rijksoverheid.mgo.component.mgo.MgoButtonTheme
 import nl.rijksoverheid.mgo.component.mgo.MgoLargeTopAppBar
 import nl.rijksoverheid.mgo.component.mgo.getMgoAppBarScrollBehaviour
 import nl.rijksoverheid.mgo.component.theme.ActionsGhostText
-import nl.rijksoverheid.mgo.component.theme.DefaultPreviews
+import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.framework.util.launchBrowser
-import timber.log.Timber
 import nl.rijksoverheid.mgo.component.mgo.R as ComponentR
+import nl.rijksoverheid.mgo.component.mgo.R as MgoR
 import nl.rijksoverheid.mgo.framework.copy.R as CopyR
 
 @Composable
 fun DigidLoginScreen(
-  fromOnboarding: Boolean,
   onNavigateBack: (() -> Unit)?,
   onFinishedLogin: () -> Unit,
 ) {
@@ -75,7 +83,7 @@ fun DigidLoginScreen(
   DisposableEffect(Unit) {
     val listener =
       Consumer<Intent> { intent ->
-        viewModel.handleDeeplink(intent.dataString)
+        viewModel.handleCallback(intent.dataString)
       }
     activity.addOnNewIntentListener(listener)
     onDispose { activity.removeOnNewIntentListener(listener) }
@@ -101,7 +109,6 @@ fun DigidLoginScreen(
 
   DigidLoginScreenContent(
     viewState = viewState,
-    fromOnboarding = fromOnboarding,
     onNavigateBack = onNavigateBack,
     onLoginClicked = {
       viewModel.login()
@@ -112,7 +119,6 @@ fun DigidLoginScreen(
 @Composable
 private fun DigidLoginScreenContent(
   viewState: DigidLoginScreenViewState,
-  fromOnboarding: Boolean,
   onNavigateBack: (() -> Unit)?,
   onLoginClicked: () -> Unit,
 ) {
@@ -140,19 +146,31 @@ private fun DigidLoginScreenContent(
             modifier = Modifier.padding(horizontal = 16.dp),
             text = stringResource(id = CopyR.string.login_subheading),
             style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.LabelsSecondary(),
           )
 
           Spacer(modifier = Modifier.weight(1f))
 
-          Timber.v("From onboarding: " + fromOnboarding)
-          val image = if (fromOnboarding) R.drawable.illustration_passport else R.drawable.illustration_phone
-          Image(
-            modifier = Modifier.fillMaxWidth().padding(top = 16.dp).then(if (fromOnboarding) Modifier.padding(start = 32.dp) else Modifier),
-            contentScale = ContentScale.Crop,
-            painter = painterResource(id = image),
-            contentDescription = null,
-            alignment = Alignment.BottomCenter,
-          )
+          Box(modifier = Modifier.fillMaxSize().padding(top = 16.dp), contentAlignment = Alignment.Center) {
+            val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(MgoR.raw.illustration_login))
+            val progress by animateLottieCompositionAsState(
+              composition = composition,
+              iterations = LottieConstants.IterateForever,
+            )
+            if (composition != null && !LocalInspectionMode.current) {
+              LottieAnimation(
+                composition = composition,
+                progress = { progress },
+                modifier = Modifier.width(400.dp),
+              )
+            } else {
+              Image(
+                modifier = Modifier.width(400.dp),
+                painter = painterResource(id = MgoR.drawable.illustration_login),
+                contentDescription = null,
+              )
+            }
+          }
         }
 
         MgoBottomButtons(
@@ -162,6 +180,9 @@ private fun DigidLoginScreenContent(
               onClick = onLoginClicked,
               isLoading = viewState.loading,
               icon = ComponentR.drawable.ic_digid,
+              // The DigiD logo has its own colors
+              tintIcon = false,
+              theme = MgoButtonTheme.SOLID,
             ),
           isElevated = scrollState.canScrollForward,
         )
@@ -170,26 +191,12 @@ private fun DigidLoginScreenContent(
   )
 }
 
-@DefaultPreviews
-@Composable
-internal fun DigidLoginScreenFromOnboardingPreview() {
-  MgoTheme {
-    DigidLoginScreenContent(
-      viewState = DigidLoginScreenViewState(false),
-      fromOnboarding = true,
-      onLoginClicked = {},
-      onNavigateBack = {},
-    )
-  }
-}
-
-@DefaultPreviews
+@PreviewLightDark
 @Composable
 internal fun DigidLoginScreenPreview() {
   MgoTheme {
     DigidLoginScreenContent(
       viewState = DigidLoginScreenViewState(false),
-      fromOnboarding = false,
       onLoginClicked = {},
       onNavigateBack = {},
     )

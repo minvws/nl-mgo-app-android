@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS organization_permissions (
+    organizationId TEXT PRIMARY KEY,
+    permission INTEGER NOT NULL
+);

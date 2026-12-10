@@ -19,8 +19,8 @@ data class ZibPayer(
     val period: MgoPeriod? = null,
     val payor: List<Payor>? = null,
     val beneficiary: MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-Payer",
     val fhirVersion: String = "R3",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-Payer",
     val subscriberId: MgoString? = null,
     val id: String? = null,
     val type: MgoCodeableConcept? = null,
@@ -29,14 +29,14 @@ data class ZibPayer(
 ) {
 
     init {
-        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
-        require(fhirVersion == cg_str2) { "fhirVersion not constant value $cg_str2 - $fhirVersion" }
+        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(profile == cg_str2) { "profile not constant value $cg_str2 - $profile" }
     }
 
     @Serializable
     data class Payor(
         val reference: String? = null,
-        val bankInformation: List<ExtensionValue_Of_structure_0_3418664007918817>,
+        val bankInformation: List<ZibPayer_payor_bankInformation>,
         val display: String? = null,
         val _type: String? = null
     ) {
@@ -50,8 +50,8 @@ data class ZibPayer(
 
     companion object {
         private const val cg_str0 = "reference"
-        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-Payer"
-        private const val cg_str2 = "R3"
+        private const val cg_str1 = "R3"
+        private const val cg_str2 = "http://nictiz.nl/fhir/StructureDefinition/zib-Payer"
     }
 
 }

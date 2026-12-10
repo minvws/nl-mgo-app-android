@@ -1,9 +1,11 @@
 package nl.rijksoverheid.mgo.data.fhir
 
+import nl.rijksoverheid.mgo.data.interoplab.InteroplabAccessToken
 import nl.rijksoverheid.mgo.framework.storage.bytearray.MemoryMgoByteArrayStorage
+import nl.rijksoverheid.mgo.framework.storage.keyvalue.MemoryMgoKeyValueStorage
+import nl.rijksoverheid.mgo.framework.test.TEST_OKHTTP_CLIENT
 import nl.rijksoverheid.mgo.framework.test.readResourceFile
 import nl.rijksoverheid.mgo.framework.test.rules.TestServerRule
-import okhttp3.OkHttpClient
 import org.junit.rules.ExternalResource
 import java.time.Clock
 import java.time.Instant
@@ -22,10 +24,11 @@ class FhirRepositoryRule(
 
     repository =
       DefaultFhirRepository(
-        okHttpClient = OkHttpClient(),
+        okHttpClient = TEST_OKHTTP_CLIENT,
         mgoByteArrayStorage = byteArrayStorage,
         dvaApiBaseUrl = testServerRule.testServer.url(),
         clock = Clock.fixed(Instant.parse("2000-01-01T10:01:00.00Z"), ZoneOffset.UTC),
+        interoplabAccessToken = InteroplabAccessToken(MemoryMgoKeyValueStorage()),
       )
   }
 

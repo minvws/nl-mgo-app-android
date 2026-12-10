@@ -84,6 +84,18 @@ sealed class SnapshotDevices(
   )
 
   /**
+   * Creates snapshots of:
+   * - Portrait tablet in light mode.
+   * - Landscape tablet in light mode.
+   */
+  data object Tablet : SnapshotDevices(
+    listOf(
+      SnapshotDevice.TABLET_PORTRAIT_LIGHT,
+      SnapshotDevice.TABLET_LANDSCAPE_LIGHT,
+    ),
+  )
+
+  /**
    * Creates snapshots of a portrait phone in light and dark mode.
    */
   data object PhoneLightDarkPortrait : SnapshotDevices(listOf(SnapshotDevice.PHONE_PORTRAIT_LIGHT, SnapshotDevice.PHONE_PORTRAIT_DARK))
@@ -191,6 +203,7 @@ class SnapshotTestRule(
           screenWidth = screenSize.width,
           screenHeight = screenSize.height,
           nightMode = nightMode,
+          orientation = orientation,
         ),
     )
   }

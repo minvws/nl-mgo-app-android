@@ -2,12 +2,16 @@ package nl.rijksoverheid.mgo.feature.onboarding.proposition
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,9 +29,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import nl.rijksoverheid.mgo.component.mgo.MgoBottomButton
 import nl.rijksoverheid.mgo.component.mgo.MgoBottomButtons
+import nl.rijksoverheid.mgo.component.mgo.MgoButtonTheme
 import nl.rijksoverheid.mgo.component.mgo.MgoLargeTopAppBar
 import nl.rijksoverheid.mgo.component.mgo.getMgoAppBarScrollBehaviour
-import nl.rijksoverheid.mgo.component.theme.CategoriesRijkslint
+import nl.rijksoverheid.mgo.component.theme.ActionsTonalBackground
+import nl.rijksoverheid.mgo.component.theme.ActionsTonalText
 import nl.rijksoverheid.mgo.component.theme.DefaultPreviews
 import nl.rijksoverheid.mgo.component.theme.LabelsPrimary
 import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
@@ -42,12 +48,9 @@ fun PropositionOverviewScreen(
 ) {
   val viewModel: PropositionScreenViewModel = hiltViewModel()
   PropositionOverviewScreenContent(
-    url = viewModel.getPrivacyUrl(),
+    url = viewModel.url,
     onNavigateBack = onNavigateBack,
-    onClickNext = {
-      viewModel.setHasSeenOnboarding()
-      onOnboardingFinished()
-    },
+    onClickNext = onOnboardingFinished,
   )
 }
 
@@ -83,6 +86,7 @@ internal fun PropositionOverviewScreenContent(
           Text(
             text = stringResource(CopyR.string.proposition_subheading),
             style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.LabelsSecondary(),
           )
           ListItem(
             modifier = Modifier.padding(top = 16.dp),
@@ -115,11 +119,13 @@ internal fun PropositionOverviewScreenContent(
             MgoBottomButton(
               text = stringResource(id = CopyR.string.common_next),
               onClick = onClickNext,
+              theme = MgoButtonTheme.SOLID,
             ),
           secondaryButton =
             MgoBottomButton(
               text = stringResource(id = CopyR.string.proposition_open_privacy_button),
               onClick = { context.launchBrowser(url) },
+              theme = MgoButtonTheme.GHOST,
             ),
           isElevated = scrollState.canScrollForward,
         )
@@ -136,7 +142,22 @@ private fun ListItem(
   modifier: Modifier = Modifier,
 ) {
   Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-    Icon(painter = painterResource(id = icon), contentDescription = null, tint = MaterialTheme.colorScheme.CategoriesRijkslint())
+    Box(
+      modifier =
+        Modifier
+          .size(48.dp)
+          .background(
+            color = MaterialTheme.colorScheme.ActionsTonalBackground(),
+            shape = RoundedCornerShape(16.dp),
+          ),
+      contentAlignment = Alignment.Center,
+    ) {
+      Icon(
+        painter = painterResource(id = icon),
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.ActionsTonalText(),
+      )
+    }
     Column(modifier = modifier.padding(horizontal = 16.dp)) {
       Text(
         text = stringResource(heading),

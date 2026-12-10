@@ -7,7 +7,8 @@
                 "id": "problems",
                 "icon": "health_cross",
                 "heading": "hc_problems.heading",
-                "subheading": "hc_problems.subheading",
+                "description": "hc_problems.description",
+                "short_description": "hc_problems.short_description",
                 "subcategories": [
                     {
                         "id": "medical_complaints",
@@ -22,7 +23,8 @@
                 "id": "allergies",
                 "icon": "allergy",
                 "heading": "hc_allergies.heading",
-                "subheading": "hc_allergies.subheading",
+                "description": "hc_allergies.description",
+                "short_description": "hc_allergies.short_description",
                 "subcategories": [
                     {
                         "id": "allergies_intolerances",
@@ -37,7 +39,8 @@
                 "id": "alerts",
                 "icon": "emergency_home",
                 "heading": "hc_alerts.heading",
-                "subheading": "hc_alerts.subheading",
+                "description": "hc_alerts.description",
+                "short_description": "hc_alerts.short_description",
                 "subcategories": [
                     {
                         "id": "warnings",
@@ -52,7 +55,8 @@
                 "id": "vaccinations",
                 "icon": "syringe",
                 "heading": "hc_vaccinations.heading",
-                "subheading": "hc_vaccinations.subheading",
+                "description": "hc_vaccinations.description",
+                "short_description": "hc_vaccinations.short_description",
                 "subcategories": [
                     {
                         "id": "vaccinations",
@@ -75,7 +79,8 @@
                 "id": "mental_wellbeing",
                 "icon": "psychology",
                 "heading": "hc_mental.heading",
-                "subheading": "hc_mental.subheading",
+                "description": "hc_mental.description",
+                "short_description": "hc_mental.short_description",
                 "subcategories": [
                     {
                         "id": "mental_wellbeing_status",
@@ -90,7 +95,8 @@
                 "id": "lifestyle",
                 "icon": "nutrition",
                 "heading": "hc_lifestyle.heading",
-                "subheading": "hc_lifestyle.subheading",
+                "description": "hc_lifestyle.description",
+                "short_description": "hc_lifestyle.short_description",
                 "subcategories": [
                     {
                         "id": "living_conditions",
@@ -153,7 +159,8 @@
                 "id": "treatments",
                 "icon": "medical_services",
                 "heading": "hc_treatments.heading",
-                "subheading": "hc_treatments.subheading",
+                "description": "hc_treatments.description",
+                "short_description": "hc_treatments.short_description",
                 "subcategories": [
                     {
                         "id": "treatment_procedures",
@@ -176,7 +183,8 @@
                 "id": "plans",
                 "icon": "patient_list",
                 "heading": "hc_plans.heading",
-                "subheading": "hc_plans.subheading",
+                "description": "hc_plans.description",
+                "short_description": "hc_plans.short_description",
                 "subcategories": [
                     {
                         "id": "treatment_preferences",
@@ -205,7 +213,8 @@
                 "id": "medication",
                 "icon": "pill",
                 "heading": "hc_medication.heading",
-                "subheading": "hc_medication.subheading",
+                "description": "hc_medication.description",
+                "short_description": "hc_medication.short_description",
                 "subcategories": [
                     {
                         "id": "current_medication",
@@ -234,7 +243,8 @@
                 "id": "appointments",
                 "icon": "calendar_today",
                 "heading": "hc_appointments.heading",
-                "subheading": "hc_appointments.subheading",
+                "description": "hc_appointments.description",
+                "short_description": "hc_appointments.short_description",
                 "subcategories": [
                     {
                         "id": "care_appointments",
@@ -258,7 +268,8 @@
                 "id": "documents",
                 "icon": "folder",
                 "heading": "hc_documents.heading",
-                "subheading": "hc_documents.subheading",
+                "description": "hc_documents.description",
+                "short_description": "hc_documents.short_description",
                 "subcategories": [
                     {
                         "id": "documents",
@@ -274,7 +285,8 @@
                 "id": "medical_devices",
                 "icon": "health_and_safety",
                 "heading": "hc_devices.heading",
-                "subheading": "hc_devices.subheading",
+                "description": "hc_devices.description",
+                "short_description": "hc_devices.short_description",
                 "subcategories": [
                     {
                         "id": "medical_aids",
@@ -297,7 +309,8 @@
                 "id": "measurements",
                 "icon": "vital_signs",
                 "heading": "hc_measurements.heading",
-                "subheading": "hc_measurements.subheading",
+                "description": "hc_measurements.description",
+                "short_description": "hc_measurements.short_description",
                 "subcategories": [
                     {
                         "id": "blood_pressure",
@@ -340,7 +353,8 @@
                 "id": "lab_results",
                 "icon": "labs",
                 "heading": "hc_lab_results.heading",
-                "subheading": "hc_lab_results.subheading",
+                "description": "hc_lab_results.description",
+                "short_description": "hc_lab_results.short_description",
                 "subcategories": [
                     {
                         "id": "laboratory_test_results",
@@ -382,7 +396,8 @@
                 "id": "patient",
                 "icon": "medical_information",
                 "heading": "hc_patient.heading",
-                "subheading": "hc_patient.subheading",
+                "description": "hc_patient.description",
+                "short_description": "hc_patient.short_description",
                 "subcategories": [
                     {
                         "id": "personal_details",
@@ -414,7 +429,8 @@
                 "id": "care_team",
                 "icon": "group",
                 "heading": "hc_care_team.heading",
-                "subheading": "hc_care_team.subheading",
+                "description": "hc_care_team.description",
+                "short_description": "hc_care_team.short_description",
                 "subcategories": [
                     {
                         "id": "care_providers",

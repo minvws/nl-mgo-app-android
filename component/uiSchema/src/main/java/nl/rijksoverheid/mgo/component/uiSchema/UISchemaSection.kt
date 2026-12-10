@@ -1,6 +1,12 @@
 package nl.rijksoverheid.mgo.component.uiSchema
 
-data class UISchemaSection(
-  val heading: String?,
-  val rows: List<UISchemaRow>,
-)
+sealed class UISchemaSection {
+  data class UISchemaSectionCard(
+    val heading: String?,
+    val rows: List<UISchemaRows>,
+  ) : UISchemaSection()
+
+  data class UISchemaDicomViewer(
+    val url: String,
+  ) : UISchemaSection()
+}

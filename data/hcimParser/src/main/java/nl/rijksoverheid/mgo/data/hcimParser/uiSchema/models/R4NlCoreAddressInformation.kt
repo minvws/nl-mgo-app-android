@@ -18,11 +18,11 @@ data class R4NlCoreAddressInformation(
     val country: Country,
     val _profile: String = "http://nictiz.nl/fhir/StructureDefinition/nl-core-AddressInformation",
     val city: MgoString? = null,
-    val use: MgoCode? = null,
     val line: List<Line>? = null,
+    val use: MgoCode_Of_string? = null,
     val district: MgoString? = null,
     val postalCode: MgoString? = null,
-    val type: MgoCode? = null
+    val type: MgoCode_Of_string? = null
 ) {
 
     init {
@@ -40,9 +40,9 @@ data class R4NlCoreAddressInformation(
         val streetName: MgoString? = null,
         val houseNumberLetter: MgoString? = null,
         val countryCode: MgoString? = null,
+        val houseNumberIndication: MgoString? = null,
         val houseNumber: MgoString? = null,
-        val houseNumberAddition: MgoString? = null,
-        val houseNumberIndiciation: MgoString? = null
+        val houseNumberAddition: MgoString? = null
     )
 
     companion object {

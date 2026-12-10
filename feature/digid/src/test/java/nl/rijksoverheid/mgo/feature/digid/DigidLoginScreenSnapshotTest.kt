@@ -9,13 +9,6 @@ internal class DigidLoginScreenSnapshotTest {
   val snapshotTestRule = SnapshotTestRule()
 
   @Test
-  fun fromOnboarding() {
-    snapshotTestRule.snapshots {
-      DigidLoginScreenFromOnboardingPreview()
-    }
-  }
-
-  @Test
   fun default() {
     snapshotTestRule.snapshots {
       DigidLoginScreenPreview()

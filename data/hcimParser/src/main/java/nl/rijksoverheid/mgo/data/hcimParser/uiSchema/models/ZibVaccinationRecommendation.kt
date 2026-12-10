@@ -17,8 +17,8 @@ import kotlinx.serialization.Serializable
 data class ZibVaccinationRecommendation(
     val identifier: List<MgoIdentifier>? = null,
     val subject: MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-VaccinationRecommendation",
     val fhirVersion: String = "R3",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-VaccinationRecommendation",
     val orderStatus: ExtensionValue_Of_MgoCodeableConcept? = null,
     val recommendation: List<Recommendation>? = null,
     val id: String? = null,
@@ -27,21 +27,21 @@ data class ZibVaccinationRecommendation(
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
     data class Recommendation(
         val date: MgoDateTime? = null,
         val supportingImmunization: List<MgoReference>? = null,
-        val vaccineCode: MgoCodeableConcept? = null,
-        val dateCriterion: List<MgoDateTime>? = null
+        val dateCriterion: List<MgoDateTime>? = null,
+        val vaccineCode: MgoCodeableConcept? = null
     )
 
     companion object {
-        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-VaccinationRecommendation"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-VaccinationRecommendation"
     }
 
 }

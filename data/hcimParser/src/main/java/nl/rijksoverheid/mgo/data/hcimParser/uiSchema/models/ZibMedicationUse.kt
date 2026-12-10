@@ -16,9 +16,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ZibMedicationUse(
     val prescriber: ExtensionValue_Of_MgoReference? = null,
+    val dosage: List<Dosage>? = null,
     val identifier: List<MgoIdentifier>? = null,
     val note: List<MgoAnnotation>? = null,
-    val dosage: List<Dosage>? = null,
     val medicationTreatment: ExtensionValue_Of_MgoIdentifier? = null,
     val effectivePeriod: EffectivePeriod,
     val author: ExtensionValue_Of_MgoReference? = null,
@@ -29,14 +29,14 @@ data class ZibMedicationUse(
     val repeatPeriodCyclicalSchedule: ExtensionValue_Of_MgoDuration? = null,
     val asAgreedIndicator: ExtensionValue_Of_MgoBoolean? = null,
     val informationSource: MgoReference? = null,
-    val taken: MgoCode_Of_y_n_unk_na? = null,
     val fhirVersion: String = "R3",
-    val reasonCode: List<MgoCodeableConcept>? = null,
+    val taken: MgoCode_Of_string? = null,
     val id: String? = null,
+    val reasonCode: List<MgoCodeableConcept>? = null,
     val dateAsserted: MgoDateTime? = null,
     val reasonForChangeOrDiscontinuationOfUse: ExtensionValue_Of_MgoCodeableConcept? = null,
-    val status: MgoCode_Of_entered_in_error_on_hold_completed_stopped_active_intended? = null,
-    val resourceType: String
+    val resourceType: String,
+    val status: MgoCode_Of_string? = null
 ) {
 
     init {
@@ -49,12 +49,12 @@ data class ZibMedicationUse(
         val additionalInstruction: List<MgoCodeableConcept>? = null,
         val rateRatio: MgoRatio? = null,
         val doseQuantity: MgoQuantityProps? = null,
-        val timing: ZibAdministrationSchedule,
         val rateQuantity: MgoQuantityProps? = null,
+        val timing: ZibAdministrationSchedule,
         val sequence: MgoInteger? = null,
         val route: MgoCodeableConcept? = null,
-        val rateRange: MgoRange? = null,
         val _profile: String,
+        val rateRange: MgoRange? = null,
         val doseRange: MgoRange? = null,
         val maxDosePerPeriod: MgoRatio? = null,
         val text: MgoString? = null,
@@ -70,8 +70,8 @@ data class ZibMedicationUse(
     @Serializable
     data class EffectivePeriod(
         val duration: ExtensionValue_Of_MgoDuration? = null,
-        val start: String? = null,
         val _type: String,
+        val start: String? = null,
         val end: String? = null
     ) {
 

@@ -1,5 +1,6 @@
 package nl.rijksoverheid.mgo.framework.test.rules
 
+import nl.rijksoverheid.mgo.framework.test.ForceOkHttpJvmPlatform
 import nl.rijksoverheid.mgo.framework.test.TestServer
 import org.junit.rules.ExternalResource
 
@@ -10,6 +11,7 @@ class TestServerRule : ExternalResource() {
   val testServer: TestServer = TestServer()
 
   public override fun before() {
+    ForceOkHttpJvmPlatform.install()
     testServer.start()
   }
 

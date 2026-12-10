@@ -13,6 +13,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import nl.rijksoverheid.mgo.component.theme.ActionsGhostText
 import nl.rijksoverheid.mgo.component.theme.BackgroundsSecondary
+import nl.rijksoverheid.mgo.component.theme.LabelsPrimary
+import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.component.theme.StatesCritical
 
@@ -43,7 +45,8 @@ fun MgoAlertDialog(
       ) {
         Text(
           text = positiveButtonText,
-          fontWeight = FontWeight.Bold,
+          style = MaterialTheme.typography.bodyMedium,
+          fontWeight = FontWeight.SemiBold,
         )
       }
     },
@@ -59,16 +62,21 @@ fun MgoAlertDialog(
         ) {
           Text(
             text = negativeButtonText,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
           )
         }
       }
     },
     title = {
-      Text(heading, style = MaterialTheme.typography.headlineSmall)
+      Text(heading, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.LabelsPrimary())
     },
     text = {
-      Text(subHeading, style = MaterialTheme.typography.bodyMedium)
+      Text(
+        text = subHeading,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.LabelsSecondary(),
+      )
     },
     containerColor = MaterialTheme.colorScheme.BackgroundsSecondary(),
   )

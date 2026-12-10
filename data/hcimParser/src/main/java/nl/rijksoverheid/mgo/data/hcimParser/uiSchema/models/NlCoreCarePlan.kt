@@ -20,16 +20,17 @@ data class NlCoreCarePlan(
     val goal: List<MgoReference>? = null,
     val activity: List<Activity>? = null,
     val subject: MgoReference? = null,
-    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-careplan",
     val fhirVersion: String = "R3",
+    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-careplan",
+    val context: MgoReference? = null,
     val id: String? = null,
     val referenceId: String,
     val resourceType: String
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
@@ -53,13 +54,13 @@ data class NlCoreCarePlan(
         val performer: List<MgoReference>? = null,
         val scheduledTiming: MgoTiming? = null,
         val medicalDevice: List<ExtensionValue_Of_MgoReference>,
-        val reasonReference: List<MgoReference>? = null,
-        val description: MgoString? = null
+        val description: MgoString? = null,
+        val reasonReference: List<MgoReference>? = null
     )
 
     companion object {
-        private const val cg_str0 = "http://fhir.nl/fhir/StructureDefinition/nl-core-careplan"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://fhir.nl/fhir/StructureDefinition/nl-core-careplan"
     }
 
 }

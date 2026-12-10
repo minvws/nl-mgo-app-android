@@ -23,9 +23,9 @@ data class MgoAttachment(
     val language: String? = null,
     val title: String? = null,
     val contentType: String? = null,
-    val url: String? = null,
+    val creation: String? = null,
     val hash: String? = null,
-    val creation: String? = null
+    val url: String? = null
 ) {
 
     init {

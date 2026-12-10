@@ -2,24 +2,16 @@ package nl.rijksoverheid.mgo.data.hcimParser
 
 import kotlinx.coroutines.test.runTest
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.UiSchemaParser
-import nl.rijksoverheid.mgo.framework.javascript.ExecuteJavascript
-import nl.rijksoverheid.mgo.framework.javascript.JvmJavascriptEngineRepository
+import nl.rijksoverheid.mgo.framework.javascript.ExecuteJavascriptRule
 import nl.rijksoverheid.mgo.framework.test.readResourceFile
 import org.junit.Assert.assertEquals
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 class UiSchemaParserTest {
-  private val javascriptEngineRepository = JvmJavascriptEngineRepository()
-  private val executeJavascript = ExecuteJavascript(javascriptEngineRepository)
-  private val uiSchemaParser = UiSchemaParser(executeJavascript)
-
-  @Before
-  fun before() =
-    runTest {
-      javascriptEngineRepository.create()
-      javascriptEngineRepository.load("mgo-hcim-api.iife.js")
-    }
+  @get:Rule
+  val executeJavascriptRule = ExecuteJavascriptRule(listOf("mgo-hcim-api.iife.js"))
+  private val uiSchemaParser = UiSchemaParser(executeJavascriptRule.get())
 
   @Test
   fun testGetCardDetails() =
@@ -31,7 +23,7 @@ class UiSchemaParserTest {
       val cardDetails = uiSchemaParser.getCardDetail(mgoResourceJson = mgoResource, organizationName = "Test Organization")
 
       // Then: Ui schema is returned
-      assertEquals("db0e91bf-a767-489c-9bca-36dcfbc10241", cardDetails.title)
+      assertEquals("Niet reanimeren verklaring", cardDetails.title)
     }
 
   @Test
@@ -41,10 +33,10 @@ class UiSchemaParserTest {
       val mgoResource = readResourceFile("mgoResource-Consent.json")
 
       // When: Calling the parser
-      val healthUiSchema = uiSchemaParser.getSummary(mgoResourceJson = mgoResource, organizationName = "Test Organization")
+      val healthUiSchema = uiSchemaParser.getSummary(mgoResourceJson = mgoResource, relatedMgoResourceJson = listOf(), organizationName = "Test Organization")
 
       // Then: Ui schema is returned
-      assertEquals("db0e91bf-a767-489c-9bca-36dcfbc10241", healthUiSchema.label)
+      assertEquals("Niet reanimeren verklaring", healthUiSchema.label)
     }
 
   @Test
@@ -54,7 +46,7 @@ class UiSchemaParserTest {
       val mgoResource = readResourceFile("mgoResource-Consent.json")
 
       // When: Calling the parser
-      val healthUiSchema = uiSchemaParser.getDetails(mgoResourceJson = mgoResource, organizationName = "Test Organization")
+      val healthUiSchema = uiSchemaParser.getDetails(mgoResourceJson = mgoResource, relatedMgoResourceJson = listOf(), organizationName = "Test Organization")
 
       // Then: Ui schema is returned
       assertEquals("Wilsverklaring", healthUiSchema.label)

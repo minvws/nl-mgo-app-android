@@ -2,6 +2,7 @@ package nl.rijksoverheid.mgo.navigation.dashboard
 
 import kotlinx.serialization.Serializable
 import nl.rijksoverheid.mgo.component.organization.MgoOrganization
+import nl.rijksoverheid.mgo.data.dicom.models.DicomViewerStudy
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceReferenceId
 import nl.rijksoverheid.mgo.data.healthCategories.models.HealthCategoryGroup
 
@@ -21,7 +22,7 @@ sealed class DashboardNavigation {
     data object Root : Overview()
 
     @Serializable
-    data object HealthCareCategories : Overview()
+    data object Home : Overview()
 
     @Serializable
     data class HealthCareCategory(
@@ -34,54 +35,70 @@ sealed class DashboardNavigation {
       val referenceId: MgoResourceReferenceId,
       val isSummary: Boolean,
     ) : Overview()
+
+    @Serializable
+    data class DicomViewerFullScreen(
+      val organization: MgoOrganization,
+      val selectedInstance: DicomViewerStudy.Instance,
+      val dataServiceId: String,
+    ) : Overview()
   }
 
   @Serializable
-  sealed class Organizations {
+  sealed class MedicalRecord {
     @Serializable
-    data object Root : Organizations()
+    data object Root : MedicalRecord()
 
     @Serializable
-    data object List : Organizations()
-
-    @Serializable
-    data class HealthCareCategories(
-      val organization: MgoOrganization,
-    ) : Organizations()
+    data object Home : MedicalRecord()
 
     @Serializable
     data class HealthCareCategory(
       val category: HealthCategoryGroup.HealthCategory,
-      val filterOrganization: MgoOrganization,
-    ) : Organizations()
+    ) : MedicalRecord()
 
     @Serializable
     data class UiSchema(
       val organization: MgoOrganization,
       val referenceId: MgoResourceReferenceId,
       val isSummary: Boolean,
-    ) : Organizations()
+    ) : MedicalRecord()
+
+    @Serializable
+    data class DicomViewerFullScreen(
+      val organization: MgoOrganization,
+      val selectedInstance: DicomViewerStudy.Instance,
+      val dataServiceId: String,
+    ) : MedicalRecord()
   }
 
   @Serializable
-  sealed class Settings {
+  sealed class Profile {
     @Serializable
-    data object Root : Settings()
+    data object Root : Profile()
 
     @Serializable
-    data object Home : Settings()
+    data object Home : Profile()
 
     @Serializable
-    data object Display : Settings()
+    data object Organizations : Profile()
 
     @Serializable
-    data object Security : Settings()
+    data class Organization(
+      val organization: MgoOrganization,
+    ) : Profile()
 
     @Serializable
-    data object Advanced : Settings()
+    data object Display : Profile()
 
     @Serializable
-    sealed class About : Settings() {
+    data object Security : Profile()
+
+    @Serializable
+    data object Advanced : Profile()
+
+    @Serializable
+    sealed class About : Profile() {
       @Serializable
       data object Home : About()
 

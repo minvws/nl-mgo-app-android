@@ -11,6 +11,7 @@ internal data class HealthCategoryScreenViewState(
   val category: HealthCategoryGroup.HealthCategory,
   val listItemsState: ListItemsState,
   val banner: ErrorBannerState?,
+  val isPinned: Boolean = false,
 ) {
   internal sealed class ListItemsState {
     data object Loading : ListItemsState()

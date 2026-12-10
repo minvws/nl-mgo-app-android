@@ -15,6 +15,12 @@ android {
     testInstrumentationRunnerArguments["useTestStorageService"] = "true"
   }
 
+  packaging {
+    resources {
+      excludes += "META-INF/NOTICE.md"
+    }
+  }
+
   flavorDimensions += listOf("environment")
   productFlavors {
     create("tst") {
@@ -112,23 +118,24 @@ dependencies {
   // ================================
 
   // Onboarding
+  implementation(projects.feature.onboarding.carousel)
   implementation(projects.feature.onboarding.introduction)
   implementation(projects.feature.onboarding.proposition)
 
   // Dashboard
   implementation(projects.feature.dashboard.bottombar)
-  implementation(projects.feature.dashboard.organizations)
-  implementation(projects.feature.dashboard.healthCategories)
+  implementation(projects.feature.dashboard.medicalRecord)
+  implementation(projects.feature.dashboard.overview)
   implementation(projects.feature.dashboard.editOverview)
   implementation(projects.feature.dashboard.healthCategory)
   implementation(projects.feature.dashboard.uischema)
-  implementation(projects.feature.dashboard.settings.home)
-  implementation(projects.feature.dashboard.settings.display)
-  implementation(projects.feature.dashboard.settings.advanced)
-  implementation(projects.feature.dashboard.settings.about.home)
-  implementation(projects.feature.dashboard.settings.about.safety)
-  implementation(projects.feature.dashboard.settings.about.opensource)
-  implementation(projects.feature.dashboard.settings.about.accessibility)
+  implementation(projects.feature.dashboard.profile.home)
+  implementation(projects.feature.dashboard.profile.display)
+  implementation(projects.feature.dashboard.profile.advanced)
+  implementation(projects.feature.dashboard.profile.about.home)
+  implementation(projects.feature.dashboard.profile.about.safety)
+  implementation(projects.feature.dashboard.profile.about.opensource)
+  implementation(projects.feature.dashboard.profile.about.accessibility)
 
   // Localisation
   implementation(projects.feature.localisation.manual)
@@ -144,6 +151,7 @@ dependencies {
   implementation(projects.component.mgo)
   implementation(projects.component.theme)
   implementation(projects.component.fhir)
+  implementation(projects.component.vad)
 
   // ================================
   // FRAMEWORKS
@@ -158,17 +166,13 @@ dependencies {
   // DATA
   // ================================
 
-  implementation(projects.data.onboarding)
-  implementation(projects.data.digid)
   implementation(libs.androidx.lifecycle.process)
 
   // ================================
   // TESTING
   // ================================
 
-  testImplementation(testFixtures(projects.data.onboarding))
   testImplementation(testFixtures(projects.framework.storage))
-  testImplementation(testFixtures(projects.data.digid))
   testImplementation(libs.mockk.android)
 
   androidTestImplementation(platform(libs.compose.bom))
@@ -191,4 +195,6 @@ dependencies {
   androidTestUtil("androidx.test.services:test-services:1.4.2")
   implementation(projects.data.organization)
   implementation(projects.framework.javascript)
+  implementation(projects.data.dicom)
+  implementation(projects.data.vad)
 }

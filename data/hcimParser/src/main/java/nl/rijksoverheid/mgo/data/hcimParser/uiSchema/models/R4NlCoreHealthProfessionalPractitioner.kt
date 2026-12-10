@@ -17,9 +17,9 @@ import kotlinx.serialization.Serializable
 data class R4NlCoreHealthProfessionalPractitioner(
     val identifier: List<MgoIdentifier>? = null,
     val address: List<Addres>? = null,
-    val gender: MgoCode_Of_unknown_other_male_female? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner",
+    val gender: MgoCode_Of_string? = null,
     val fhirVersion: String = "R4",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner",
     val name: List<R4NlCoreHealthProfessionalPractitionerName>? = null,
     val telecom: R4NlCoreContactInformation,
     val id: String? = null,
@@ -28,8 +28,8 @@ data class R4NlCoreHealthProfessionalPractitioner(
 ) {
 
     init {
-        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
-        require(fhirVersion == cg_str2) { "fhirVersion not constant value $cg_str2 - $fhirVersion" }
+        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(profile == cg_str2) { "profile not constant value $cg_str2 - $profile" }
     }
 
     @Serializable
@@ -37,8 +37,8 @@ data class R4NlCoreHealthProfessionalPractitioner(
         val country: Country,
         val _profile: String,
         val city: MgoString? = null,
-        val use: MgoCode_Of_string? = null,
         val line: List<Line>? = null,
+        val use: MgoCode_Of_string? = null,
         val district: MgoString? = null,
         val postalCode: MgoString? = null,
         val type: MgoCode_Of_string? = null
@@ -61,15 +61,15 @@ data class R4NlCoreHealthProfessionalPractitioner(
         val streetName: MgoString? = null,
         val houseNumberLetter: MgoString? = null,
         val countryCode: MgoString? = null,
+        val houseNumberIndication: MgoString? = null,
         val houseNumber: MgoString? = null,
-        val houseNumberAddition: MgoString? = null,
-        val houseNumberIndiciation: MgoString? = null
+        val houseNumberAddition: MgoString? = null
     )
 
     companion object {
         private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-AddressInformation"
-        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner"
-        private const val cg_str2 = "R4"
+        private const val cg_str1 = "R4"
+        private const val cg_str2 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner"
     }
 
 }

@@ -2,10 +2,9 @@ package nl.rijksoverheid.mgo.feature.dashboard.uiSchema.pdf
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import getString
 import nl.rijksoverheid.mgo.component.pdf.CreatePdf
 import nl.rijksoverheid.mgo.component.pdf.MgoPdf
-import nl.rijksoverheid.mgo.component.pdf.toRow
+import nl.rijksoverheid.mgo.component.pdf.toGroups
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiGroup
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiSchema
 import java.io.File
@@ -36,7 +35,7 @@ internal class DefaultCreatePdfUiSchema
         fileName = getFileName(label),
         heading = label,
         subheading = getSubheading(),
-        tables = children.filterNot { it.excludeFromPrint ?: false }.map { group -> group.toTables() },
+        tables = children.filterIsInstance<HealthUiGroup>().filterNot { it.excludeFromPrint ?: false }.map { group -> group.toTables() },
       )
 
     private fun getFileName(label: String): String {
@@ -76,6 +75,6 @@ internal class DefaultCreatePdfUiSchema
       MgoPdf.Tables(
         heading = label,
         tables =
-          listOf(MgoPdf.Table(sections = listOf(MgoPdf.Section(heading = null, rows = children.map { child -> child.toRow(context) })))),
+          listOf(MgoPdf.Table(sections = listOf(MgoPdf.Section(heading = null, groups = children.mapNotNull { group -> group.toGroups(context) })))),
       )
   }

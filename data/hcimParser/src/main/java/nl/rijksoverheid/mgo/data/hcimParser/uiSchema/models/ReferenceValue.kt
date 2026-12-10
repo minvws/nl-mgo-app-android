@@ -21,8 +21,8 @@ import kotlinx.serialization.Serializable
                 data class ReferenceValue(
     val reference: String? = null,
     val display: String? = null,
-    val label: String,
     val id: String,
+    val label: String,
     val type: String = "REFERENCE_VALUE"
 ) : UiElement {
 

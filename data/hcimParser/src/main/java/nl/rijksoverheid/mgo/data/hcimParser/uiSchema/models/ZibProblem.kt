@@ -19,11 +19,11 @@ data class ZibProblem(
     val note: List<MgoAnnotation>? = null,
     val code: MgoCodeableConcept? = null,
     val verificationStatus: VerificationStatus,
-    val subject: MgoReference? = null,
     val abatementDateTime: MgoDateTime? = null,
+    val subject: MgoReference? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-Problem",
-    val onsetDateTime: MgoDateTime? = null,
     val clinicalStatus: ClinicalStatus,
+    val onsetDateTime: MgoDateTime? = null,
     val referenceId: String,
     val bodySite: List<BodySite>? = null,
     val asserter: MgoReference? = null,
@@ -53,7 +53,7 @@ data class ZibProblem(
         val coding: List<MgoCodingProps>,
         val _type: String,
         val text: String? = null,
-        val laterality: ExtensionValue_Of_MgoCodeableConcept? = null
+        val laterality: List<ExtensionValue_Of_MgoCodeableConcept>
     ) {
 
         init {

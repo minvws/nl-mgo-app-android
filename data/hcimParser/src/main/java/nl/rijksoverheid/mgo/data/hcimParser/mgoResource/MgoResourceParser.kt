@@ -1,6 +1,7 @@
 package nl.rijksoverheid.mgo.data.hcimParser.mgoResource
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -23,6 +24,7 @@ class MgoResourceParser
       fhirVersion: FhirVersion,
       organizationId: String,
       organizationName: String,
+      dataServiceId: String,
     ): List<MgoResource> {
       // Get output of javascript call from getBundleResourcesJson
       val getBundleResourcesJsonOutput =
@@ -34,6 +36,12 @@ class MgoResourceParser
 
       // Create json array from output
       val bundleJsonArray = json.parseToJsonElement(getBundleResourcesJsonOutput).jsonArray
+      val bundleIds =
+        bundleJsonArray.mapNotNull {
+          val resourceType = it.jsonObject["resourceType"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+          val id = it.jsonObject["id"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+          "$resourceType/$id"
+        }
 
       val mgoResources = mutableListOf<MgoResource>()
 
@@ -70,10 +78,12 @@ class MgoResourceParser
         val mgoResource =
           MgoResource(
             referenceId = referenceId,
+            relatedMgoResources = bundleIds,
             profile = profile,
             json = getMgoResourceJsonOutput,
             organizationId = organizationId,
             organizationName = organizationName,
+            dataServiceId = dataServiceId,
             decodedObject = getDecodedObject(profile = profile, resourceJson = getMgoResourceJsonOutput),
           )
 

@@ -1,7 +1,7 @@
 package nl.rijksoverheid.mgo.feature.dashboard.uiSchema
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -10,13 +10,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,13 +29,15 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.collectLatest
 import nl.rijksoverheid.mgo.component.mgo.MgoCard
 import nl.rijksoverheid.mgo.component.mgo.MgoLargeTopAppBar
-import nl.rijksoverheid.mgo.component.mgo.getMgoAppBarScrollBehaviour
+import nl.rijksoverheid.mgo.component.mgo.getShape
+import nl.rijksoverheid.mgo.component.mgo.mgoListItemCardPosition
 import nl.rijksoverheid.mgo.component.organization.MgoOrganization
+import nl.rijksoverheid.mgo.component.organization.TEST_MGO_ORGANIZATION
 import nl.rijksoverheid.mgo.component.pdfViewer.PdfViewerAlertDialog
 import nl.rijksoverheid.mgo.component.pdfViewer.PdfViewerBottomSheet
 import nl.rijksoverheid.mgo.component.pdfViewer.PdfViewerState
@@ -43,14 +45,18 @@ import nl.rijksoverheid.mgo.component.theme.DefaultPreviews
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.component.uiSchema.UISchemaRow
 import nl.rijksoverheid.mgo.component.uiSchema.UISchemaRowStaticValue
+import nl.rijksoverheid.mgo.component.uiSchema.UISchemaRows
 import nl.rijksoverheid.mgo.component.uiSchema.UISchemaSection
+import nl.rijksoverheid.mgo.data.dicom.models.DicomViewerStudy
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceReferenceId
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiSchema
 import nl.rijksoverheid.mgo.data.pft.Pft
-import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.rows.UiSchemaRowBinary
-import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.rows.UiSchemaRowLink
+import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.dicomViewer.DicomViewer
+import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.rows.UISchemaRowDetailsLink
 import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.rows.UiSchemaRowReference
 import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.rows.UiSchemaRowStatic
+import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.rows.binary.UiSchemaRowBinary
+import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.rows.link.UiSchemaRowLink
 import java.io.File
 
 object UiSchemaScreenTestTag {
@@ -65,7 +71,8 @@ fun UiSchemaScreen(
   isSummary: Boolean,
   isBottomSheet: Boolean = false,
   onNavigateBack: (() -> Unit)? = null,
-  onNavigateToDetail: (organization: MgoOrganization, referenceId: MgoResourceReferenceId) -> Unit,
+  onNavigateToReference: (organization: MgoOrganization, referenceId: MgoResourceReferenceId) -> Unit,
+  onNavigateToDicomViewer: (organization: MgoOrganization, selectedInstance: DicomViewerStudy.Instance, dataServiceId: String) -> Unit,
 ) {
   var uiSchemaBottomSheet: Pair<MgoOrganization, MgoResourceReferenceId>? by remember { mutableStateOf(null) }
   uiSchemaBottomSheet?.let { uiSchemaData ->
@@ -73,6 +80,7 @@ fun UiSchemaScreen(
       organization = uiSchemaData.first,
       referenceId = uiSchemaData.second,
       onDismissRequest = { uiSchemaBottomSheet = null },
+      onNavigateToDicomViewer = onNavigateToDicomViewer,
     )
   }
 
@@ -112,7 +120,9 @@ fun UiSchemaScreen(
 
   val viewModel =
     hiltViewModel<UiSchemaScreenViewModel, UiSchemaScreenViewModel.Factory>(
-      creationCallback = { factory -> factory.create(organization = organization, referenceId = referenceId, isSummary = isSummary) },
+      creationCallback = { factory ->
+        factory.create(organization = organization, referenceId = referenceId, isSummary = isSummary, isBottomSheet = isBottomSheet)
+      },
     )
   val viewState by viewModel.viewState.collectAsStateWithLifecycle()
 
@@ -123,25 +133,27 @@ fun UiSchemaScreen(
     }
   }
 
+  // When clicking on a reference, open the ui schema in a bottom sheet
   LaunchedEffect(Unit) {
-    viewModel.navigate.collectLatest { navigateToReferenceId ->
-      if (navigateToReferenceId == referenceId || isBottomSheet) {
-        // Called when clicked on "Bekijk alle X". Navigate to the detail page of this ui schema.
-        onNavigateToDetail(organization, navigateToReferenceId)
-      } else {
-        // When navigating to a new ui schema, show it inside a bottom sheet.
-        uiSchemaBottomSheet = Pair(organization, navigateToReferenceId)
-      }
+    viewModel.navigateToBottomSheet.collectLatest { navigateToReferenceId ->
+      uiSchemaBottomSheet = Pair(organization, navigateToReferenceId)
+    }
+  }
+
+  // When clicking on details, open the ui schema as new navigation
+  LaunchedEffect(Unit) {
+    viewModel.navigateToNewScreen.collectLatest { navigateToReferenceId ->
+      onNavigateToReference(organization, navigateToReferenceId)
     }
   }
 
   UiSchemaScreenContent(
     viewState = viewState,
+    onClickDetailLink = {
+      viewModel.onClickDetailsLink()
+    },
     onClickReference = { row ->
       viewModel.onClickReferenceRow(row)
-    },
-    onClickFile = { row ->
-      viewModel.onClickFileRow(row)
     },
     onGeneratePdf = { uiSchema -> viewModel.generatePdf(uiSchema) },
     onShowPdf = { file ->
@@ -152,6 +164,7 @@ fun UiSchemaScreen(
     },
     isBottomSheet = isBottomSheet,
     onNavigateBack = onNavigateBack,
+    onNavigateToDicomViewer = onNavigateToDicomViewer,
   )
 }
 
@@ -159,15 +172,16 @@ fun UiSchemaScreen(
 private fun UiSchemaScreenContent(
   viewState: UiSchemaScreenViewState,
   isBottomSheet: Boolean,
+  onClickDetailLink: (row: UISchemaRow.DetailsLink) -> Unit,
   onClickReference: (row: UISchemaRow.Reference) -> Unit,
-  onClickFile: (row: UISchemaRow.Binary.NotDownloaded) -> Unit,
   onGeneratePdf: (uiSchema: HealthUiSchema) -> Unit,
   onShowPdf: (file: File) -> Unit,
   onShowPft: (pft: Pft) -> Unit,
   onNavigateBack: (() -> Unit)?,
+  onNavigateToDicomViewer: (organization: MgoOrganization, selectedInstance: DicomViewerStudy.Instance, dataServiceId: String) -> Unit,
 ) {
   val lazyListState = rememberLazyListState()
-  val scrollBehavior = getMgoAppBarScrollBehaviour(lazyListState.canScrollForward, lazyListState.canScrollBackward)
+  val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
   Scaffold(
     modifier =
       Modifier.nestedScroll(scrollBehavior.nestedScrollConnection).then(
@@ -181,7 +195,7 @@ private fun UiSchemaScreenContent(
         windowInsets = if (isBottomSheet) WindowInsets(0) else TopAppBarDefaults.windowInsets,
         actions = {
           val uiSchema = viewState.uiSchema
-          if (uiSchema != null) {
+          if (uiSchema != null && !isBottomSheet) {
             IconButton({ onGeneratePdf(uiSchema) }) {
               Icon(painter = painterResource(R.drawable.ic_download), null)
             }
@@ -193,19 +207,34 @@ private fun UiSchemaScreenContent(
       Column(modifier = Modifier.padding(contentPadding)) {
         LazyColumn(
           modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST),
-          contentPadding = PaddingValues(16.dp),
           state = lazyListState,
         ) {
           items(viewState.sections.size) { position ->
-            val section = viewState.sections[position]
-            UiSchemaSection(
-              section = section,
-              onClickReference = onClickReference,
-              onClickFile = onClickFile,
-              onClickPft = onShowPft,
-              onShowPdf = onShowPdf,
-              modifier = Modifier.padding(bottom = 32.dp),
-            )
+            when (val section = viewState.sections[position]) {
+              is UISchemaSection.UISchemaSectionCard -> {
+                UiSchemaSectionCard(
+                  section = section,
+                  organization = viewState.organization,
+                  dataServiceId = viewState.dataServiceId,
+                  onClickDetailLink = onClickDetailLink,
+                  onClickReference = onClickReference,
+                  onClickPft = onShowPft,
+                  onShowPdf = onShowPdf,
+                  modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 32.dp),
+                )
+              }
+
+              is UISchemaSection.UISchemaDicomViewer -> {
+                UISchemaSectionDicomViewer(
+                  url = section.url,
+                  organization = viewState.organization,
+                  dataServiceId = viewState.dataServiceId,
+                  onNavigateToDicomViewer = onNavigateToDicomViewer,
+                  // Horizontal padding is applied inside compact content so the image can be edge-to-edge.
+                  modifier = Modifier.padding(bottom = 32.dp),
+                )
+              }
+            }
           }
         }
       }
@@ -214,10 +243,12 @@ private fun UiSchemaScreenContent(
 }
 
 @Composable
-private fun UiSchemaSection(
-  section: UISchemaSection,
+private fun UiSchemaSectionCard(
+  section: UISchemaSection.UISchemaSectionCard,
+  organization: MgoOrganization,
+  dataServiceId: String,
+  onClickDetailLink: (row: UISchemaRow.DetailsLink) -> Unit,
   onClickReference: (row: UISchemaRow.Reference) -> Unit,
-  onClickFile: (row: UISchemaRow.Binary.NotDownloaded) -> Unit,
   onShowPdf: (file: File) -> Unit,
   onClickPft: (pft: Pft) -> Unit,
   modifier: Modifier = Modifier,
@@ -235,49 +266,72 @@ private fun UiSchemaSection(
       Spacer(modifier = Modifier.height(12.dp))
     }
 
-    MgoCard(
-      modifier =
-        Modifier
-          .fillMaxWidth(),
-    ) {
-      Column {
-        section.rows.forEachIndexed { index, row ->
-          when (row) {
-            is UISchemaRow.Static -> {
-              UiSchemaRowStatic(modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM), row = row, onClickPft = onClickPft)
-            }
+    val totalRows = section.rows.sumOf { rowGroup -> rowGroup.rows.size }
+    var flatIndex = 0
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      section.rows.forEach { rowGroup ->
+        rowGroup.rows.forEachIndexed { rowIndex, row ->
+          val additionalPaddingStart = if (rowGroup.rows.size > 1) 16.dp else 0.dp
+          MgoCard(
+            modifier = Modifier.fillMaxWidth(),
+            shape = mgoListItemCardPosition(index = flatIndex++, size = totalRows).getShape(),
+          ) {
+            Column {
+              if (rowIndex == 0) {
+                rowGroup.heading?.let { heading ->
+                  Text(
+                    modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+                    text = heading,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Bold,
+                  )
+                }
+              }
+              when (row) {
+                is UISchemaRow.Static -> {
+                  UiSchemaRowStatic(
+                    modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM).padding(start = additionalPaddingStart),
+                    row = row,
+                    onClickPft = onClickPft,
+                  )
+                }
 
-            is UISchemaRow.Reference -> {
-              UiSchemaRowReference(
-                modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM),
-                row = row,
-                onClick = onClickReference,
-              )
-            }
+                is UISchemaRow.Reference -> {
+                  UiSchemaRowReference(
+                    modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM).padding(start = additionalPaddingStart),
+                    row = row,
+                    onClick = onClickReference,
+                  )
+                }
 
-            is UISchemaRow.Binary -> {
-              UiSchemaRowBinary(
-                modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM),
-                row = row,
-                onClick = onClickFile,
-                onShowPdf = onShowPdf,
-              )
-            }
+                is UISchemaRow.Binary -> {
+                  UiSchemaRowBinary(
+                    modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM).padding(start = additionalPaddingStart),
+                    row = row,
+                    organization = organization,
+                    onShowPdf = onShowPdf,
+                  )
+                }
 
-            is UISchemaRow.Link -> {
-              UiSchemaRowLink(
-                modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM),
-                row = row,
-              )
+                is UISchemaRow.Link -> {
+                  UiSchemaRowLink(
+                    modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM).padding(start = additionalPaddingStart),
+                    row = row,
+                    organization = organization,
+                    dataServiceId = dataServiceId,
+                    onShowPdf = onShowPdf,
+                  )
+                }
+
+                is UISchemaRow.DetailsLink -> {
+                  UISchemaRowDetailsLink(
+                    modifier = Modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM).padding(start = additionalPaddingStart),
+                    row = row,
+                    onClick = onClickDetailLink,
+                  )
+                }
+              }
             }
-          }
-          if (index != section.rows.lastIndex) {
-            HorizontalDivider(
-              modifier =
-                Modifier
-                  .fillMaxWidth()
-                  .padding(start = 16.dp),
-            )
           }
         }
       }
@@ -285,83 +339,204 @@ private fun UiSchemaSection(
   }
 }
 
+@Composable
+private fun UISchemaSectionDicomViewer(
+  url: String,
+  organization: MgoOrganization,
+  dataServiceId: String,
+  onNavigateToDicomViewer: (organization: MgoOrganization, selectedInstance: DicomViewerStudy.Instance, dataServiceId: String) -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  DicomViewer(
+    modifier = modifier.testTag(UiSchemaScreenTestTag.LIST_ITEM),
+    organization = organization,
+    dataServiceId = dataServiceId,
+    dicomMetaDataUrl = url,
+    onClickImage = { instance -> onNavigateToDicomViewer(organization, instance, dataServiceId) },
+  )
+}
+
 @DefaultPreviews
 @Composable
-internal fun UiSchemaScreenContentPreview() {
+internal fun UiSchemaScreenContentCardsPreview() {
   MgoTheme {
     UiSchemaScreenContent(
       viewState =
         UiSchemaScreenViewState(
           toolbarTitle = "Titel",
+          organization = TEST_MGO_ORGANIZATION,
+          dataServiceId = "48",
           uiSchema = null,
           sections =
             listOf(
-              UISchemaSection(
+              UISchemaSection.UISchemaSectionCard(
                 heading = null,
                 rows =
                   listOf(
-                    UISchemaRow.Static(
-                      heading = "Row Heading 1",
-                      value = listOf(UISchemaRowStaticValue("Row Value 1")),
+                    UISchemaRows(
+                      heading = null,
+                      rows =
+                        listOf(
+                          UISchemaRow.Static(
+                            heading = "Row Heading 1",
+                            value = listOf(UISchemaRowStaticValue("Row Value 1")),
+                          ),
+                          UISchemaRow.Static(
+                            heading = "Row Heading 2",
+                            value = listOf(UISchemaRowStaticValue("Row Value 2")),
+                          ),
+                        ),
                     ),
-                    UISchemaRow.Static(
-                      heading = "Row Heading 2",
-                      value = listOf(UISchemaRowStaticValue("Row Value 2")),
+                    UISchemaRows(
+                      heading = "Subgroep",
+                      rows =
+                        listOf(
+                          UISchemaRow.Static(
+                            heading = "Row Heading 3",
+                            value = listOf(UISchemaRowStaticValue("Row Value 3")),
+                          ),
+                          UISchemaRow.Static(
+                            heading = "Row Heading 4",
+                            value = listOf(UISchemaRowStaticValue("Row Value 4")),
+                          ),
+                        ),
                     ),
                   ),
               ),
-              UISchemaSection(
+              UISchemaSection.UISchemaSectionCard(
                 heading = "Section Heading 1",
                 rows =
                   listOf(
-                    UISchemaRow.Static(
-                      heading = "Row Heading 3",
-                      listOf(UISchemaRowStaticValue("Row Value 3")),
+                    UISchemaRows(
+                      heading = null,
+                      rows =
+                        listOf(
+                          UISchemaRow.Static(
+                            heading = "Row Heading 3",
+                            listOf(UISchemaRowStaticValue("Row Value 3")),
+                          ),
+                        ),
                     ),
                   ),
               ),
-              UISchemaSection(
+              UISchemaSection.UISchemaSectionCard(
                 heading = "Section Heading 2",
                 rows =
                   listOf(
-                    UISchemaRow.Reference(
+                    UISchemaRows(
                       heading = null,
-                      value = "Reference",
-                      referenceId = "1",
+                      rows =
+                        listOf(
+                          UISchemaRow.Reference(
+                            heading = null,
+                            value = "Reference",
+                            icon = null,
+                            referenceId = "1",
+                          ),
+                        ),
                     ),
                   ),
               ),
-              UISchemaSection(
+              UISchemaSection.UISchemaSectionCard(
                 heading = "Section Heading 3",
                 rows =
                   listOf(
-                    UISchemaRow.Binary.NotDownloaded.Idle(
+                    UISchemaRows(
                       heading = null,
-                      value = "File",
-                      binary = "",
+                      rows =
+                        listOf(
+                          UISchemaRow.Binary.NotDownloaded.Idle(
+                            heading = null,
+                            value = "File",
+                            binary = "",
+                          ),
+                        ),
                     ),
                   ),
               ),
-              UISchemaSection(
+              UISchemaSection.UISchemaSectionCard(
                 heading = "Section Heading 4",
                 rows =
                   listOf(
-                    UISchemaRow.Link(
+                    UISchemaRows(
                       heading = null,
-                      value = "Link",
-                      url = "https://www.google.com",
+                      rows =
+                        listOf(
+                          UISchemaRow.Link.NotDownloaded.Idle(
+                            heading = null,
+                            value = "Link",
+                            url = "https://www.google.com",
+                          ),
+                        ),
                     ),
                   ),
               ),
             ),
         ),
       onClickReference = {},
-      onClickFile = {},
+      onClickDetailLink = {},
       onNavigateBack = {},
       isBottomSheet = false,
       onShowPft = {},
       onGeneratePdf = {},
       onShowPdf = {},
+      onNavigateToDicomViewer = { _, _, _ -> },
+    )
+  }
+}
+
+@DefaultPreviews
+@Composable
+internal fun UiSchemaScreenContentDicomViewerPreview() {
+  MgoTheme {
+    UiSchemaScreenContent(
+      viewState =
+        UiSchemaScreenViewState(
+          toolbarTitle = "Titel",
+          organization = TEST_MGO_ORGANIZATION,
+          dataServiceId = "48",
+          uiSchema = null,
+          sections =
+            listOf(
+              UISchemaSection.UISchemaDicomViewer(
+                url = "https://www.google.com",
+              ),
+              UISchemaSection.UISchemaSectionCard(
+                heading = null,
+                rows =
+                  listOf(
+                    UISchemaRows(
+                      heading = null,
+                      rows =
+                        listOf(
+                          UISchemaRow.Static(
+                            heading = "Row Heading 1",
+                            value = listOf(UISchemaRowStaticValue("Row Value 1")),
+                          ),
+                        ),
+                    ),
+                    UISchemaRows(
+                      heading = null,
+                      rows =
+                        listOf(
+                          UISchemaRow.Static(
+                            heading = "Row Heading 2",
+                            value = listOf(UISchemaRowStaticValue("Row Value 2")),
+                          ),
+                        ),
+                    ),
+                  ),
+              ),
+            ),
+        ),
+      onClickReference = {},
+      onClickDetailLink = {},
+      onNavigateBack = {},
+      isBottomSheet = false,
+      onShowPft = {},
+      onGeneratePdf = {},
+      onShowPdf = {},
+      onNavigateToDicomViewer = { _, _, _ -> },
     )
   }
 }

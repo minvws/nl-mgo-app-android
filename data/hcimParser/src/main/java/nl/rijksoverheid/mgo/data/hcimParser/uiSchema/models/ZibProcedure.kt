@@ -36,17 +36,27 @@ data class ZibProcedure(
 
     init {
         require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str2) { "fhirVersion not constant value $cg_str2 - $fhirVersion" }
     }
 
     @Serializable
     data class BodySite(
-        val procedureLaterality: ExtensionValue_Of_MgoCodeableConcept? = null
-    )
+        val coding: List<MgoCodingProps>,
+        val procedureLaterality: List<ExtensionValue_Of_MgoCodeableConcept>,
+        val _type: String,
+        val text: String? = null
+    ) {
+
+        init {
+            require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
+        }
+
+    }
 
     companion object {
         private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-Procedure"
-        private const val cg_str1 = "R3"
+        private const val cg_str1 = "codeableConcept"
+        private const val cg_str2 = "R3"
     }
 
 }

@@ -7,15 +7,16 @@ import io.mockk.mockk
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import nl.rijksoverheid.mgo.component.organization.TEST_MGO_ORGANIZATION
-import nl.rijksoverheid.mgo.data.hcimParser.UiSchemaParserFactory
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.TEST_IHEMHDMINIMAL_DOCUMENT_REFERENCE
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.createMgoResource
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.UiSchemaParser
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.Profiles
 import nl.rijksoverheid.mgo.data.organization.OrganizationRepository
+import nl.rijksoverheid.mgo.framework.javascript.ExecuteJavascriptRule
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -28,20 +29,25 @@ import nl.rijksoverheid.mgo.framework.copy.R as CopyR
 @Config(sdk = [34])
 @RunWith(RobolectricTestRunner::class)
 internal class ListItemsGroupedByDateMapperTest {
+  @get:Rule
+  val executeJavascriptRule =
+    ExecuteJavascriptRule(
+      javascriptFiles = listOf("mgo-hcim-api.iife.js"),
+    )
+
   private val context = ApplicationProvider.getApplicationContext<Context>()
   private val organizationRepository = mockk<OrganizationRepository>(relaxed = true)
-  private lateinit var uiSchemaParser: UiSchemaParser
 
+  private val uiSchemaParser = UiSchemaParser(executeJavascriptRule.get())
   private val today = LocalDateTime.of(2026, 1, 2, 12, 0)
   private val clock = Clock.fixed(today.toInstant(ZoneOffset.UTC), ZoneOffset.UTC)
-  private lateinit var mapper: ListItemsGroupedByDateMapper
+
+  private val mapper =
+    ListItemsGroupedByDateMapper(context = context, organizationRepository = organizationRepository, uiSchemaParser = uiSchemaParser, clock = clock)
 
   @Before
   fun setup() =
     runTest {
-      uiSchemaParser = UiSchemaParserFactory.createForJvm()
-      mapper = ListItemsGroupedByDateMapper(context = context, organizationRepository = organizationRepository, uiSchemaParser = uiSchemaParser, clock = clock)
-
       // Given: Organization is saved
       every { organizationRepository.getSaved(any()) } answers { flowOf(listOf(TEST_MGO_ORGANIZATION)) }
     }

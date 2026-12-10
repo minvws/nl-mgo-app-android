@@ -18,15 +18,15 @@ data class ZibLaboratoryTestResultObservation(
     val valueBoolean: MgoBoolean? = null,
     val valueTime: MgoTime? = null,
     val code: MgoCodeableConcept? = null,
-    val valueRange: MgoRange? = null,
     val subject: MgoReference? = null,
+    val valueRange: MgoRange? = null,
     val referenceId: String,
     val valueCodeableConcept: MgoCodeableConcept? = null,
     val valueRatio: MgoRatio? = null,
     val valueAttachment: MgoAttachment? = null,
     val related: List<Related>? = null,
-    val specimen: MgoReference? = null,
     val fhirVersion: String = "R3",
+    val specimen: MgoReference? = null,
     val context: MgoReference? = null,
     val valueDateTime: MgoDateTime? = null,
     val id: String? = null,
@@ -34,19 +34,19 @@ data class ZibLaboratoryTestResultObservation(
     val valueQuantity: MgoQuantity? = null,
     val identifier: List<MgoIdentifier>? = null,
     val performer: List<MgoReference>? = null,
-    val method: MgoCodeableConcept? = null,
     val effectivePeriod: MgoPeriod? = null,
+    val method: MgoCodeableConcept? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation",
     val referenceRange: List<ReferenceRange>? = null,
     val valueString: MgoString? = null,
-    val interpretation: Interpretation,
     val effectiveDateTime: MgoDateTime? = null,
-    val valueSampledData: MgoSampledData? = null,
+    val interpretation: Interpretation,
     val valuePeriod: MgoPeriod? = null,
+    val valueSampledData: MgoSampledData? = null,
     val comment: MgoString? = null,
     val category: Category,
-    val status: Status,
-    val resourceType: String
+    val resourceType: String,
+    val status: Status
 ) {
 
     init {
@@ -87,8 +87,6 @@ data class ZibLaboratoryTestResultObservation(
         init {
             if (_type != null)
                 require(_type == cg_str2) { "_type not constant value $cg_str2 - $_type" }
-            if (value != null)
-                require(value in cg_array3) { "value not in enumerated values - $value" }
         }
 
     }
@@ -97,16 +95,6 @@ data class ZibLaboratoryTestResultObservation(
         private const val cg_str0 = "R3"
         private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Observation"
         private const val cg_str2 = "code"
-        private val cg_array3 = setOf(
-            "preliminary",
-            "final",
-            "amended",
-            "entered-in-error",
-            "registered",
-            "corrected",
-            "cancelled",
-            "unknown"
-        )
     }
 
 }

@@ -5,7 +5,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import getString
 import nl.rijksoverheid.mgo.component.pdf.CreatePdf
 import nl.rijksoverheid.mgo.component.pdf.MgoPdf
-import nl.rijksoverheid.mgo.component.pdf.toRow
+import nl.rijksoverheid.mgo.component.pdf.toGroups
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResource
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.UiSchemaParser
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiGroup
@@ -38,7 +38,10 @@ class DefaultCreatePdfHealthCategory
       val groupedMgoResources = mgoResources.groupBySubCategory(subcategories = category.subcategories)
       val uiSchemas =
         groupedMgoResources.map {
-          val uiSchemas = it.value.map { mgoResource -> uiSchemaParser.getSummary(mgoResource.json, organizationName = mgoResource.organizationName) }
+          val uiSchemas =
+            it.value.map { mgoResource ->
+              uiSchemaParser.getSummary(mgoResource.json, relatedMgoResourceJson = listOf(), organizationName = mgoResource.organizationName)
+            }
           GroupedHealthUiSchemas(heading = it.key.heading, uiSchemas = uiSchemas)
         }
       val pdf = uiSchemas.toMgoPdf(category)
@@ -104,7 +107,7 @@ class DefaultCreatePdfHealthCategory
       }
 
     private fun HealthUiSchema.toMgoPdfTable(context: Context): MgoPdf.Table? {
-      val sections = children.filterNot { it.excludeFromPrint ?: false }
+      val sections = children.filterIsInstance<HealthUiGroup>().filterNot { it.excludeFromPrint ?: false }
 
       // If there are no sections do not show the table
       if (sections.isEmpty()) return null
@@ -112,7 +115,7 @@ class DefaultCreatePdfHealthCategory
       // Create the table
       return MgoPdf.Table(
         sections =
-          children.filterNot { it.excludeFromPrint ?: false }.mapIndexed { index, group ->
+          children.filterIsInstance<HealthUiGroup>().filterNot { it.excludeFromPrint ?: false }.mapIndexed { index, group ->
             val heading = if (index == 0) label else group.label ?: ""
             group.toSections(context = context, heading = heading)
           },
@@ -124,6 +127,6 @@ class DefaultCreatePdfHealthCategory
       heading: String,
     ) = MgoPdf.Section(
       heading = heading,
-      rows = children.map { uiElement -> uiElement.toRow(context) },
+      groups = children.mapNotNull { group -> group.toGroups(context) },
     )
   }

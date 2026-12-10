@@ -19,18 +19,4 @@ data class HcimCardDetails(
     val description: String? = null,
     val detail: String? = null,
     val title: String
-) {
-
-    init {
-        if (descriptionIcon != null)
-            require(descriptionIcon in cg_array0) { "descriptionIcon not in enumerated values - $descriptionIcon" }
-    }
-
-    companion object {
-        private val cg_array0 = setOf(
-            "calendar_today",
-            "favorite-fill"
-        )
-    }
-
-}
+)

@@ -14,8 +14,10 @@ data class MgoOrganization(
   val medMijId: MgoOrganizationMedMijId?,
   val name: String,
   val address: String?,
+  val city: String? = null,
   val added: Boolean,
   val dataServices: List<MgoOrganizationDataService>?,
+  val permission: Boolean = false,
 ) : Parcelable
 
 fun MgoOrganization.getDocumentsResourceEndpoint(): String? = dataServices?.firstOrNull { service -> service.id == "51" }?.resourceEndpoint
@@ -26,6 +28,7 @@ val TEST_MGO_ORGANIZATION =
     medMijId = "1",
     name = "Tandarts Tandje Erbij",
     address = "Boorplatform 5\r\n1234AB Roermond",
+    city = "Roermond",
     added = true,
     dataServices = listOf(TEST_BGZ_DATA_SERVICE),
   )

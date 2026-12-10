@@ -18,11 +18,11 @@ data class ZibMedicalDeviceProduct(
     val identifier: List<MgoIdentifier>? = null,
     val note: List<MgoAnnotation>? = null,
     val patient: MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDeviceProduct",
     val fhirVersion: String = "R3",
-    val udi: Udi,
-    val lotNumber: MgoString? = null,
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDeviceProduct",
     val id: String? = null,
+    val lotNumber: MgoString? = null,
+    val udi: Udi,
     val type: MgoCodeableConcept? = null,
     val referenceId: String,
     val expirationDate: MgoDateTime? = null,
@@ -30,8 +30,8 @@ data class ZibMedicalDeviceProduct(
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
@@ -41,8 +41,8 @@ data class ZibMedicalDeviceProduct(
     )
 
     companion object {
-        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDeviceProduct"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicalDeviceProduct"
     }
 
 }

@@ -8,9 +8,9 @@ import nl.rijksoverheid.mgo.component.pdf.MgoPdfStore
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DisplayValue
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DownloadBinary
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.DownloadLink
+import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.EmptyValue
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiGroup
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiSchema
-import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.MultipleGroupedValues
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.MultipleValues
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.ReferenceLink
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.ReferenceValue
@@ -31,7 +31,7 @@ import java.time.ZoneOffset
 @RunWith(RobolectricTestRunner::class)
 class DefaultCreatePdfUiSchemaTest {
   private val context = ApplicationProvider.getApplicationContext<Context>()
-  private val clock = Clock.fixed(Instant.parse("2026-04-20T14:46:00.00Z"), ZoneOffset.UTC)
+  private val clock = Clock.fixed(Instant.parse("2026-10-14T15:27:00.00Z"), ZoneOffset.UTC)
   private val createPdf = CreatePdf(context = context, store = MgoPdfStore(context))
   private val createPdfUiSchema = DefaultCreatePdfUiSchema(context = context, clock = clock, createPdf = createPdf)
 
@@ -48,29 +48,11 @@ class DefaultCreatePdfUiSchemaTest {
                 children =
                   listOf(
                     SingleValue(id = "1", label = "Single Value", value = DisplayValue(display = "Value")),
-                    SingleValue(id = "1", label = "Single Value Empty", value = DisplayValue(display = null)),
+                    EmptyValue(id = "1", label = "Single Value Empty", display = "Niet ingevuld"),
                     MultipleValues(
                       id = "1",
                       label = "Multiple Value",
                       value = listOf(DisplayValue(display = "Value 1"), DisplayValue(display = "Value 2")),
-                    ),
-                    MultipleValues(id = "1", label = "Multiple Value Empty", value = null),
-                    MultipleGroupedValues(
-                      id = "1",
-                      label = "Multiple Grouped Values",
-                      value =
-                        listOf(
-                          listOf(
-                            DisplayValue(display = "Value 1"),
-                            DisplayValue(display = "Value 2"),
-                          ),
-                          listOf(DisplayValue(display = "Value 3"), DisplayValue(display = "Value 4")),
-                        ),
-                    ),
-                    MultipleGroupedValues(
-                      id = "1",
-                      label = "Multiple Grouped Values Empty",
-                      value = null,
                     ),
                     ReferenceLink(
                       id = "1",
@@ -81,11 +63,6 @@ class DefaultCreatePdfUiSchemaTest {
                       id = "1",
                       label = "Reference Value",
                       display = "Reference",
-                    ),
-                    ReferenceValue(
-                      id = "1",
-                      label = "Reference Value Empty",
-                      reference = null,
                     ),
                   ),
               ),

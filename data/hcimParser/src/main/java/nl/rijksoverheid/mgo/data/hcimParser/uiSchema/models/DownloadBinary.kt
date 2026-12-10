@@ -20,8 +20,8 @@ import kotlinx.serialization.Serializable
 @SerialName("DOWNLOAD_BINARY")
                 data class DownloadBinary(
     val reference: String? = null,
-    val label: String,
     val id: String,
+    val label: String,
     val type: String = "DOWNLOAD_BINARY"
 ) : UiElement {
 

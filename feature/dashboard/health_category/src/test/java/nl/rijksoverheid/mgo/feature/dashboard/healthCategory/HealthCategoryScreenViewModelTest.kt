@@ -8,16 +8,18 @@ import io.mockk.verify
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import nl.rijksoverheid.mgo.component.error.GetErrorBanner
-import nl.rijksoverheid.mgo.component.organization.MgoOrganization
 import nl.rijksoverheid.mgo.component.organization.TEST_MGO_ORGANIZATION
 import nl.rijksoverheid.mgo.component.pdfViewer.PdfViewerState
+import nl.rijksoverheid.mgo.data.healthCategories.PinnedHealthCategoriesRepository
 import nl.rijksoverheid.mgo.data.healthCategories.models.HealthCategoryGroup
 import nl.rijksoverheid.mgo.data.healthCategories.models.TEST_HEALTH_CATEGORY_LIFESTYLE
 import nl.rijksoverheid.mgo.data.organization.OrganizationRepository
 import nl.rijksoverheid.mgo.feature.dashboard.healthCategory.pdf.CreatePdfHealthCategory
 import nl.rijksoverheid.mgo.feature.dashboard.healthCategory.type.GetHealthCategoryScreenType
+import nl.rijksoverheid.mgo.framework.storage.keyvalue.MemoryMgoKeyValueStorage
 import nl.rijksoverheid.mgo.framework.test.rules.MainDispatcherRule
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -34,11 +36,14 @@ internal class HealthCategoryScreenViewModelTest {
   private val observeListItemsState = mockk<ObserveListItemsState>(relaxed = true)
   private val retryFailedRequests = mockk<RetryFailedRequests>(relaxed = true)
   private val onClearScreen = mockk<OnClearScreen>(relaxed = true)
+  private val keyValueStorage = MemoryMgoKeyValueStorage()
+  private val pinnedRepository = PinnedHealthCategoriesRepository(keyValueStorage)
 
   @Before
   fun setup() {
     // Given: Saved organization
     every { organizationRepository.getSaved(any()) } answers { flowOf(listOf(TEST_MGO_ORGANIZATION)) }
+    keyValueStorage.deleteAll()
   }
 
   @Test
@@ -53,7 +58,7 @@ internal class HealthCategoryScreenViewModelTest {
       every { getErrorBanner.invoke(any(), any()) } answers { flowOf(banner) }
 
       // When: Creating view model
-      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE, filterOrganization = null)
+      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE)
 
       // Then: View state is updated
       viewModel.viewState.test {
@@ -67,7 +72,7 @@ internal class HealthCategoryScreenViewModelTest {
   fun testRetry() =
     runTest {
       // Given: Viewmodel
-      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE, filterOrganization = null)
+      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE)
 
       // When: Calling retry
       viewModel.retry()
@@ -80,7 +85,7 @@ internal class HealthCategoryScreenViewModelTest {
   fun testGeneratePdf() =
     runTest {
       // Given: Viewmodel
-      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE, filterOrganization = null)
+      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE)
 
       viewModel.openPdfViewer.test {
         // When: Calling generatePdf
@@ -96,24 +101,10 @@ internal class HealthCategoryScreenViewModelTest {
     }
 
   @Test
-  fun testGetOrganizationsWithFilter() =
+  fun testGetOrganizations() =
     runTest {
-      // Given: Viewmodel with filter organization
-      val organization = TEST_MGO_ORGANIZATION.copy(id = "2")
-      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE, filterOrganization = organization)
-
-      // When: Calling getOrganizations
-      val organizations = viewModel.getOrganizations()
-
-      // Then: Organization is returned
-      assertEquals(listOf(organization), organizations)
-    }
-
-  @Test
-  fun testGetOrganizationsWithoutFilter() =
-    runTest {
-      // Given: Viewmodel with no filter organization
-      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE, filterOrganization = null)
+      // Given: Viewmodel
+      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE)
 
       // When: Calling getOrganizations
       val organizations = viewModel.getOrganizations()
@@ -123,9 +114,37 @@ internal class HealthCategoryScreenViewModelTest {
     }
 
   @Test
+  fun testTogglePinned() =
+    runTest {
+      // Given: List items and banner
+      every { observeListItemsState.invoke(any(), any(), any()) } answers { flowOf(HealthCategoryScreenViewState.ListItemsState.Loading) }
+      every { getErrorBanner.invoke(any(), any()) } answers { flowOf(null) }
+
+      // Given: Viewmodel
+      val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE)
+
+      viewModel.viewState.test {
+        // Then: Initially not pinned
+        assertFalse(awaitItem().isPinned)
+
+        // When: Toggling pinned
+        viewModel.togglePinned()
+
+        // Then: Category is pinned
+        assertTrue(awaitItem().isPinned)
+
+        // When: Toggling pinned again
+        viewModel.togglePinned()
+
+        // Then: Category is unpinned
+        assertFalse(awaitItem().isPinned)
+      }
+    }
+
+  @Test
   fun testClear() {
     // Given: Viewmodel
-    val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE, filterOrganization = null)
+    val viewModel = createViewModel(category = TEST_HEALTH_CATEGORY_LIFESTYLE)
 
     // When: Calling clear
     viewModel.clear()
@@ -134,19 +153,17 @@ internal class HealthCategoryScreenViewModelTest {
     verify(exactly = 1) { onClearScreen.invoke() }
   }
 
-  fun createViewModel(
-    category: HealthCategoryGroup.HealthCategory,
-    filterOrganization: MgoOrganization?,
-  ) = HealthCategoryScreenViewModel(
-    category = category,
-    filterOrganization = filterOrganization,
-    organizationRepository = organizationRepository,
-    getErrorBanner = getErrorBanner,
-    createPdfHealthCategory = createPdfHealthCategory,
-    observeListItemsState = observeListItemsState,
-    retryFailedRequests = retryFailedRequests,
-    onClearScreen = onClearScreen,
-    getHealthCategoryScreenType = GetHealthCategoryScreenType(),
-    ioDispatcher = mainDispatcherRule.testDispatcher,
-  )
+  fun createViewModel(category: HealthCategoryGroup.HealthCategory) =
+    HealthCategoryScreenViewModel(
+      category = category,
+      organizationRepository = organizationRepository,
+      getErrorBanner = getErrorBanner,
+      createPdfHealthCategory = createPdfHealthCategory,
+      observeListItemsState = observeListItemsState,
+      retryFailedRequests = retryFailedRequests,
+      onClearScreen = onClearScreen,
+      pinnedRepository = pinnedRepository,
+      getHealthCategoryScreenType = GetHealthCategoryScreenType(),
+      ioDispatcher = mainDispatcherRule.testDispatcher,
+    )
 }

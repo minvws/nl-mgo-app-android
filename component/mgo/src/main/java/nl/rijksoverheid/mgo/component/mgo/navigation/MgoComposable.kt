@@ -27,10 +27,12 @@ const val SCREEN_TRANSITION_DURATION_MILLIS = 250
  */
 inline fun <reified T : Any> NavGraphBuilder.mgoComposableDialog(
   deepLinks: List<NavDeepLink> = emptyList(),
+  typeMap: Map<KType, @JvmSuppressWildcards NavType<*>> = emptyMap(),
   crossinline content: @Composable (NavBackStackEntry) -> Unit,
 ) {
   dialog<T>(
     deepLinks = deepLinks,
+    typeMap = typeMap,
     dialogProperties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     content = { backStackEntry ->
       // Disable dim

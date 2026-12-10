@@ -15,31 +15,30 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ZibTobaccoUse(
+    val valueCodeableConcept: MgoCodeableConcept? = null,
     val identifier: List<MgoIdentifier>? = null,
+    val component: Component? = null,
     val performer: List<MgoReference>? = null,
     val effectivePeriod: MgoPeriod? = null,
     val subject: MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-TobaccoUse",
-    val referenceId: String,
-    val valueCodeableConcept: MgoCodeableConcept? = null,
-    val component: Component? = null,
-    val effectiveDateTime: MgoDateTime? = null,
     val fhirVersion: String = "R3",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-TobaccoUse",
     val comment: MgoString? = null,
     val id: String? = null,
+    val referenceId: String,
     val resourceType: String
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
     data class Component(
-        val amount: List<Amount>? = null,
-        val typeOfTobaccoUsed: List<TypeOfTobaccoUsed>? = null,
-        val packYears: List<PackYear>? = null
+        val amount: Amount? = null,
+        val typeOfTobaccoUsed: TypeOfTobaccoUsed? = null,
+        val packYears: PackYears? = null
     )
 
     @Serializable
@@ -53,13 +52,13 @@ data class ZibTobaccoUse(
     )
 
     @Serializable
-    data class PackYear(
+    data class PackYears(
         val valueQuantity: MgoQuantity? = null
     )
 
     companion object {
-        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-TobaccoUse"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-TobaccoUse"
     }
 
 }

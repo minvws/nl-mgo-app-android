@@ -19,16 +19,16 @@ data class ZibHelpFromOthers(
     val period: MgoPeriod? = null,
     val activity: List<Activity>? = null,
     val subject: MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-HelpFromOthers",
     val fhirVersion: String = "R3",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-HelpFromOthers",
     val id: String? = null,
     val referenceId: String,
     val resourceType: String
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
@@ -46,8 +46,8 @@ data class ZibHelpFromOthers(
     )
 
     companion object {
-        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-HelpFromOthers"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-HelpFromOthers"
     }
 
 }

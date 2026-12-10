@@ -4,17 +4,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.navigation
 import androidx.navigation.toRoute
 import nl.rijksoverheid.mgo.feature.dashboard.editOverview.EditOverviewBottomSheet
-import nl.rijksoverheid.mgo.feature.dashboard.healthCategories.HealthCategoriesScreen
 import nl.rijksoverheid.mgo.feature.dashboard.healthCategory.HealthCategoryScreen
+import nl.rijksoverheid.mgo.feature.dashboard.overview.OverviewScreen
 import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.UiSchemaScreen
-import nl.rijksoverheid.mgo.framework.copy.R
-import nl.rijksoverheid.mgo.navigation.localisation.LocalisationNavigation
+import nl.rijksoverheid.mgo.feature.dashboard.uiSchema.dicomViewer.fullscreen.DicomViewerFullScreen
+import nl.rijksoverheid.mgo.navigation.localisation.ManualLocalisationNavigation
+import nl.rijksoverheid.mgo.navigation.mgoComposableDialogExt
 import nl.rijksoverheid.mgo.navigation.mgoComposableExt
 
 /**
@@ -27,8 +28,8 @@ fun NavGraphBuilder.addDashboardOverviewNavGraph(
   rootNavController: NavController,
   navController: NavController,
 ) {
-  navigation<DashboardNavigation.Overview.Root>(DashboardNavigation.Overview.HealthCareCategories) {
-    mgoComposableExt<DashboardNavigation.Overview.HealthCareCategories>(animate = false) { backStackEntry ->
+  navigation<DashboardNavigation.Overview.Root>(DashboardNavigation.Overview.Home) {
+    mgoComposableExt<DashboardNavigation.Overview.Home>(animate = false) { backStackEntry ->
       // Edit overview bottomsheet
       var showBottomSheet by remember { mutableStateOf(false) }
       if (showBottomSheet) {
@@ -37,12 +38,11 @@ fun NavGraphBuilder.addDashboardOverviewNavGraph(
         }
       }
 
-      HealthCategoriesScreen(
-        appBarTitle = stringResource(R.string.overview_heading),
+      OverviewScreen(
         onNavigateToLocalisation = {
-          rootNavController.navigate(LocalisationNavigation.Root)
+          rootNavController.navigate(ManualLocalisationNavigation.Root)
         },
-        onNavigateToHealthCategory = { category, _ ->
+        onNavigateToHealthCategory = { category ->
           navController.navigate(
             DashboardNavigation.Overview.HealthCareCategory(category = category),
           )
@@ -66,9 +66,7 @@ fun NavGraphBuilder.addDashboardOverviewNavGraph(
             ),
           )
         },
-        onNavigateBack = {
-          navController.popBackStack()
-        },
+        onNavigateBack = dropUnlessResumed { navController.popBackStack() },
       )
     }
 
@@ -78,7 +76,7 @@ fun NavGraphBuilder.addDashboardOverviewNavGraph(
         organization = route.organization,
         referenceId = route.referenceId,
         isSummary = route.isSummary,
-        onNavigateToDetail = { organization, referenceId ->
+        onNavigateToReference = { organization, referenceId ->
           val uiSchema =
             DashboardNavigation.Overview.UiSchema(
               organization = organization,
@@ -87,9 +85,26 @@ fun NavGraphBuilder.addDashboardOverviewNavGraph(
             )
           navController.navigate(uiSchema)
         },
-        onNavigateBack = {
-          navController.popBackStack()
+        onNavigateBack = dropUnlessResumed { navController.popBackStack() },
+        onNavigateToDicomViewer = { organization, selectedInstance, dataServiceId ->
+          navController.navigate(
+            DashboardNavigation.Overview.DicomViewerFullScreen(
+              organization = organization,
+              selectedInstance = selectedInstance,
+              dataServiceId = dataServiceId,
+            ),
+          )
         },
+      )
+    }
+
+    mgoComposableDialogExt<DashboardNavigation.Overview.DicomViewerFullScreen> { backStackEntry ->
+      val route = backStackEntry.toRoute<DashboardNavigation.Overview.DicomViewerFullScreen>()
+      DicomViewerFullScreen(
+        organization = route.organization,
+        selectedInstance = route.selectedInstance,
+        dataServiceId = route.dataServiceId,
+        onNavigateBack = dropUnlessResumed { navController.popBackStack() },
       )
     }
   }

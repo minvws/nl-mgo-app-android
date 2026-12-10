@@ -2,15 +2,21 @@ package nl.rijksoverheid.mgo
 
 import android.os.Build
 import android.os.Bundle
+import android.view.MotionEvent
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -23,12 +29,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.core.view.WindowInsetsControllerCompat
-import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -36,17 +40,17 @@ import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import nl.rijksoverheid.mgo.component.mgo.MgoAlertDialog
-import nl.rijksoverheid.mgo.component.mgo.snackbar.DefaultLocalDashboardSnackbarPresenter
-import nl.rijksoverheid.mgo.component.mgo.snackbar.LocalDashboardSnackbarPresenter
+import nl.rijksoverheid.mgo.component.mgo.window.DefaultLocalWindowSizeClass
+import nl.rijksoverheid.mgo.component.mgo.window.LocalWindowSizeClass
 import nl.rijksoverheid.mgo.component.theme.ActionsGhostText
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
-import nl.rijksoverheid.mgo.component.theme.theme.DefaultLocalAppThemeProvider
-import nl.rijksoverheid.mgo.component.theme.theme.LocalAppThemeProvider
-import nl.rijksoverheid.mgo.component.theme.theme.isDarkTheme
+import nl.rijksoverheid.mgo.component.vad.VadRefreshSessionBottomSheet
+import nl.rijksoverheid.mgo.component.vad.VadRefreshSessionBottomSheetViewModel
 import nl.rijksoverheid.mgo.devicerooted.DeviceRootedDialog
 import nl.rijksoverheid.mgo.navigation.dashboard.addDashboardNavGraph
+import nl.rijksoverheid.mgo.navigation.digid.DigidNavigation
 import nl.rijksoverheid.mgo.navigation.digid.addDigidNavGraph
-import nl.rijksoverheid.mgo.navigation.localisation.addLocalisationNavGraph
+import nl.rijksoverheid.mgo.navigation.localisation.addManualLocalisationNavGraph
 import nl.rijksoverheid.mgo.navigation.onboarding.addOnboardingNavGraph
 import nl.rijksoverheid.mgo.framework.copy.R as CopyR
 
@@ -54,28 +58,27 @@ import nl.rijksoverheid.mgo.framework.copy.R as CopyR
  * The app has a single activity architecture, which means this is the entry point to the app and only activity.
  */
 @AndroidEntryPoint
-class MainActivity : FragmentActivity() {
+class MainActivity : AppCompatActivity() {
+  private val viewModel: MainViewModel by viewModels()
+
+  @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
 
     enableEdgeToEdge()
     setContent {
-      val viewModel: MainViewModel = hiltViewModel()
-      val appTheme by viewModel.appTheme.collectAsStateWithLifecycle()
-
       val textSelectionColors =
         TextSelectionColors(
           handleColor = Color.Red,
           backgroundColor = Color.Red,
         )
 
+      val windowWidthSizeClass = calculateWindowSizeClass(this).widthSizeClass
       CompositionLocalProvider(
-        LocalDashboardSnackbarPresenter provides DefaultLocalDashboardSnackbarPresenter(),
-        LocalAppThemeProvider provides DefaultLocalAppThemeProvider(appTheme),
         LocalTextSelectionColors provides textSelectionColors,
+        LocalWindowSizeClass provides DefaultLocalWindowSizeClass(windowWidthSizeClass),
       ) {
-        val isDarkTheme = LocalAppThemeProvider.current.appTheme.isDarkTheme()
-        MgoTheme(modifier = Modifier.fillMaxSize(), isDarkTheme = isDarkTheme) {
+        MgoTheme(modifier = Modifier.fillMaxSize()) {
           val startDestination = remember { viewModel.getStartDestination() }
           val navController = rememberNavController()
 
@@ -101,17 +104,28 @@ class MainActivity : FragmentActivity() {
             // Device rooted dialog
             DeviceRootedDialog(show = false)
 
+            // Handle VAD timeout
+            HandleVadRefreshSession(navController = navController)
+
             // Show a dialog if user takes a screenshot
             HandleScreenshotDetection()
 
             // Set correct status bar icon colors for selected theme
-            LaunchedEffect(isDarkTheme) {
-              WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !isDarkTheme
+            val darkTheme = isSystemInDarkTheme()
+            LaunchedEffect(darkTheme) {
+              WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !darkTheme
             }
           }
         }
       }
     }
+  }
+
+  override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
+    if (ev?.actionMasked == MotionEvent.ACTION_DOWN) {
+      viewModel.onUserActive()
+    }
+    return super.dispatchTouchEvent(ev)
   }
 
   @Composable
@@ -144,8 +158,8 @@ class MainActivity : FragmentActivity() {
     ) {
       addOnboardingNavGraph(navController = navController)
       addDashboardNavGraph(rootNavController = navController, mainViewModel = viewModel)
-      addLocalisationNavGraph(navController = navController)
-      addDigidNavGraph(navController = navController, fromOnboarding = !viewModel.isDigidAuthenticated.invoke())
+      addManualLocalisationNavGraph(navController = navController)
+      addDigidNavGraph(navController = navController, mainViewModel = viewModel)
     }
   }
 
@@ -161,6 +175,23 @@ class MainActivity : FragmentActivity() {
         }
       }
     }
+  }
+
+  @Composable
+  private fun HandleVadRefreshSession(navController: NavHostController) {
+    val viewModel: VadRefreshSessionBottomSheetViewModel = hiltViewModel()
+
+    LaunchedEffect(Unit) {
+      viewModel.loggedOut.collectLatest {
+        navController.navigate(DigidNavigation.Root) {
+          popUpTo(navController.graph.id) {
+            inclusive = true
+          }
+        }
+      }
+    }
+
+    VadRefreshSessionBottomSheet(viewModel = viewModel)
   }
 
   @Composable

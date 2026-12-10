@@ -8,8 +8,13 @@ sealed class FhirResponse(
   data class Success(
     override val request: FhirRequest,
     val cacheKey: MgoStorageCacheKey,
-    val isEmpty: Boolean,
-  ) : FhirResponse(request)
+    val profiles: Set<String>,
+  ) : FhirResponse(request) {
+    /**
+     * An endpoint can be shared by multiple categories, so a response with entries can still have nothing for a category.
+     */
+    fun hasAnyProfile(profiles: Collection<String>): Boolean = profiles.any { profile -> profile in this.profiles }
+  }
 
   data class Error(
     override val request: FhirRequest,
@@ -24,11 +29,11 @@ enum class FhirResponseErrorType {
 }
 
 @Suppress("ktlint:standard:function-naming")
-fun TEST_FHIR_RESPONSE_SUCCESS(isEmpty: Boolean = false) =
+fun TEST_FHIR_RESPONSE_SUCCESS(profiles: Set<String> = setOf()) =
   FhirResponse.Success(
     request = TEST_FHIR_REQUEST,
     cacheKey = "",
-    isEmpty = isEmpty,
+    profiles = profiles,
   )
 
 val TEST_FHIR_RESPONSE_USER_ERROR =

@@ -1,7 +1,6 @@
 package nl.rijksoverheid.mgo.component.mgo
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
@@ -10,7 +9,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults.contentColor
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,6 +30,8 @@ import nl.rijksoverheid.mgo.component.theme.ActionsSolidBackground
 import nl.rijksoverheid.mgo.component.theme.ActionsSolidText
 import nl.rijksoverheid.mgo.component.theme.ActionsTonalBackground
 import nl.rijksoverheid.mgo.component.theme.ActionsTonalText
+import nl.rijksoverheid.mgo.component.theme.BackgroundsTertiary
+import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
 import nl.rijksoverheid.mgo.component.theme.MgoTheme
 import nl.rijksoverheid.mgo.framework.copy.R as CopyR
 
@@ -38,9 +41,11 @@ fun MgoButton(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
   buttonTheme: MgoButtonTheme = MgoButtonTheme.SOLID,
-  buttonHeight: Dp = 48.dp,
+  buttonSize: MgoButtonSize = MgoButtonSize.MEDIUM,
   isLoading: Boolean = false,
   @DrawableRes icon: Int? = null,
+  iconSize: Dp = 22.dp,
+  tintIcon: Boolean = true,
 ) {
   val backgroundColor = buttonTheme.getBackgroundColor()
   val buttonColors =
@@ -48,10 +53,13 @@ fun MgoButton(
       containerColor = backgroundColor,
       contentColor = buttonTheme.getContentColor(),
     )
+  val verticalPadding = buttonSize.getVerticalPadding()
+  val buttonHeight = buttonSize.getButtonHeight()
+  val horizontalPadding = buttonSize.getHorizontalPadding()
   if (backgroundColor == Color.Transparent) {
     TextButton(
-      modifier = modifier.heightIn(min = 48.dp),
-      contentPadding = PaddingValues(vertical = 12.dp, horizontal = 24.dp),
+      modifier = modifier.heightIn(min = buttonSize.getButtonHeight()),
+      contentPadding = PaddingValues(vertical = verticalPadding, horizontal = horizontalPadding),
       content = {
         Row(verticalAlignment = Alignment.CenterVertically) {
           if (isLoading) {
@@ -60,6 +68,8 @@ fun MgoButton(
             IdleButtonContent(
               buttonText = buttonText,
               icon = icon,
+              iconSize = iconSize,
+              tintIcon = tintIcon,
             )
           }
         }
@@ -74,7 +84,7 @@ fun MgoButton(
   } else {
     Button(
       modifier = modifier.heightIn(min = buttonHeight),
-      contentPadding = PaddingValues(vertical = buttonHeight / 4, horizontal = 24.dp),
+      contentPadding = PaddingValues(vertical = verticalPadding, horizontal = horizontalPadding),
       content = {
         if (isLoading) {
           LoadingButtonContent(buttonTheme.getContentColor())
@@ -82,6 +92,8 @@ fun MgoButton(
           IdleButtonContent(
             buttonText = buttonText,
             icon = icon,
+            iconSize = iconSize,
+            tintIcon = tintIcon,
           )
         }
       },
@@ -120,14 +132,19 @@ private fun LoadingButtonContent(
 private fun IdleButtonContent(
   buttonText: String,
   @DrawableRes icon: Int?,
+  iconSize: Dp,
+  tintIcon: Boolean,
   modifier: Modifier = Modifier,
 ) {
   Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
     if (icon != null) {
-      Image(
-        modifier = Modifier.padding(end = 8.dp),
+      // Use a fixed size, so the icon never changes the height of the button
+      Icon(
+        modifier = Modifier.padding(end = 8.dp).size(iconSize),
         painter = painterResource(icon),
         contentDescription = null,
+        // Use the color of the button text, unless the icon has its own colors (like a logo)
+        tint = if (tintIcon) LocalContentColor.current else Color.Unspecified,
       )
     }
 
@@ -143,6 +160,12 @@ enum class MgoButtonTheme {
   SOLID,
   TONAL,
   GHOST,
+  DISABLED,
+}
+
+enum class MgoButtonSize {
+  SMALL,
+  MEDIUM,
 }
 
 @Composable
@@ -151,6 +174,7 @@ private fun MgoButtonTheme.getBackgroundColor(): Color =
     MgoButtonTheme.SOLID -> MaterialTheme.colorScheme.ActionsSolidBackground()
     MgoButtonTheme.TONAL -> MaterialTheme.colorScheme.ActionsTonalBackground()
     MgoButtonTheme.GHOST -> Color.Transparent
+    MgoButtonTheme.DISABLED -> MaterialTheme.colorScheme.BackgroundsTertiary()
   }
 
 @Composable
@@ -159,6 +183,23 @@ private fun MgoButtonTheme.getContentColor(): Color =
     MgoButtonTheme.SOLID -> MaterialTheme.colorScheme.ActionsSolidText()
     MgoButtonTheme.TONAL -> MaterialTheme.colorScheme.ActionsTonalText()
     MgoButtonTheme.GHOST -> MaterialTheme.colorScheme.ActionsGhostText()
+    MgoButtonTheme.DISABLED -> MaterialTheme.colorScheme.LabelsSecondary()
+  }
+
+@Composable
+private fun MgoButtonSize.getButtonHeight(): Dp =
+  when (this) {
+    MgoButtonSize.SMALL -> 40.dp
+    MgoButtonSize.MEDIUM -> 56.dp
+  }
+
+@Composable
+private fun MgoButtonSize.getVerticalPadding(): Dp = getButtonHeight() / 4
+
+private fun MgoButtonSize.getHorizontalPadding(): Dp =
+  when (this) {
+    MgoButtonSize.SMALL -> 16.dp
+    MgoButtonSize.MEDIUM -> 24.dp
   }
 
 @PreviewLightDark
@@ -175,7 +216,7 @@ internal fun MgoButtonPrimarySolidPreview() {
 internal fun MgoButtonPrimarySolidWithIconPreview() {
   MgoTheme {
     MgoButton(modifier = Modifier.padding(16.dp), buttonText = "Click me", onClick = {
-    }, buttonTheme = MgoButtonTheme.SOLID, icon = R.drawable.ic_digid)
+    }, buttonTheme = MgoButtonTheme.SOLID, icon = R.drawable.ic_digid, tintIcon = false)
   }
 }
 
@@ -207,6 +248,33 @@ internal fun MgoButtonPrimaryTonalPreview() {
 internal fun MgoButtonPrimaryGhostPreview() {
   MgoTheme {
     MgoButton(modifier = Modifier.padding(16.dp), buttonText = "Click me", onClick = {
+    }, buttonTheme = MgoButtonTheme.GHOST)
+  }
+}
+
+@PreviewLightDark
+@Composable
+internal fun MgoButtonPrimaryDisabledPreview() {
+  MgoTheme {
+    MgoButton(modifier = Modifier.padding(16.dp), buttonText = "Click me", onClick = {
+    }, buttonTheme = MgoButtonTheme.DISABLED)
+  }
+}
+
+@Composable
+@PreviewLightDark
+internal fun MgoButtonSmallSolidPreview() {
+  MgoTheme {
+    MgoButton(modifier = Modifier.padding(16.dp), buttonSize = MgoButtonSize.SMALL, buttonText = "Click me", onClick = {
+    }, buttonTheme = MgoButtonTheme.SOLID)
+  }
+}
+
+@Composable
+@PreviewLightDark
+internal fun MgoButtonSmallGhostPreview() {
+  MgoTheme {
+    MgoButton(modifier = Modifier.padding(16.dp), buttonSize = MgoButtonSize.SMALL, buttonText = "Click me", onClick = {
     }, buttonTheme = MgoButtonTheme.GHOST)
   }
 }

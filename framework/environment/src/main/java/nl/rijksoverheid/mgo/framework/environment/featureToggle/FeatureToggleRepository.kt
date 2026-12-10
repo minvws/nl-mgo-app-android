@@ -23,20 +23,37 @@ val FEATURE_TOGGLE_SKIP_DIGID_LOGIN =
     initialValue = false,
   )
 
-private val featureToggles = listOf(FEATURE_TOGGLE_FLAG_SECURE, FEATURE_TOGGLE_SKIP_DIGID_LOGIN)
+/**
+ * Overrides the VAD access token lifetime (in seconds) returned by the backend.
+ * A value of [VAD_ACCESS_TOKEN_EXPIRES_IN_BACKEND] means the backend value is used.
+ */
+const val VAD_ACCESS_TOKEN_EXPIRES_IN_BACKEND = 0
+
+val FEATURE_TOGGLE_VAD_ACCESS_TOKEN_EXPIRES_IN =
+  FeatureToggle(
+    id = "FEATURE_TOGGLE_VAD_ACCESS_TOKEN_EXPIRES_IN",
+    name = "VAD sessieduur",
+    description = "Overschrijf de sessieduur van de vad.",
+    initialValue = VAD_ACCESS_TOKEN_EXPIRES_IN_BACKEND,
+    options =
+      listOf(
+        FeatureToggleOption(value = VAD_ACCESS_TOKEN_EXPIRES_IN_BACKEND, label = "VAD Backend"),
+        FeatureToggleOption(value = 70, label = "1 minuut 10 seconden"),
+        FeatureToggleOption(value = 90, label = "1 minuut 30 seconden"),
+        FeatureToggleOption(value = 120, label = "2 minuten"),
+        FeatureToggleOption(value = 180, label = "3 minuten"),
+      ),
+  )
+
+private val featureToggles: List<FeatureToggle<out Any>> =
+  listOf(FEATURE_TOGGLE_FLAG_SECURE, FEATURE_TOGGLE_SKIP_DIGID_LOGIN, FEATURE_TOGGLE_VAD_ACCESS_TOKEN_EXPIRES_IN)
 
 class FeatureToggleRepository
   @Inject
   constructor(
     @Named("sharedPreferencesMgoKeyValueStorage") private val keyValueStore: MgoKeyValueStorage,
   ) {
-    fun get(): List<FeatureToggleEntry<*>> =
-      featureToggles.map { toggle ->
-        FeatureToggleEntry(
-          toggle = toggle,
-          value = keyValueStore.get(toggle.id) ?: toggle.initialValue,
-        )
-      }
+    fun get(): List<FeatureToggleEntry<*>> = featureToggles.map { toggle -> get(toggle) }
 
     fun <T : Any> get(toggle: FeatureToggle<T>): FeatureToggleEntry<T> =
       FeatureToggleEntry(

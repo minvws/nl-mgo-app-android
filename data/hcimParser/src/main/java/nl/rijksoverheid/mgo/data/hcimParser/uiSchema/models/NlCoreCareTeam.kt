@@ -18,8 +18,8 @@ data class NlCoreCareTeam(
     val identifier: List<MgoIdentifier>? = null,
     val period: MgoPeriod? = null,
     val subject: MgoReference? = null,
-    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-careteam",
     val fhirVersion: String = "R3",
+    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-careteam",
     val id: String? = null,
     val participant: List<Participant>? = null,
     val referenceId: String,
@@ -27,19 +27,19 @@ data class NlCoreCareTeam(
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
     data class Participant(
-        val participant: MgoReference? = null,
-        val healthProfessionalRole: MgoCodeableConcept? = null
+        val healthProfessionalRole: MgoCodeableConcept? = null,
+        val participant: MgoReference? = null
     )
 
     companion object {
-        private const val cg_str0 = "http://fhir.nl/fhir/StructureDefinition/nl-core-careteam"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://fhir.nl/fhir/StructureDefinition/nl-core-careteam"
     }
 
 }

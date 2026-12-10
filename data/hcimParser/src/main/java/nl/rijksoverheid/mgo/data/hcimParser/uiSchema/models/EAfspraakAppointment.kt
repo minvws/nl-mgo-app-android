@@ -16,26 +16,26 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class EAfspraakAppointment(
     val patientInstructions: List<ExtensionValue_Of_MgoString>,
-    val identifier: List<MgoIdentifier>? = null,
     val appointmentType: MgoCodeableConcept? = null,
+    val identifier: List<MgoIdentifier>? = null,
     val reason: List<MgoCodeableConcept>? = null,
-    val specialty: List<MgoCodeableConcept>? = null,
     val incomingReferral: List<MgoReference>? = null,
+    val specialty: List<MgoCodeableConcept>? = null,
     val created: MgoDateTime? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/eAfspraak-Appointment",
     val start: MgoDateTime? = null,
     val description: MgoString? = null,
     val minutesDuration: MgoPositiveInt? = null,
-    val serviceCategory: MgoCodeableConcept? = null,
     val participant: List<Participant>? = null,
     val referenceId: String,
-    val onlineEditable: ExtensionValue_Of_structure_0_7684640433546008? = null,
+    val serviceCategory: MgoCodeableConcept? = null,
+    val onlineEditable: EAfspraakAppointment_onlineEditable? = null,
     val fhirVersion: String = "R3",
     val end: MgoDateTime? = null,
-    val indication: List<MgoReference>? = null,
     val id: String? = null,
-    val status: Status,
-    val resourceType: String
+    val indication: List<MgoReference>? = null,
+    val resourceType: String,
+    val status: Status
 ) {
 
     init {
@@ -47,8 +47,8 @@ data class EAfspraakAppointment(
     data class Participant(
         val actor: MgoReference? = null,
         val type: Type,
-        val required: MgoCode_Of_required_optional_information_only? = null,
-        val status: MgoCode_Of_accepted_declined_tentative_needs_action? = null
+        val required: MgoCode_Of_string? = null,
+        val status: MgoCode_Of_string? = null
     )
 
     @Serializable
@@ -66,8 +66,6 @@ data class EAfspraakAppointment(
         init {
             if (_type != null)
                 require(_type == cg_str2) { "_type not constant value $cg_str2 - $_type" }
-            if (value != null)
-                require(value in cg_array3) { "value not in enumerated values - $value" }
         }
 
     }
@@ -76,16 +74,6 @@ data class EAfspraakAppointment(
         private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/eAfspraak-Appointment"
         private const val cg_str1 = "R3"
         private const val cg_str2 = "code"
-        private val cg_array3 = setOf(
-            "entered-in-error",
-            "cancelled",
-            "proposed",
-            "pending",
-            "booked",
-            "arrived",
-            "fulfilled",
-            "noshow"
-        )
     }
 
 }

@@ -15,25 +15,25 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ZibMedicationAgreement(
-    val requester: MgoReference? = null,
-    val identifier: List<MgoIdentifier>? = null,
+    val requester: Requester,
     val additionalInformation: ExtensionValue_Of_MgoCodeableConcept? = null,
+    val identifier: List<MgoIdentifier>? = null,
     val note: List<MgoAnnotation>? = null,
     val medicationTreatment: ExtensionValue_Of_MgoIdentifier? = null,
     val authoredOn: MgoDateTime? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-MedicationAgreement",
     val reasonReference: List<MgoReference>? = null,
     val stopType: ExtensionValue_Of_MgoCodeableConcept? = null,
-    val dossageInstruction: List<DossageInstruction>? = null,
     val referenceId: String,
     val medicationReference: MgoReference? = null,
     val repeatPeriodCyclicalSchedule: ExtensionValue_Of_MgoDuration? = null,
     val periodOfUse: ExtensionValue_Of_MgoPeriod? = null,
+    val dosageInstruction: List<DosageInstruction>? = null,
     val usageDuration: ExtensionValue_Of_MgoDuration? = null,
     val patient: MgoReference? = null,
     val fhirVersion: String = "R3",
-    val reasonCode: List<MgoCodeableConcept>? = null,
     val id: String? = null,
+    val reasonCode: List<MgoCodeableConcept>? = null,
     val resourceType: String
 ) {
 
@@ -43,16 +43,21 @@ data class ZibMedicationAgreement(
     }
 
     @Serializable
-    data class DossageInstruction(
+    data class Requester(
+        val agent: MgoReference? = null
+    )
+
+    @Serializable
+    data class DosageInstruction(
         val additionalInstruction: List<MgoCodeableConcept>? = null,
         val rateRatio: MgoRatio? = null,
         val doseQuantity: MgoQuantityProps? = null,
-        val timing: ZibAdministrationSchedule,
         val rateQuantity: MgoQuantityProps? = null,
+        val timing: ZibAdministrationSchedule,
         val sequence: MgoInteger? = null,
         val route: MgoCodeableConcept? = null,
-        val rateRange: MgoRange? = null,
         val _profile: String,
+        val rateRange: MgoRange? = null,
         val doseRange: MgoRange? = null,
         val maxDosePerPeriod: MgoRatio? = null,
         val text: MgoString? = null,

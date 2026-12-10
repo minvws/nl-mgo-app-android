@@ -27,6 +27,10 @@ class FeatureToggleRepositoryTest {
           toggle = FEATURE_TOGGLE_SKIP_DIGID_LOGIN,
           value = false,
         ),
+        FeatureToggleEntry(
+          toggle = FEATURE_TOGGLE_VAD_ACCESS_TOKEN_EXPIRES_IN,
+          value = VAD_ACCESS_TOKEN_EXPIRES_IN_BACKEND,
+        ),
       )
     assertEquals(expected, toggles)
   }
@@ -59,6 +63,10 @@ class FeatureToggleRepositoryTest {
               toggle = FEATURE_TOGGLE_SKIP_DIGID_LOGIN,
               value = false,
             ),
+            FeatureToggleEntry(
+              toggle = FEATURE_TOGGLE_VAD_ACCESS_TOKEN_EXPIRES_IN,
+              value = VAD_ACCESS_TOKEN_EXPIRES_IN_BACKEND,
+            ),
           )
         assertEquals(expected, toggles)
       }
@@ -82,6 +90,20 @@ class FeatureToggleRepositoryTest {
     }
 
   @Test
+  fun testObserveAfterDeleteAll() =
+    runTest {
+      repository.set(FEATURE_TOGGLE_SKIP_DIGID_LOGIN, true)
+
+      repository.observe(FEATURE_TOGGLE_SKIP_DIGID_LOGIN).test {
+        assertEquals(FeatureToggleEntry(toggle = FEATURE_TOGGLE_SKIP_DIGID_LOGIN, value = true), awaitItem())
+
+        keyValueStorage.deleteAll()
+
+        assertEquals(FeatureToggleEntry(toggle = FEATURE_TOGGLE_SKIP_DIGID_LOGIN, value = false), awaitItem())
+      }
+    }
+
+  @Test
   fun testSet() {
     // When: Calling set
     repository.set(FEATURE_TOGGLE_SKIP_DIGID_LOGIN, true)
@@ -89,5 +111,15 @@ class FeatureToggleRepositoryTest {
     // Then: Toggle is true
     val toggle = repository.get(FEATURE_TOGGLE_SKIP_DIGID_LOGIN)
     assertTrue(toggle.value)
+  }
+
+  @Test
+  fun testSetOption() {
+    // When: Calling set with one of the options
+    repository.set(FEATURE_TOGGLE_VAD_ACCESS_TOKEN_EXPIRES_IN, 90)
+
+    // Then: Toggle has the selected value
+    val toggle = repository.get(FEATURE_TOGGLE_VAD_ACCESS_TOKEN_EXPIRES_IN)
+    assertEquals(90, toggle.value)
   }
 }

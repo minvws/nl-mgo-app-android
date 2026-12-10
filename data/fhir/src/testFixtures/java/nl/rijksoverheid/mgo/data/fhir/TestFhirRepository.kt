@@ -5,8 +5,8 @@ import kotlinx.coroutines.flow.flow
 import java.io.File
 
 class TestFhirRepository : FhirRepository {
-  private var observeResults: List<FhirResponse> = listOf(TEST_FHIR_RESPONSE_SUCCESS(false))
-  private var observeResult: FhirResponse = TEST_FHIR_RESPONSE_SUCCESS(false)
+  private var observeResults: List<FhirResponse> = listOf(TEST_FHIR_RESPONSE_SUCCESS())
+  private var observeResult: FhirResponse = TEST_FHIR_RESPONSE_SUCCESS()
   private var fetchBinaryResult: Result<FhirBinary> = Result.failure(IllegalStateException("Not set"))
   private var fetchAmount: Int = 0
 
@@ -42,6 +42,7 @@ class TestFhirRepository : FhirRepository {
     resourceEndpoint: String,
     url: String,
     fileDir: File,
+    medmijId: String,
   ): Result<FhirBinary> = this.fetchBinaryResult
 
   fun setFetchBinaryResult(result: Result<FhirBinary>) {

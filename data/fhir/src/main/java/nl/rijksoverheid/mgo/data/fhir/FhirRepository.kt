@@ -21,5 +21,6 @@ interface FhirRepository {
     resourceEndpoint: String,
     url: String,
     fileDir: File,
+    medmijId: String,
   ): Result<FhirBinary>
 }

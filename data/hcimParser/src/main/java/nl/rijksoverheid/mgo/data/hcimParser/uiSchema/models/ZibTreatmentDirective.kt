@@ -22,8 +22,8 @@ data class ZibTreatmentDirective(
     val period: MgoPeriod? = null,
     val sourceIdentifier: MgoIdentifier? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentDirective",
-    val sourceAttachment: MgoAttachment? = null,
     val exceptRestrictions: List<ExceptRestriction>? = null,
+    val sourceAttachment: MgoAttachment? = null,
     val additionalSources: AdditionalSources? = null,
     val referenceId: String,
     val consentingParty: List<MgoReference>? = null,
@@ -32,7 +32,7 @@ data class ZibTreatmentDirective(
     val treatmentPermitted: ExtensionValue_Of_MgoCodeableConcept? = null,
     val comment: ExtensionValue_Of_MgoString? = null,
     val id: String? = null,
-    val verification: ExtensionValue_Of_structure_0_4480846775799292? = null,
+    val verification: ZibTreatmentDirective_verification? = null,
     val resourceType: String
 ) {
 

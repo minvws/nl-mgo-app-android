@@ -17,8 +17,8 @@ import kotlinx.serialization.Serializable
 data class NlCoreOrganization(
     val identifier: List<MgoIdentifier>? = null,
     val address: List<Addres>? = null,
-    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-organization",
     val fhirVersion: String = "R3",
+    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-organization",
     val name: MgoString? = null,
     val alias: List<MgoString>? = null,
     val telecom: List<Telecom>? = null,
@@ -29,8 +29,8 @@ data class NlCoreOrganization(
 ) {
 
     init {
-        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
-        require(fhirVersion == cg_str2) { "fhirVersion not constant value $cg_str2 - $fhirVersion" }
+        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(profile == cg_str2) { "profile not constant value $cg_str2 - $profile" }
     }
 
     @Serializable
@@ -39,8 +39,8 @@ data class NlCoreOrganization(
         val _profile: String,
         val city: MgoString? = null,
         val addressType: MgoCodeableConcept? = null,
-        val use: MgoCode_Of_string? = null,
         val line: List<NlCoreAddressStreetNameHouseNumber>? = null,
+        val use: MgoCode_Of_string? = null,
         val district: MgoString? = null,
         val postalCode: MgoString? = null,
         val official: MgoBoolean? = null,
@@ -76,8 +76,8 @@ data class NlCoreOrganization(
 
     companion object {
         private const val cg_str0 = "http://fhir.nl/fhir/StructureDefinition/nl-core-address"
-        private const val cg_str1 = "http://fhir.nl/fhir/StructureDefinition/nl-core-organization"
-        private const val cg_str2 = "R3"
+        private const val cg_str1 = "R3"
+        private const val cg_str2 = "http://fhir.nl/fhir/StructureDefinition/nl-core-organization"
         private const val cg_str3 = "http://fhir.nl/fhir/StructureDefinition/nl-core-contactpoint"
     }
 

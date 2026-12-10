@@ -18,13 +18,13 @@ internal fun NavGraphBuilder.addDashboardNavGraph(
         overviewNavGraph = { navController ->
           addDashboardOverviewNavGraph(rootNavController = rootNavController, navController = navController)
         },
-        organizationsStartDestination = DashboardNavigation.Organizations.Root,
-        organizationsNavGraph = { navController ->
-          addDashboardOrganizationsNavGraph(rootNavController = rootNavController, navController = navController)
+        medicalRecordStartDestination = DashboardNavigation.MedicalRecord.Root,
+        medicalRecordNavGraph = { navController ->
+          addDashboardMedicalRecordNavGraph(rootNavController = rootNavController, navController = navController)
         },
-        settingsStartDestination = DashboardNavigation.Settings.Root,
-        settingsNavGraph = { navController ->
-          addDashboardSettingsNavGraph(
+        profileStartDestination = DashboardNavigation.Profile.Root,
+        profileNavGraph = { navController ->
+          addDashboardProfileNavGraph(
             mainViewModel = mainViewModel,
             rootNavController = rootNavController,
             navController = navController,

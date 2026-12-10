@@ -14,6 +14,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import nl.rijksoverheid.mgo.component.mgo.MgoListItemCard
+import nl.rijksoverheid.mgo.component.mgo.mgoListItemCardPosition
 import nl.rijksoverheid.mgo.component.organization.MgoOrganization
 import nl.rijksoverheid.mgo.component.theme.CategoriesRijkslint
 import nl.rijksoverheid.mgo.component.theme.LabelsSecondary
@@ -54,16 +56,17 @@ fun LazyListScope.ListItemsGroupedByDate(
       val listItem = listItemGroup.items[position]
       val isLastItem = position == listItemGroup.items.lastIndex
       val isLastItemGroup = isLastItem && isLastItemGroup
-      HealthCategoryCard(
+      MgoListItemCard(
         modifier =
           Modifier.then(if (isLastItemGroup) Modifier else Modifier.timeline(null)).padding(
             top = if (position == 0) 12.dp else 0.dp,
             start = 16.dp,
-            bottom = if (isLastItem) 24.dp else 8.dp,
+            bottom = if (isLastItem) 24.dp else 2.dp,
           ),
-        title = listItem.title,
-        subtitle = listItem.subtitle,
-        detail = listItem.detail,
+        position = mgoListItemCardPosition(index = position, size = listItemGroup.items.size),
+        headline = listItem.title,
+        supporting = listItem.subtitle,
+        trailing = listItem.detail,
         onClick = { onClickListItem(listItem.organization, listItem.mgoResource.referenceId) },
       )
     }
@@ -85,11 +88,12 @@ fun LazyListScope.ListItemsGroupedByDate(
 
     items(listItemGroupWithoutDate.items.size) { position ->
       val listItem = listItemGroupWithoutDate.items[position]
-      HealthCategoryCard(
-        modifier = Modifier.padding(top = 8.dp),
-        title = listItem.title,
-        subtitle = listItem.subtitle,
-        detail = listItem.detail,
+      MgoListItemCard(
+        modifier = Modifier.padding(top = if (position == 0) 8.dp else 2.dp),
+        position = mgoListItemCardPosition(index = position, size = listItemGroupWithoutDate.items.size),
+        headline = listItem.title,
+        supporting = listItem.subtitle,
+        trailing = listItem.detail,
         onClick = { onClickListItem(listItem.organization, listItem.mgoResource.referenceId) },
       )
     }

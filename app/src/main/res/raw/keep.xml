@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Keep all heading and subheading string resources.
+  Keep all heading, subheading, description and short description string resources.
 
   These strings are referenced dynamically via health-categories.json and are
   therefore not detected as used by the Android resource shrinker.
@@ -8,4 +8,4 @@
 -->
 <resources
     xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@string/*heading,@string/*subheading" />
+    tools:keep="@string/*heading,@string/*subheading,@string/*description,@string/*short_description" />

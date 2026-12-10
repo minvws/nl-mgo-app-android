@@ -19,10 +19,10 @@ data class ZibAlert(
     val period: MgoPeriod? = null,
     val code: MgoCodeableConcept? = null,
     val author: MgoReference? = null,
-    val patient: MgoReference? = null,
     val concernReference: ExtensionValue_Of_MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-Alert",
+    val patient: MgoReference? = null,
     val fhirVersion: String = "R3",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-Alert",
     val id: String? = null,
     val category: MgoCodeableConcept? = null,
     val referenceId: String,
@@ -30,13 +30,13 @@ data class ZibAlert(
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     companion object {
-        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-Alert"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-Alert"
     }
 
 }

@@ -15,38 +15,43 @@ import org.gradle.kotlin.dsl.register
 import org.gradle.kotlin.dsl.withType
 import javax.inject.Inject
 
+/**
+ * Paparazzi still requires `src/test/snapshots` to exist when verify runs, even with
+ * `.optional()` on the task input (2.0.0-alpha05). See:
+ * https://github.com/cashapp/paparazzi/issues/1692
+ * https://github.com/cashapp/paparazzi/issues/1980
+ */
 @CacheableTask
-abstract class CreateSnapshotsDirTask @Inject constructor(
+abstract class CreateSnapshotsDirTask
+  @Inject
+  constructor(
     private val layout: ProjectLayout,
     objects: ObjectFactory,
-) : DefaultTask() {
-
+  ) : DefaultTask() {
     @Input
     val snapshotPath: Property<String> = objects.property<String>().convention("src/test/snapshots")
 
     @OutputDirectory
-    val snapshotDir: RegularFileProperty = objects.fileProperty().convention {
+    val snapshotDir: RegularFileProperty =
+      objects.fileProperty().convention {
         layout.projectDirectory.file(snapshotPath.get()).asFile
-    }
+      }
 
     @TaskAction
     fun run() {
-        snapshotDir.get().asFile.mkdirs()
+      snapshotDir.get().asFile.mkdirs()
     }
 
     companion object {
-        const val NAME = "createSnapshotsDirTask"
+      const val NAME = "createSnapshotsDirTask"
 
+      fun register(project: Project) {
+        val createSnapshotsDirTask: TaskProvider<CreateSnapshotsDirTask> =
+          project.tasks.register<CreateSnapshotsDirTask>(NAME)
 
-        fun register(project: Project) {
-            val createSnapshotsDirTask: TaskProvider<CreateSnapshotsDirTask> =
-                project.tasks.register<CreateSnapshotsDirTask>(NAME)
-
-            project.tasks.withType<Test>().configureEach {
-                inputs.files(createSnapshotsDirTask)
-            }
-
+        project.tasks.withType<Test>().configureEach {
+          inputs.files(createSnapshotsDirTask)
         }
+      }
     }
-
-}
+  }

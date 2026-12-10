@@ -24,6 +24,7 @@ import nl.rijksoverheid.mgo.component.theme.ActionsSolidBackground
 import nl.rijksoverheid.mgo.component.theme.ActionsSolidText
 import nl.rijksoverheid.mgo.component.theme.ActionsTonalBackground
 import nl.rijksoverheid.mgo.component.theme.ActionsTonalText
+import nl.rijksoverheid.mgo.component.theme.BackgroundsInvert
 import nl.rijksoverheid.mgo.component.theme.BackgroundsPrimary
 import nl.rijksoverheid.mgo.component.theme.BackgroundsSecondary
 import nl.rijksoverheid.mgo.component.theme.BackgroundsTertiary
@@ -69,6 +70,7 @@ private fun Backgrounds() {
       ThemeSample(theme = MaterialTheme.colorScheme.BackgroundsPrimary(), text = "Backgrounds Primary")
       ThemeSample(theme = MaterialTheme.colorScheme.BackgroundsSecondary(), text = "Backgrounds Secondary")
       ThemeSample(theme = MaterialTheme.colorScheme.BackgroundsTertiary(), text = "Backgrounds Tertiary")
+      ThemeSample(theme = MaterialTheme.colorScheme.BackgroundsInvert(), text = "Backgrounds Invert")
     }
   }
 }

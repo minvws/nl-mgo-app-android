@@ -1,3 +1,4 @@
+import org.sonarqube.gradle.SonarExtension
 import org.sonarqube.gradle.SonarProperties
 
 plugins {
@@ -42,6 +43,13 @@ sonar {
   }
 }
 
+// Match the Kover report flavor; avoids Sonar defaulting with a warning under AGP 9.
+project(":app") {
+  extensions.configure<SonarExtension> {
+    setAndroidVariant("tstDebug")
+  }
+}
+
 private fun Project.getExcludes(): String {
   val pathExclusions = getExcludePaths()
   val contentExclusions =
@@ -68,7 +76,9 @@ private fun getExcludePaths(): String =
     add("framework/storage/src/main/java/nl/rijksoverheid/mgo/framework/storage/bytearray/EncryptedMgoByteArrayStorage.kt") // Specific android related class
     add("data/hcimParser/src/main/java/nl/rijksoverheid/mgo/data/hcimParser/uiSchema/models/**") // Generated shared classes
     add("data/healthcare/src/main/java/nl/rijksoverheid/mgo/data/healthcare/**") // Health care module
+    add("feature/localisation/manual/src/main/java/nl/rijksoverheid/mgo/feature/localisation/manual/InteroplabViewModel.kt") // Development purposes
     add("**/EncryptedFile.kt") // EncryptedFile (can be tested with Android Test)
+    add("**/*.js")
   }.joinToString(",")
 
 private fun getExcludeContents(): List<String> =

@@ -3,8 +3,10 @@ USING fts5(
   id UNINDEXED,
   displayName,
   addressLine UNINDEXED,
+  city UNINDEXED,
   dataServicesJson UNINDEXED,
   searchBlob,
+  medmijId UNINDEXED,
   tokenize = 'porter'
 );
 
@@ -17,14 +19,31 @@ CREATE TABLE IF NOT EXISTS endpoints (
     url TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS organization_permissions (
+    organizationId TEXT PRIMARY KEY,
+    permission INTEGER NOT NULL
+);
+
 getSavedOrganizations:
 SELECT
-    organizations.*,
+    organizations.id,
+    organizations.displayName,
+    organizations.addressLine,
+    organizations.city,
+    organizations.dataServicesJson,
+    organizations.searchBlob,
+    organizations.medmijId,
+    CASE
+        WHEN organization_permissions.organizationId IS NOT NULL AND organization_permissions.permission != 0 THEN 1
+        ELSE 0
+    END AS permission,
     1 AS added,
     0 AS score
 FROM organizations
 INNER JOIN saved_organizations
     ON organizations.id = saved_organizations.organizationId
+LEFT JOIN organization_permissions
+    ON organizations.id = organization_permissions.organizationId
 ORDER BY displayName;
 
 insertSavedOrganization:
@@ -36,12 +55,28 @@ DELETE FROM saved_organizations
 WHERE organizationId = ?;
 
 insertOrganization:
-INSERT INTO organizations(id, displayName, addressLine, dataServicesJson, searchBlob)
-VALUES (?, ?, ?, ?, ?);
+INSERT INTO organizations(id, displayName, addressLine, city, dataServicesJson, searchBlob, medmijId)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+updateOrganizationPermission:
+INSERT OR REPLACE INTO organization_permissions(organizationId, permission)
+SELECT id, ?
+FROM organizations
+WHERE displayName = ?;
 
 searchOrganizations:
 SELECT
-    organizations.*,
+    organizations.id,
+    organizations.displayName,
+    organizations.addressLine,
+    organizations.city,
+    organizations.dataServicesJson,
+    organizations.searchBlob,
+    organizations.medmijId,
+    CASE
+        WHEN organization_permissions.organizationId IS NOT NULL AND organization_permissions.permission != 0 THEN 1
+        ELSE 0
+    END AS permission,
     CASE
         WHEN saved_organizations.organizationId IS NOT NULL THEN 1
         ELSE 0
@@ -50,6 +85,8 @@ SELECT
 FROM organizations
 LEFT JOIN saved_organizations
     ON organizations.id = saved_organizations.organizationId
+LEFT JOIN organization_permissions
+    ON organizations.id = organization_permissions.organizationId
 WHERE organizations MATCH ?
 ORDER BY score
 LIMIT 100;

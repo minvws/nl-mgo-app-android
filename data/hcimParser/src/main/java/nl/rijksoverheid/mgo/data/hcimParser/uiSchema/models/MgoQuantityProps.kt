@@ -19,7 +19,7 @@ import kotlinx.serialization.Serializable
 data class MgoQuantityProps(
     val comparator: String? = null,
     val unit: String? = null,
-    val system: String? = null,
     val code: String? = null,
+    val system: String? = null,
     val value: Double? = null
 )

@@ -144,12 +144,45 @@ internal object MainModule {
 
   @Provides
   @Singleton
+  @Named("vadUrl")
+  fun providesVadUrl(environmentRepository: EnvironmentRepository): String =
+    when (val environment = environmentRepository.getEnvironment()) {
+      is Environment.Tst -> "https://vad.k8s-test.mgo.irealisatie.nl"
+      is Environment.Acc -> "https://vad.test.mgo.irealisatie.nl"
+      is Environment.Prod -> "https://vad.test.mgo.irealisatie.nl"
+      is Environment.Custom -> environment.url
+    }
+
+  @Provides
+  @Singleton
+  @Named("vadClientId")
+  fun providesVadClientId(environmentRepository: EnvironmentRepository): String =
+    when (val environment = environmentRepository.getEnvironment()) {
+      is Environment.Tst -> "a2b61ef5-a71d-4b3d-b900-1cf198fd9b45"
+      is Environment.Acc -> "a2b61ef5-a71d-4b3d-b900-1cf198fd9b45"
+      is Environment.Prod -> "a2b61ef5-a71d-4b3d-b900-1cf198fd9b45"
+      is Environment.Custom -> environment.url
+    }
+
+  @Provides
+  @Singleton
   @Named("endpointsUrl")
   fun provideEndpointsUrl(environmentRepository: EnvironmentRepository): String =
     when (val environment = environmentRepository.getEnvironment()) {
       is Environment.Acc -> "https://lo-ad.acc.mgo.irealisatie.nl/static/search/endpoints.json"
       is Environment.Prod -> "https://lo-ad.acc.mgo.irealisatie.nl/static/search/endpoints.json"
       is Environment.Tst -> "https://lo-ad.test.mgo.irealisatie.nl/static/search/endpoints.json"
+      is Environment.Custom -> environment.url
+    }
+
+  @Provides
+  @Singleton
+  @Named("webUrl")
+  fun providesWebUrl(environmentRepository: EnvironmentRepository): String =
+    when (val environment = environmentRepository.getEnvironment()) {
+      is Environment.Acc -> "https://web.acc.mgo.irealisatie.nl"
+      is Environment.Prod -> "https://web.acc.mgo.irealisatie.nl"
+      is Environment.Tst -> "https://web.test.mgo.irealisatie.nl"
       is Environment.Custom -> environment.url
     }
 

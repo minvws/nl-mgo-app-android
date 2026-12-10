@@ -14,4 +14,55 @@ package nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models
 import kotlinx.serialization.Serializable
 
 @Serializable
-sealed interface R4NlCorePatientPropertiesNameItems
+sealed interface R4NlCorePatientPropertiesNameItems {
+
+    data class A(
+        val given: Given,
+        val period: MgoPeriod? = null,
+        val _profile: String,
+        val prefix: List<MgoString>? = null,
+        val use: MgoCode_Of_string? = null,
+        val nameUsage: MgoCode_Of_string? = null,
+        val text: MgoString? = null,
+        val family: Family,
+        val suffix: List<MgoString>? = null
+    ) : R4NlCorePatientPropertiesNameItems {
+
+        init {
+            require(_profile == cg_str0) { "_profile not constant value $cg_str0 - $_profile" }
+        }
+
+    }
+
+    data class Given(
+        val initials: List<MgoString>? = null,
+        val birthName: List<MgoString>? = null
+    )
+
+    data class Family(
+        val humannamePartnerPrefix: MgoString? = null,
+        val humannameOwnPrefix: MgoString? = null,
+        val humannameOwnName: MgoString? = null,
+        val humannamePartnerName: MgoString? = null
+    )
+
+    data class B(
+        val given: List<MgoString>? = null,
+        val period: MgoPeriod? = null,
+        val _profile: String,
+        val use: MgoCode_Of_string? = null,
+        val text: MgoString? = null
+    ) : R4NlCorePatientPropertiesNameItems {
+
+        init {
+            require(_profile == cg_str1) { "_profile not constant value $cg_str1 - $_profile" }
+        }
+
+    }
+
+    companion object {
+        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-NameInformation"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-NameInformation.Given"
+    }
+
+}

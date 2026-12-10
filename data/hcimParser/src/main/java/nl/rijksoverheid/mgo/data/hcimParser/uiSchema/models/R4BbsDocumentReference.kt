@@ -16,10 +16,10 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class R4BbsDocumentReference(
     val date: MgoDateTime? = null,
+    val author: Author,
     val subject: MgoReference? = null,
-    val author: List<MgoReference>? = null,
-    val profile: String = "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference",
     val fhirVersion: String = "R4",
+    val profile: String = "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference",
     val context: Context,
     val id: String? = null,
     val masterIdentifier: MgoIdentifier? = null,
@@ -30,16 +30,39 @@ data class R4BbsDocumentReference(
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
+
+    @Serializable
+    data class Author(
+        val performer: List<MgoReference>? = null,
+        val location: List<MgoReference>? = null
+    )
 
     @Serializable
     data class Context(
         val period: MgoPeriod? = null,
+        val related: Related,
         val facilityType: MgoCodeableConcept? = null,
         val practiceSetting: MgoCodeableConcept? = null,
+        val event: Event,
         val sourcePatientInfo: MgoReference? = null
+    )
+
+    @Serializable
+    data class Related(
+        val accessionNumber: AccessionNumber
+    )
+
+    @Serializable
+    data class AccessionNumber(
+        val identifier: MgoIdentifier? = null
+    )
+
+    @Serializable
+    data class Event(
+        val modality: List<MgoCodeableConcept>? = null
     )
 
     @Serializable
@@ -49,8 +72,8 @@ data class R4BbsDocumentReference(
     )
 
     companion object {
-        private const val cg_str0 = "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference"
-        private const val cg_str1 = "R4"
+        private const val cg_str0 = "R4"
+        private const val cg_str1 = "http://medmij.nl/fhir/StructureDefinition/bbs-DocumentReference"
     }
 
 }

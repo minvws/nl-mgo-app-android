@@ -18,21 +18,21 @@ class DashboardBottomBarScreenRobot(
     return this
   }
 
-  fun selectOrganizationsTab(): DashboardBottomBarScreenRobot {
+  fun selectMedicalRecordTab(): DashboardBottomBarScreenRobot {
     composeTestRule
-      .onNodeWithTag(BottomBarItem.ORGANIZATIONS.testTag)
+      .onNodeWithTag(BottomBarItem.MEDICAL_RECORD.testTag)
       .performClick()
     return this
   }
 
-  fun selectSettingsTab(): DashboardBottomBarScreenRobot {
+  fun selectProfileTab(): DashboardBottomBarScreenRobot {
     composeTestRule
-      .onNodeWithTag(BottomBarItem.SETTINGS.testTag)
+      .onNodeWithTag(BottomBarItem.PROFILE.testTag)
       .performClick()
     return this
   }
 
-  fun gotoOrganizationsScreen(): OrganizationsScreenRobot = OrganizationsScreenRobot(composeTestRule)
+  fun gotoMedicalRecordScreen(): MedicalRecordScreenRobot = MedicalRecordScreenRobot(composeTestRule)
 
-  fun gotoSettingsHomeScreen(): SettingsHomeScreenRobot = SettingsHomeScreenRobot(composeTestRule)
+  fun gotoProfileScreen(): ProfileScreenRobot = ProfileScreenRobot(composeTestRule)
 }

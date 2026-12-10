@@ -32,9 +32,10 @@ class GetRequestsTest {
         )
 
       // When: Calling invoke
-      val endpoints = getRequests(organizations = organizations, categories = categories)
+      val requests = getRequests(organizations = organizations, categories = categories)
 
-      // Then: Endpoints are returned
-      assertEquals(2, endpoints.size)
+      // Then: Each unique path is requested once per organization
+      assertEquals(4, requests.size)
+      assertEquals(setOf("1", "2"), requests.map { it.organizationId }.toSet())
     }
 }

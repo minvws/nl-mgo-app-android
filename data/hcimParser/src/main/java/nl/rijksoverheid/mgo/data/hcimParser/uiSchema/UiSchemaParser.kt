@@ -3,6 +3,7 @@ package nl.rijksoverheid.mgo.data.hcimParser.uiSchema
 import android.annotation.SuppressLint
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HcimCardDetails
 import nl.rijksoverheid.mgo.data.hcimParser.uiSchema.models.HealthUiSchema
 import nl.rijksoverheid.mgo.framework.javascript.ExecuteJavascript
@@ -20,14 +21,14 @@ class UiSchemaParser
       organizationName: String,
     ): HcimCardDetails {
       // Map organizationName to expected json
-      val organizationJson = json.encodeToString(OrganizationJson(organization = OrganizationJson.Organization(organizationName)))
+      val optionsJson = json.encodeToString(OptionsJson(organization = OptionsJson.Organization(organizationName), listOf()))
 
       // Get output of javascript call
       val uiSchemaJsonOutput =
         executeJavascript(
           objectName = "HcimApi",
           functionName = "getCardJson",
-          parameters = listOf(mgoResourceJson, organizationJson),
+          parameters = listOf(mgoResourceJson, optionsJson),
         )
 
       // Return object from json
@@ -36,28 +37,49 @@ class UiSchemaParser
 
     suspend fun getSummary(
       mgoResourceJson: String,
+      relatedMgoResourceJson: List<String>,
       organizationName: String,
-    ): HealthUiSchema = getUiSchema(functionName = "getSummaryJson", mgoResourceJson = mgoResourceJson, organizationName = organizationName)
+    ): HealthUiSchema =
+      getUiSchema(
+        functionName = "getSummaryJson",
+        mgoResourceJson = mgoResourceJson,
+        relatedMgoResourceJson = relatedMgoResourceJson,
+        organizationName = organizationName,
+      )
 
     suspend fun getDetails(
       mgoResourceJson: String,
+      relatedMgoResourceJson: List<String>,
       organizationName: String,
-    ): HealthUiSchema = getUiSchema(functionName = "getDetailsJson", mgoResourceJson = mgoResourceJson, organizationName = organizationName)
+    ): HealthUiSchema =
+      getUiSchema(
+        functionName = "getDetailsJson",
+        mgoResourceJson = mgoResourceJson,
+        relatedMgoResourceJson = relatedMgoResourceJson,
+        organizationName = organizationName,
+      )
 
     private suspend fun getUiSchema(
       functionName: String,
       mgoResourceJson: String,
+      relatedMgoResourceJson: List<String>,
       organizationName: String,
     ): HealthUiSchema {
       // Map organizationName to expected json
-      val organizationJson = json.encodeToString(OrganizationJson(organization = OrganizationJson.Organization(organizationName)))
+      val optionsJson =
+        json.encodeToString(
+          OptionsJson(
+            organization = OptionsJson.Organization(organizationName),
+            resources = relatedMgoResourceJson.map { resourceJson -> json.parseToJsonElement(resourceJson) },
+          ),
+        )
 
       // Get output of javascript call
       val uiSchemaJsonOutput =
         executeJavascript(
           objectName = "HcimApi",
           functionName = functionName,
-          parameters = listOf(mgoResourceJson, organizationJson),
+          parameters = listOf(mgoResourceJson, optionsJson),
         )
 
       // Return ui schema from json
@@ -70,8 +92,9 @@ class UiSchemaParser
  */
 @SuppressLint("UnsafeOptInUsageError")
 @Serializable
-internal data class OrganizationJson(
+internal data class OptionsJson(
   val organization: Organization,
+  val resources: List<JsonElement>,
 ) {
   @Serializable
   data class Organization(

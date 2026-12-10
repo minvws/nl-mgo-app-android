@@ -7,6 +7,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import nl.rijksoverheid.mgo.component.mgo.MgoListItemCard
+import nl.rijksoverheid.mgo.component.mgo.mgoListItemCardPosition
 import nl.rijksoverheid.mgo.component.organization.MgoOrganization
 import nl.rijksoverheid.mgo.data.hcimParser.mgoResource.MgoResourceReferenceId
 import nl.rijksoverheid.mgo.feature.dashboard.healthCategory.listItemGroup.ListItemsGroup
@@ -27,14 +29,15 @@ fun LazyListScope.ListItemsGroupedBySubcategory(
       }
       items(listItemGroup.items.size) { position ->
         val listItem = listItemGroup.items[position]
-        HealthCategoryCard(
+        MgoListItemCard(
           modifier =
             Modifier
               .fillMaxWidth()
-              .padding(bottom = 16.dp),
-          title = listItem.title,
-          subtitle = listItem.subtitle,
-          detail = listItem.detail,
+              .padding(bottom = if (position == listItemGroup.items.lastIndex) 16.dp else 2.dp),
+          position = mgoListItemCardPosition(index = position, size = listItemGroup.items.size),
+          headline = listItem.title,
+          supporting = listItem.subtitle,
+          trailing = listItem.detail,
           onClick = { onClickListItem(listItem.organization, listItem.mgoResource.referenceId) },
         )
       }

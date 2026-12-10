@@ -19,12 +19,12 @@ data class NlCoreAddress(
     val _profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-address",
     val city: MgoString? = null,
     val addressType: MgoCodeableConcept? = null,
-    val use: MgoCode? = null,
     val line: List<NlCoreAddressStreetNameHouseNumber>? = null,
+    val use: MgoCode_Of_string? = null,
     val district: MgoString? = null,
     val postalCode: MgoString? = null,
     val official: MgoBoolean? = null,
-    val type: MgoCode? = null
+    val type: MgoCode_Of_string? = null
 ) {
 
     init {

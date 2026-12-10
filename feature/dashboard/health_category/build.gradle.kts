@@ -31,4 +31,5 @@ dependencies {
   testImplementation(testFixtures(projects.component.error))
   testImplementation(testFixtures(projects.data.organization))
   testImplementation(testFixtures(projects.data.hcimParser))
+  testImplementation(testFixtures(projects.framework.javascript))
 }

@@ -40,6 +40,7 @@ internal class ObserveListItemsState
                 fhirVersion = response.request.fhirVersion,
                 organizationId = response.request.organizationId,
                 organizationName = response.request.organizationName,
+                dataServiceId = response.request.dataServiceId,
               )
             }
 

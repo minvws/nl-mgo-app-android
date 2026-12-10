@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import nl.rijksoverheid.mgo.component.mgo.MgoButton
+import nl.rijksoverheid.mgo.component.mgo.MgoButtonSize
 import nl.rijksoverheid.mgo.component.mgo.MgoCard
 import nl.rijksoverheid.mgo.component.mgo.MgoProgressIndicator
 import nl.rijksoverheid.mgo.component.mgo.MgoProgressIndicatorType
@@ -96,9 +96,8 @@ fun ErrorBanner(
         modifier =
           Modifier
             .fillMaxWidth()
-            .heightIn(min = 38.dp)
             .padding(top = 16.dp),
-        buttonHeight = 36.dp,
+        buttonSize = MgoButtonSize.SMALL,
         buttonText = stringResource(CopyR.string.common_try_again),
         onClick = onClickRetry,
       )

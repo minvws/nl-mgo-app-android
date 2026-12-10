@@ -17,22 +17,22 @@ import kotlinx.serialization.Serializable
 data class ZibLaboratoryTestResultSpecimenIsolate(
     val container: List<Container>? = null,
     val identifier: List<MgoIdentifier>? = null,
-    val parent: List<MgoReference>? = null,
     val note: List<MgoAnnotation>? = null,
+    val parent: List<MgoReference>? = null,
     val subject: MgoReference? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Specimen-Isolate",
     val collection: Collection,
     val type: MgoCodeableConcept? = null,
     val referenceId: String,
-    val receivedTime: MgoDateTime? = null,
     val fhirVersion: String = "R3",
+    val receivedTime: MgoDateTime? = null,
     val id: String? = null,
     val resourceType: String
 ) {
 
     init {
         require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str2) { "fhirVersion not constant value $cg_str2 - $fhirVersion" }
     }
 
     @Serializable
@@ -43,23 +43,32 @@ data class ZibLaboratoryTestResultSpecimenIsolate(
 
     @Serializable
     data class Collection(
-        val bodySite: BodySite,
-        val quantity: MgoQuantity? = null,
-        val method: MgoCodeableConcept? = null,
+        val bodySite: BodySite? = null,
+        val quantity: MgoSimpleQuantity? = null,
         val collectedPeriod: MgoPeriod? = null,
+        val method: MgoCodeableConcept? = null,
         val collectedDateTime: MgoDateTime? = null
     )
 
     @Serializable
     data class BodySite(
-        val morphology: ExtensionValue_Of_MgoCodeableConcept? = null,
-        val value: MgoCodeableConcept? = null,
-        val laterality: ExtensionValue_Of_MgoCodeableConcept? = null
-    )
+        val coding: List<MgoCodingProps>,
+        val morphology: List<ExtensionValue_Of_MgoCodeableConcept>,
+        val _type: String,
+        val text: String? = null,
+        val laterality: List<ExtensionValue_Of_MgoCodeableConcept>
+    ) {
+
+        init {
+            require(_type == cg_str1) { "_type not constant value $cg_str1 - $_type" }
+        }
+
+    }
 
     companion object {
         private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-LaboratoryTestResult-Specimen-Isolate"
-        private const val cg_str1 = "R3"
+        private const val cg_str1 = "codeableConcept"
+        private const val cg_str2 = "R3"
     }
 
 }

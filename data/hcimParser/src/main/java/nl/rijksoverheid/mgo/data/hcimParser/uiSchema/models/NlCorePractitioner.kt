@@ -17,8 +17,8 @@ import kotlinx.serialization.Serializable
 data class NlCorePractitioner(
     val identifier: Identifier,
     val address: List<Addres>? = null,
-    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitioner",
     val fhirVersion: String = "R3",
+    val profile: String = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitioner",
     val name: List<Name>? = null,
     val telecom: List<Telecom>? = null,
     val id: String? = null,
@@ -27,8 +27,8 @@ data class NlCorePractitioner(
 ) {
 
     init {
-        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
-        require(fhirVersion == cg_str2) { "fhirVersion not constant value $cg_str2 - $fhirVersion" }
+        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(profile == cg_str2) { "profile not constant value $cg_str2 - $profile" }
     }
 
     @Serializable
@@ -45,8 +45,8 @@ data class NlCorePractitioner(
         val _profile: String,
         val city: MgoString? = null,
         val addressType: MgoCodeableConcept? = null,
-        val use: MgoCode_Of_string? = null,
         val line: List<NlCoreAddressStreetNameHouseNumber>? = null,
+        val use: MgoCode_Of_string? = null,
         val district: MgoString? = null,
         val postalCode: MgoString? = null,
         val official: MgoBoolean? = null,
@@ -63,6 +63,7 @@ data class NlCorePractitioner(
     data class Name(
         val given: Given,
         val _profile: String,
+        val use: MgoCode_Of_string? = null,
         val humannameAssemblyOrder: MgoCode_Of_string? = null,
         val text: MgoString? = null,
         val family: Family
@@ -106,8 +107,8 @@ data class NlCorePractitioner(
 
     companion object {
         private const val cg_str0 = "http://fhir.nl/fhir/StructureDefinition/nl-core-address"
-        private const val cg_str1 = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitioner"
-        private const val cg_str2 = "R3"
+        private const val cg_str1 = "R3"
+        private const val cg_str2 = "http://fhir.nl/fhir/StructureDefinition/nl-core-practitioner"
         private const val cg_str3 = "http://fhir.nl/fhir/StructureDefinition/nl-core-humanname"
         private const val cg_str4 = "http://fhir.nl/fhir/StructureDefinition/nl-core-contactpoint"
     }

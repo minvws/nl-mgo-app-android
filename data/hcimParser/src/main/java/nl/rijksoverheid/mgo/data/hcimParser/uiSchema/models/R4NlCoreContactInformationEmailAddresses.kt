@@ -16,7 +16,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class R4NlCoreContactInformationEmailAddresses(
     val _profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-ContactInformationEmailAddresses",
-    val use: MgoCode? = null,
+    val use: MgoCode_Of_string? = null,
     val value: MgoString? = null
 ) {
 

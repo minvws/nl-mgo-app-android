@@ -17,8 +17,8 @@ import kotlinx.serialization.Serializable
 data class R4NlCoreHealthcareProvider(
     val address: R4NlCoreAddressInformation,
     val managingOrganization: MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider",
     val fhirVersion: String = "R4",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider",
     val name: MgoString? = null,
     val telecom: R4NlCoreContactInformation,
     val id: String? = null,
@@ -27,13 +27,13 @@ data class R4NlCoreHealthcareProvider(
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     companion object {
-        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider"
-        private const val cg_str1 = "R4"
+        private const val cg_str0 = "R4"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthcareProvider"
     }
 
 }

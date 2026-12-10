@@ -26,8 +26,8 @@ class ResetAppTest {
   fun resetAppTest() {
     launchActivity<MainActivity>().use {
       DashboardBottomBarScreenRobot(composeTestRule)
-        .selectSettingsTab()
-        .gotoSettingsHomeScreen()
+        .selectProfileTab()
+        .gotoProfileScreen()
         .clickResetAppButton()
         .clickResetAppDialogButton()
         .gotoIntroductionScreen()

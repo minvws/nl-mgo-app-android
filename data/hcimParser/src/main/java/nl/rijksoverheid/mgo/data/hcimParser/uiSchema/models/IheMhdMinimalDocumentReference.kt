@@ -17,9 +17,9 @@ import kotlinx.serialization.Serializable
 data class IheMhdMinimalDocumentReference(
     val identifier: List<MgoIdentifier>? = null,
     val indexed: MgoInstant? = null,
-    val subject: MgoReference? = null,
     val author: List<MgoReference>? = null,
     val securityLabel: List<MgoCodeableConcept>? = null,
+    val subject: MgoReference? = null,
     val profile: String = "http://nictiz.nl/fhir/StructureDefinition/IHE.MHD.Minimal.DocumentReference",
     val masterIdentifier: MgoIdentifier? = null,
     val type: MgoCodeableConcept? = null,
@@ -30,8 +30,8 @@ data class IheMhdMinimalDocumentReference(
     val id: String? = null,
     val relatesTo: List<RelatesTo>? = null,
     val `class`: MgoCodeableConcept? = null,
-    val status: MgoCode_Of_entered_in_error_current_superseded? = null,
-    val resourceType: String
+    val resourceType: String,
+    val status: MgoCode_Of_string? = null
 ) {
 
     init {

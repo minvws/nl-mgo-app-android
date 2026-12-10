@@ -28,18 +28,18 @@ enum class BottomBarItem(
     R.drawable.ic_bottombar_item_overview_selected,
     "BottomBarItemOverview",
   ),
-  ORGANIZATIONS(
-    BottomBarItemNavigation.Organizations,
-    CopyR.string.bottombar_healthcareproviders,
-    R.drawable.ic_bottombar_item_organizations_deselected,
-    R.drawable.ic_bottombar_item_organizations_selected,
-    "BottomBarItemOrganizations",
+  MEDICAL_RECORD(
+    BottomBarItemNavigation.MedicalRecord,
+    CopyR.string.bottombar_medical_record,
+    R.drawable.ic_bottombar_item_medical_record_deselected,
+    R.drawable.ic_bottombar_item_medical_record_selected,
+    "BottomBarItemMedicalRecord",
   ),
-  SETTINGS(
-    BottomBarItemNavigation.Settings,
-    CopyR.string.bottombar_settings,
-    R.drawable.ic_bottombar_item_settings_deselected,
-    R.drawable.ic_bottombar_item_settings_selected,
-    "BottomBarItemSettings",
+  PROFILE(
+    BottomBarItemNavigation.Profile,
+    CopyR.string.bottombar_profile,
+    R.drawable.ic_bottombar_item_profile_deselected,
+    R.drawable.ic_bottombar_item_profile_selected,
+    "BottomBarItemProfile",
   ),
 }

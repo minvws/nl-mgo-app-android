@@ -16,21 +16,21 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ZibTreatmentObjective(
     val identifier: List<MgoIdentifier>? = null,
-    val expressedBy: MgoReference? = null,
     val addresses: List<MgoReference>? = null,
+    val expressedBy: MgoReference? = null,
     val subject: MgoReference? = null,
-    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentObjective",
     val fhirVersion: String = "R3",
+    val profile: String = "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentObjective",
     val description: MgoCodeableConcept? = null,
     val id: String? = null,
     val referenceId: String,
-    val target: Target,
-    val resourceType: String
+    val resourceType: String,
+    val target: Target
 ) {
 
     init {
-        require(profile == cg_str0) { "profile not constant value $cg_str0 - $profile" }
-        require(fhirVersion == cg_str1) { "fhirVersion not constant value $cg_str1 - $fhirVersion" }
+        require(fhirVersion == cg_str0) { "fhirVersion not constant value $cg_str0 - $fhirVersion" }
+        require(profile == cg_str1) { "profile not constant value $cg_str1 - $profile" }
     }
 
     @Serializable
@@ -42,8 +42,8 @@ data class ZibTreatmentObjective(
     )
 
     companion object {
-        private const val cg_str0 = "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentObjective"
-        private const val cg_str1 = "R3"
+        private const val cg_str0 = "R3"
+        private const val cg_str1 = "http://nictiz.nl/fhir/StructureDefinition/zib-TreatmentObjective"
     }
 
 }
